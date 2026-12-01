@@ -40,6 +40,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Run the backtest
+        timeout-minutes: 130
         env:
           NEWSAPI_AI_KEY: ${{ secrets.NEWSAPI_AI_KEY }}
           OILPRICE_API_KEY: ${{ secrets.OILTRACKER }}
@@ -68,6 +69,7 @@ jobs:
           for f in backtest/feedb_archive backtest/feedb_prices.csv backtest/feedb_calls_used.txt \
                    backtest/feedb_prices_used.txt backtest/feedb_30d_rows.csv \
                    backtest/feedb_30d_report.txt backtest/feedb_30d_headlines.csv \
+                   backtest/feedb_30d_scores.jsonl backtest/feedb_30d_window.txt \
                    backtest/feedb_price_probe.txt backtest/feedb_price_probe_used.txt; do
             [ -e "$f" ] && git add "$f"
           done
