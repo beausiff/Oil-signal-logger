@@ -1,0 +1,121 @@
+FEED B 30 DAY BACKTEST: what the six bots (and bots 7 to 16) would have done on feed B's NewsAPI.ai headlines
+====================================================================================================
+
+IN PLAIN WORDS
+This replays the live feed B pipeline (the real src/feed_b.py code) over 712 hours of banked NewsAPI.ai headlines, 2026-11-02 to 2026-12-01, as if it had run every hour. It is a simulation, not a record of trades. Every bot starts with 100 USD on the first simulated row.
+Over the same hours Brent moved from 111.32 to 94.80 (-14.8%), so buy and hold ended on 85.16 USD after a worst fall of 20.5%.
+The model's scores were mild: they ran from -3 to +7 with a mean of +1.47, and reached the +6 / -6 entry bar in only 2 of 712 hours (43 hours reached +4 / -4). So the original rules (Bot 1, 2 and 6) made 1/1/1 trade(s) in a month, and the lower bar (Bot 3, 4) 4/4.
+Of the 6 original bots, 0 finished above 100 USD and 6 below: Bot 1 99.74; Bot 2 99.74; Bot 3 94.03; Bot 4 94.03; Bot 5 85.65; Bot 6 99.93.
+Of bots 7 to 16, 0 finished above 100 USD: Bot 7 99.74; Bot 8 99.74; Bot 9 99.74; Bot 10 99.93; Bot 11 100.00; Bot 12 99.74; Bot 13 99.90; Bot 14 100.00; Bot 15 99.74; Bot 16 79.52.
+15 of 16 bots finished ahead of buy and hold (Bot 1, Bot 2, Bot 3, Bot 4, Bot 5, Bot 6, Bot 7, Bot 8, Bot 9, Bot 10, Bot 11, Bot 12, Bot 13, Bot 14, Bot 15), mostly by staying out of a falling market, which is not the same as reading news well.
+The luck check needs at least 10 trades to mean much; the most any news reading bot made was 4, so no bot's result here can be told apart from luck.
+The score did not predict the next move: see the prediction section (correlations near zero, none significant against the circular shift test).
+
+WHAT WAS SIMULATED
+period covered: 2026-11-02T02:05 to 2026-12-01T17:05 UTC
+window file: first run 2026-11-02T02:05:00+00:00, last run 2026-12-01T17:05:00+00:00 (last full hour before the headline fetch of 2026-12-01T17:38:18+00:00)
+hours simulated: 712
+hours with zero headlines (nothing new, score carried forward): 0
+hours with the market open (CME calendar, as live): 499 of 712
+hours scored from fresh news: 712; carried from an earlier hour: 0; scoring or news errors: 0
+market-open hours with no fresh price (quote missing or older than 30 minutes, so excluded from the prediction check): 9 (2026-11-02: 9)
+OilPriceAPI hour windows that came back empty (a vendor gap, or a failed call): 10, from 2026-11-02T07:05 to 2026-11-28T09:05
+score distribution (all rows with a score): mean +1.47, min -3, max 7
+  -3:13  -2:39  -1:47  +0:58  +1:144  +2:219  +3:149  +4:37  +5:4  +6:1  +7:1
+  fresh news only: mean +1.47, hours at +6 or above 2, at -6 or below 0 (the entry bars)
+simulated NewsAPI.ai requests per run (the live cap is 2): mean 1.00, max 1; runs cut short by that cap: 0
+
+STANDINGS (replayed with the existing scripts.leaderboard code; rules, bots and costs untouched)
+Each bot stakes its whole balance on each trade, costs are the spread, night spread and financing in src.rules.trade_pnl. Max drawdown is measured on the balance after each closed trade, and the open position at the end is marked at the last price.
+  bot                                            100 USD is now  trades  winners  worst trade max drawdown luck check (shifts that matched or beat it)
+  Bot 1: Original                                         99.74       1        0       -0.26%         0.3% 233 of 693 shifts matched or beat it (p=0.337); only 1 trade, weak evidence
+  Bot 2: Hold longer                                      99.74       1        0       -0.26%         0.3% 233 of 693 shifts matched or beat it (p=0.337); only 1 trade, weak evidence
+  Bot 3: Lower bar                                        94.03       4        1       -3.11%         8.9% 160 of 693 shifts matched or beat it (p=0.232); only 4 trades, weak evidence
+  Bot 4: Lower bar + hold longer                          94.03       4        1       -3.11%         8.9% 147 of 693 shifts matched or beat it (p=0.213); only 4 trades, weak evidence
+  Bot 5: Calendar only                                    85.65       4        1      -10.86%        14.8% n/a, reads no news
+  Bot 6: Opposite                                         99.93       1        0       -0.07%         0.1% 301 of 693 shifts matched or beat it (p=0.435); only 1 trade, weak evidence
+  -- bots 7 to 16, each starting flat with 100 USD on the first simulated row, like the others --
+  Bot 7: Wide stop                                        99.74       1        0       -0.26%         0.3% 443 of 693 shifts matched or beat it (p=0.640); only 1 trade, weak evidence
+  Bot 8: Volatility stop                                  99.74       1        0       -0.26%         0.3% 443 of 693 shifts matched or beat it (p=0.640); only 1 trade, weak evidence
+  Bot 9: Short hold                                       99.74       1        0       -0.26%         0.3% 300 of 693 shifts matched or beat it (p=0.434); only 1 trade, weak evidence
+  Bot 10: Fade 24 hours                                   99.93       1        0       -0.07%         0.1% 358 of 693 shifts matched or beat it (p=0.517); only 1 trade, weak evidence
+  Bot 11: Trend filter                                   100.00       0        0            -         0.0% no trades, nothing to test
+  Bot 12: Event stand aside                               99.74       1        0       -0.26%         0.3% 254 of 693 shifts matched or beat it (p=0.367); only 1 trade, weak evidence
+  Bot 13: Volatility size                                 99.90       1        0       -0.10%         0.1% 228 of 693 shifts matched or beat it (p=0.330); only 1 trade, weak evidence
+  Bot 14: Safeguards                                     100.00       0        0            -         0.0% no trades, nothing to test
+  Bot 15: Trend lowers the bar                            99.74       1        0       -0.26%         0.3% 51 of 693 shifts matched or beat it (p=0.075); only 1 trade, weak evidence
+  Bot 16: Trend only                                      79.52       7        2      -15.32%        22.1% n/a, reads no news
+  Reference: Bot 1 rules, same rows                       99.74       1        0       -0.26%         0.3% 233 of 693 shifts matched or beat it (p=0.337); only 1 trade, weak evidence
+  Buy and hold                                            85.16       -        -            -        20.5% Brent 111.32 -> 94.80 (-14.84%)
+
+Missing input decisions for bots 7 to 16 (decisions where a context input was unavailable and that one feature was skipped): Bot 7 0, Bot 8 0, Bot 9 0, Bot 10 0, Bot 11 0, Bot 12 0, Bot 13 0, Bot 14 0, Bot 15 0, Bot 16 0
+
+Trade counts are small, so one trade moves a balance a lot. With 16 bots, some will look good or bad by luck alone. A bot is only worth believing if it also beats most of the circular shifts.
+
+DOES THE SCORE PREDICT THE PRICE? (market open rows, fresh quote, market open at the horizon; the clean sample from scripts/hypotheses.py)
+  score vs next 1h  move, all clean rows                           n=466  r=+0.018  circular shift p=0.795  indistinguishable from chance
+  score vs next 1h  move, clean rows scored from fresh news only   n=466  r=+0.018  circular shift p=0.795  indistinguishable from chance
+  score vs next 4h  move, all clean rows                           n=448  r=+0.098  circular shift p=0.212  indistinguishable from chance
+  score vs next 4h  move, clean rows scored from fresh news only   n=448  r=+0.098  circular shift p=0.212  indistinguishable from chance
+  score vs next 24h move, all clean rows                           n=374  r=+0.070  circular shift p=0.721  indistinguishable from chance
+  score vs next 24h move, clean rows scored from fresh news only   n=374  r=+0.070  circular shift p=0.721  indistinguishable from chance
+
+VALIDATION AGAINST LIVE FEED B (is the rebuild faithful?)
+hours in both the backtest and live feed B (backup/signals_b.csv): 148 of 148 live rows
+  all hours with a score on both sides: n=148  Pearson r=+0.730  mean absolute difference=0.44 points  within 1 point=95%  within 2 points=99%  mean score backtest 2.03, live 2.11
+  hours scored from fresh news on both sides (no carried scores): n=148  Pearson r=+0.730  mean absolute difference=0.44 points  within 1 point=95%  within 2 points=99%  mean score backtest 2.03, live 2.11
+  headline overlap over 148 hours that have live headlines: 93% of the live headlines are also in the backtest (same hash), 94% by fuzzy title match; 94% of the backtest headlines are also in the live set
+  average headlines per hour sent to the scorer: live 15.3, backtest 15.1
+  price sanity check against the price the main logger recorded in the same UTC hour: n=297, mean absolute difference $0.324/bbl (the two are taken a few minutes apart, so some difference is expected)
+
+HOW THIS SIMULATION DIFFERS FROM LIVE (read before trusting any number)
+  - Index time. A simulated run at hh:05:00 sees only articles whose index time (dateTime) is at or before that moment. A live run fetches about a minute after its main row's time and can see slightly more.
+  - Run times. Simulated runs are exactly hh:05:00. Live runs land at an irregular minute, so the live windows and the gaps between rows differ a little.
+  - Request limit. The live run makes at most 2 NewsAPI.ai requests (200 articles). The simulation goes through the same code and the same limit, against an API rebuilt from the banked day files, so it is applied here too; runs it cut short are counted above.
+  - Banked data. The archive holds what the API returned when it was fetched (December 1), not what it would have returned at the time. Articles can be re-dated or dropped later; the source filter is the live one (endSourceRankPercentile 30), whose ranks are today's.
+  - Prices. Live logs the latest OilPriceAPI quote at run time. The backtest uses the latest point of the OilPriceAPI history at or before run time, from one hour windows. The API only keeps a limited history, so the simulation starts where prices exist, not on the first banked day.
+  - Forward moves. Computed from the same history with the live rule (nearest price within 20 minutes), not from the runs' own logged prices.
+  - Context for bots 7 to 16. ma200 and vol20_pct come from the committed daily FRED file for closes before the run date and from the simulated price log after it; live used FRED with its publication lag. event_flags is exact. Rows carry context_version c1.
+  - Scores. The same model, prompt and effort, but a model is not deterministic: a live row and its rebuild can differ by a point or two with identical headlines.
+  - Context rows. As live, each hour is scored with the previous 24 simulated rows. Early hours therefore have a shorter history than live rows did.
+  - Positions. Feed B's paper position is carried by the same code, but the rows have no trade ledger; the standings come from replaying the rows, as for live.
+  - Two run history issues are not modelled: dropped GitHub runs (the simulation has every hour) and API outages.
+
+THE TRADES (closed trades, per unit, before sizing; a bot whose trades are identical to an earlier bot's is not repeated)
+  Bot 1: Original: 1 closed trade
+      long  in 2026-11-12T21:05 at 96.11, out 2026-11-13T21:05 at 96.02 (friday), -0.26%
+  Bot 2: Hold longer: same trades as Bot 1: Original
+  Bot 3: Lower bar: 4 closed trades
+      long  in 2026-11-12T09:05 at 92.89, out 2026-11-13T21:05 at 96.02 (friday), +3.21%
+      long  in 2026-11-17T16:05 at 93.04, out 2026-11-20T10:05 at 90.32 (stop), -3.04%
+      long  in 2026-11-22T23:05 at 92.59, out 2026-11-23T14:05 at 89.79 (stop), -3.11%
+      long  in 2026-11-25T21:05 at 94.45, out 2026-11-26T23:05 at 91.71 (stop), -3.03%
+  Bot 4: Lower bar + hold longer: same trades as Bot 3: Lower bar
+  Bot 5: Calendar only: 4 closed trades, then still open: long from 96.4
+      long  in 2026-11-02T06:05 at 109.74, out 2026-11-06T21:05 at 98.08 (friday), -10.86%
+      long  in 2026-11-09T06:05 at 97.13, out 2026-11-13T21:05 at 96.02 (friday), -1.39%
+      long  in 2026-11-16T06:05 at 95.67, out 2026-11-20T21:05 at 92.94 (friday), -3.10%
+      long  in 2026-11-23T06:05 at 92.86, out 2026-11-27T21:05 at 95.27 (friday), +2.35%
+  Bot 6: Opposite: 1 closed trade
+      short in 2026-11-12T21:05 at 96.11, out 2026-11-13T21:05 at 96.02 (friday), -0.07%
+  Bot 7: Wide stop: same trades as Bot 1: Original
+  Bot 8: Volatility stop: same trades as Bot 1: Original
+  Bot 9: Short hold: same trades as Bot 1: Original
+  Bot 10: Fade 24 hours: same trades as Bot 6: Opposite
+  Bot 12: Event stand aside: same trades as Bot 1: Original
+  Bot 13: Volatility size: same trades as Bot 1: Original
+  Bot 15: Trend lowers the bar: same trades as Bot 1: Original
+  Bot 16: Trend only: 7 closed trades, then still open: short from 95.27
+      long  in 2026-11-02T02:05 at 111.32, out 2026-11-04T17:05 at 94.39 (trend_flip), -15.32%
+      short in 2026-11-04T18:05 at 94.51, out 2026-11-05T23:05 at 99.33 (trend_flip), -5.22%
+      long  in 2026-11-06T00:05 at 99.28, out 2026-11-06T09:05 at 97.86 (trend_flip), -1.51%
+      short in 2026-11-06T10:05 at 96.74, out 2026-11-06T21:05 at 98.08 (friday), -1.52%
+      short in 2026-11-08T23:05 at 97.97, out 2026-11-13T21:05 at 96.02 (friday), +1.75%
+      short in 2026-11-15T23:05 at 96.29, out 2026-11-20T21:05 at 92.94 (friday), +3.24%
+      short in 2026-11-22T23:05 at 92.59, out 2026-11-27T21:05 at 95.27 (friday), -3.14%
+  Bot 1 over the same window: same trades as Bot 1: Original
+
+COST AND REQUESTS
+NewsAPI.ai requests used to bank the headlines: 185 of 400 (backtest/feedb_archive/requests_used.txt)
+OilPriceAPI requests used: 712 of 1500
+model calls used: 713 of 800; model spend from the scorer's usage figures: $7.15 (712 answers cached, 0 failed answers)
