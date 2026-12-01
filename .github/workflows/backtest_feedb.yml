@@ -6,6 +6,7 @@ name: backtest_feedb
 # 1,500 OilPriceAPI requests, 800 model calls. Manual only.
 #
 # mode fetch   bank the headlines only
+# mode probe   about 12 OilPriceAPI requests: how far back does price history reach
 # mode score   simulate, price, score, trade (resumable)
 # mode report  rebuild standings and the report from the saved rows
 # mode all     fetch, score, report
@@ -14,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "fetch | score | report | all"
+        description: "fetch | probe | score | report | all"
         type: choice
-        options: [fetch, score, report, all]
+        options: [fetch, probe, score, report, all]
         default: all
 
 permissions:
@@ -48,6 +49,7 @@ jobs:
         run: |
           case "$MODE" in
             fetch)  python -m scripts.backtest_feedb --fetch-only ;;
+            probe)  python -m scripts.backtest_feedb --probe-prices ;;
             score)  python -m scripts.backtest_feedb --score ;;
             report) python -m scripts.backtest_feedb --report ;;
             *)      python -m scripts.backtest_feedb --fetch-only
@@ -65,7 +67,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in backtest/feedb_archive backtest/feedb_prices.csv backtest/feedb_calls_used.txt \
                    backtest/feedb_prices_used.txt backtest/feedb_30d_rows.csv \
-                   backtest/feedb_30d_report.txt backtest/feedb_30d_headlines.csv; do
+                   backtest/feedb_30d_report.txt backtest/feedb_30d_headlines.csv \
+                   backtest/feedb_price_probe.txt backtest/feedb_price_probe_used.txt; do
             [ -e "$f" ] && git add "$f"
           done
           if git diff --staged --quiet; then

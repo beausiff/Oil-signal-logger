@@ -259,10 +259,86 @@ def run_fetch(today: Optional[date] = None) -> int:
     return 0
 
 
+# ------------------------------------------------------------ price probe ----
+
+PROBE_PATH = os.path.join(BACKTEST, "feedb_price_probe.txt")
+PRICE_PROBE_REQUESTS_PATH = os.path.join(BACKTEST, "feedb_price_probe_used.txt")
+
+
+def run_price_probe(now: Optional[datetime] = None) -> int:
+    """About 12 OilPriceAPI requests: how far back does the history reach, and what does a response look like.
+
+    Counted in backtest/feedb_price_probe_used.txt (cap 25, separate from the 1,500 of the backtest proper)."""
+    import requests
+    from src import config
+    from src.price import _price_points
+    api_key = os.environ.get("OILPRICE_API_KEY", "").strip()
+    out: List[str] = []
+
+    def w(text=""):
+        out.append(redact(text))
+        say(text)
+
+    if not api_key:
+        w("NO KEY: OILPRICE_API_KEY is not set")
+    else:
+        counter = RequestCounter(PRICE_PROBE_REQUESTS_PATH, 25)
+        now = now or datetime.now(timezone.utc)
+        base = now.replace(hour=14, minute=0, second=0, microsecond=0)
+        w("OILPRICE HISTORY PROBE, %s UTC, requests used so far %d of 25" % (now.strftime("%Y-%m-%d %H:%M"), counter.used))
+        sess = requests.Session()
+        headers = {"Authorization": "Token %s" % api_key}
+
+        def get(path, params, label):
+            counter.consume()
+            try:
+                r = sess.get(config.OILPRICE_BASE_URL + path, params=params, headers=headers, timeout=30)
+                status, text = r.status_code, r.text or ""
+                body = r.json() if status == 200 else None
+            except Exception as exc:  # noqa: BLE001
+                w("%s: %s %s" % (label, type(exc).__name__, redact(str(exc))[:100]))
+                return
+            pts = _price_points(body) if body is not None else []
+            if pts:
+                gaps = sorted((pts[i + 1][0] - pts[i][0]).total_seconds() / 60 for i in range(len(pts) - 1))
+                w("%s: HTTP %s, %d points, first %s %.2f, last %s %.2f, median gap %s min"
+                  % (label, status, len(pts), pts[0][0].strftime("%m-%d %H:%M"), pts[0][1],
+                     pts[-1][0].strftime("%m-%d %H:%M"), pts[-1][1], "%.0f" % gaps[len(gaps) // 2] if gaps else "-"))
+            else:
+                keys = sorted(body.keys()) if isinstance(body, dict) else type(body).__name__
+                w("%s: HTTP %s, 0 points, keys %s, body %s" % (label, status, keys, redact(text)[:160].replace("\n", " ")))
+
+        for days in (1, 3, 6, 8, 10, 14, 20, 29):
+            day = base - timedelta(days=days)
+            while day.weekday() >= 5:
+                day -= timedelta(days=1)
+            get(config.OILPRICE_RANGE_PATH,
+                {"by_code": config.BRENT_CODE, "by_period[from]": int(day.timestamp()),
+                 "by_period[to]": int((day + timedelta(hours=1)).timestamp()),
+                 "per_page": config.OILPRICE_RANGE_PER_PAGE},
+                "range 1h window %d days back (%s)" % (days, day.strftime("%m-%d %H:%M")))
+        d = base - timedelta(days=3)
+        while d.weekday() >= 5:
+            d -= timedelta(days=1)
+        get(config.OILPRICE_RANGE_PATH,
+            {"by_code": config.BRENT_CODE, "by_period[from]": int(d.timestamp()),
+             "by_period[to]": int((d + timedelta(hours=6)).timestamp()), "per_page": 100},
+            "range 6h window 3 days back")
+        for path in ("/prices/past_week", "/prices/past_month"):
+            get(path, {"by_code": config.BRENT_CODE, "per_page": 100}, path)
+    os.makedirs(BACKTEST, exist_ok=True)
+    with open(PROBE_PATH, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(out) + "\n")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--fetch-only", action="store_true", help="bank the headlines and stop")
+    p.add_argument("--probe-prices", action="store_true", help="about 12 OilPriceAPI requests: how far back is history")
     a = p.parse_args(argv)
+    if a.probe_prices:
+        return run_price_probe()
     if a.fetch_only:
         return run_fetch()
     say("nothing to do yet: use --fetch-only")
