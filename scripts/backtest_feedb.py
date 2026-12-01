@@ -1089,19 +1089,8 @@ def build_report(result: SimResult, rows: List[dict], book: PriceBook, cache: Sc
     w("=" * 100)
     w("")
     w("IN PLAIN WORDS")
-    first_price, last_price = (priced[0], priced[-1]) if priced else (None, None)
-    best = leaderboard.ranked(table)[0] if table.get("started") else None
+    plain_at = len(out)          # filled in at the end, once the standings are known
     base_bots = {b["key"]: b for b in table["bots"]}
-    losers = [b for b in table["bots"] if b["balance_now"] < 100]
-    w("This replays the live feed B pipeline over a month of banked headlines, as if it had run every hour. It is a simulation, not a record "
-      "of trades. Every bot starts with 100 USD at the first simulated hour.")
-    if table.get("started"):
-        w("Over %s to %s (%d simulated hours) %d of the 6 original bots finished below 100 USD. The best original bot ended on %.2f USD (%s); "
-          "the worst on %.2f USD. Buy and hold ended on %.2f USD."
-          % (rows[0]["run_utc"][:16], rows[-1]["run_utc"][:16], n, len(losers), best["balance_now"], best["label"],
-             min(b["balance_now"] for b in table["bots"]), (table["benchmark"] or {}).get("balance_now") or 100.0))
-    if result.stopped:
-        w("THIS RUN IS INCOMPLETE: %s. Rows simulated: %d of %d planned." % (result.stopped, result.done, len(result.times)))
     w("")
     w("WHAT WAS SIMULATED")
     w("period covered: %s to %s UTC" % (rows[0]["run_utc"][:16], rows[-1]["run_utc"][:16]))
@@ -1111,6 +1100,15 @@ def build_report(result: SimResult, rows: List[dict], book: PriceBook, cache: Sc
     w("hours with zero headlines (nothing new, score carried forward): %d" % len(zero))
     w("hours with the market open (CME calendar, as live): %d of %d" % (len(open_rows), n))
     w("hours scored from fresh news: %d; carried from an earlier hour: %d; scoring or news errors: %d" % (len(live_scored), len(carried), len(errors)))
+    stale_open = [r for r in open_rows if (outcomes.quote_age_minutes(r) is None or outcomes.quote_age_minutes(r) > 30)]
+    by_day: Dict[str, int] = {}
+    for r in stale_open:
+        by_day[r["run_utc"][:10]] = by_day.get(r["run_utc"][:10], 0) + 1
+    w("market-open hours with no fresh price (quote missing or older than 30 minutes, so excluded from the prediction check): %d%s"
+      % (len(stale_open), (" (" + ", ".join("%s: %d" % kv for kv in sorted(by_day.items())) + ")") if by_day else ""))
+    empty = sorted(k for k, v in book.windows.items() if v["n"] == 0)
+    w("OilPriceAPI hour windows that came back empty (a vendor gap, or a failed call): %d%s"
+      % (len(empty), (", from %s to %s" % (empty[0][:16], empty[-1][:16])) if empty else ""))
     if scored_vals:
         w("score distribution (all rows with a score): mean %+.2f, min %d, max %d" % (sum(scored_vals) / len(scored_vals), min(scored_vals), max(scored_vals)))
         dist = {}
@@ -1145,18 +1143,20 @@ def build_report(result: SimResult, rows: List[dict], book: PriceBook, cache: Sc
         luck_text = ""
         if bot.get("calendar") or bot.get("trend_only"):
             luck_text = "n/a, reads no news"
-        elif entry["trades"] < leaderboard.MIN_TRADES_FOR_LUCK:
-            luck_text = "too few trades (%d, need %d)" % (entry["trades"], leaderboard.MIN_TRADES_FOR_LUCK)
+        elif entry["trades"] == 0:
+            luck_text = "no trades, nothing to test"
         elif not with_luck:
             luck_text = "skipped"
         else:
             lc = luck_counts(bot, base_race, entry["total_usd"])
             if lc:
                 luck[bot["key"]] = lc
-                luck_text = "%d of %d shifts matched or beat it (p=%.3f)" % (lc[0], lc[1], (lc[0] + 1) / (lc[1] + 1))
+                luck_text = "%d of %d shifts matched or beat it (p=%.3f)%s" % (
+                    lc[0], lc[1], (lc[0] + 1) / (lc[1] + 1),
+                    "" if entry["trades"] >= leaderboard.MIN_TRADES_FOR_LUCK else "; only %d trade%s, weak evidence" % (entry["trades"], "" if entry["trades"] == 1 else "s"))
             else:
                 luck_text = "too few rows to shift"
-        label = entry["label"] + (" (reference, not a bot)" if bot.get("reference") else "")
+        label = "Reference: Bot 1 rules, same rows" if bot.get("reference") else entry["label"]
         w(hdr % (label[:46], "%.2f" % entry["balance_now"], entry["trades"], entry["winners"],
                  "%+.2f%%" % s["worst_pct"] if s["worst_pct"] is not None else "-", "%.1f%%" % s["max_dd"], luck_text))
 
@@ -1175,7 +1175,8 @@ def build_report(result: SimResult, rows: List[dict], book: PriceBook, cache: Sc
     w("")
 
     w("DOES THE SCORE PREDICT THE PRICE? (market open rows, fresh quote, market open at the horizon; the clean sample from scripts/hypotheses.py)")
-    out.extend(prediction_lines(rows))
+    pred_lines = prediction_lines(rows)
+    out.extend(pred_lines)
     w("")
 
     w("VALIDATION AGAINST LIVE FEED B (is the rebuild faithful?)")
@@ -1187,12 +1188,75 @@ def build_report(result: SimResult, rows: List[dict], book: PriceBook, cache: Sc
         w("  - " + line)
     w("")
 
+    w("THE TRADES (closed trades, per unit, before sizing; a bot whose trades are identical to an earlier bot's is not repeated)")
+    shown = {}
+    for bot, entry in all_bots:
+        sm = summaries[bot["key"]]
+        sig = [(t["entry_utc"], t["exit_utc"], t["side"]) for t in sm["trades"]]
+        if not sm["trades"] and not entry.get("open"):
+            continue
+        twin = next((k for k, v in shown.items() if v == sig), None)
+        shown[bot["key"]] = sig
+        if twin and sig:
+            w("  %s: same trades as %s" % (entry["label"], summaries[twin]["entry"]["label"]))
+            continue
+        w("  %s: %d closed trade%s%s" % (entry["label"], len(sm["trades"]), "" if len(sm["trades"]) == 1 else "s",
+                                       ", then still open: %s from %s" % (entry["open"]["side"], entry["open"]["entry_price"]) if entry.get("open") else ""))
+        for t in sm["trades"][:12]:
+            w("      %-5s in %s at %.2f, out %s at %.2f (%s), %+.2f%%"
+              % (t["side"], str(t["entry_utc"])[:16], t["entry_price"] or 0.0, str(t["exit_utc"])[:16], t["exit_price"] or 0.0,
+                 t["reason"], t["pnl_pct"]))
+        if len(sm["trades"]) > 12:
+            w("      ... and %d more" % (len(sm["trades"]) - 12))
+    w("")
+
     w("COST AND REQUESTS")
     w("NewsAPI.ai requests used to bank the headlines: %s of %d (backtest/feedb_archive/requests_used.txt)"
       % (RequestCounter(REQUESTS_PATH, MAX_REQUESTS).used, MAX_REQUESTS))
     w("OilPriceAPI requests used: %d of %d" % (book.counter.used, book.counter.cap))
     w("model calls used: %d of %d; model spend from the scorer's usage figures: $%.2f (%d answers cached, %d failed answers)"
       % (calls_used, MAX_MODEL_CALLS, cache.spend_usd(), len(cache.hits), sum(1 for e in cache.entries if not e["ok"])))
+    # ---- the plain words, from the numbers above
+    plain: List[str] = []
+    vals = [int(_f(r["score"])) for r in rows if _f(r.get("score")) is not None]
+    n_bar = sum(1 for v in vals if abs(v) >= config.ENTRY_LONG_SCORE)
+    n_bar4 = sum(1 for v in vals if abs(v) >= 4)
+    bench = table.get("benchmark") or {}
+    originals = table["bots"]
+    plain.append("This replays the live feed B pipeline (the real src/feed_b.py code) over %d hours of banked NewsAPI.ai headlines, %s to %s, as if it had "
+                 "run every hour. It is a simulation, not a record of trades. Every bot starts with 100 USD on the first simulated row."
+                 % (n, rows[0]["run_utc"][:10], rows[-1]["run_utc"][:10]))
+    if bench.get("first_price"):
+        plain.append("Over the same hours Brent moved from %.2f to %.2f (%+.1f%%), so buy and hold ended on %.2f USD after a worst fall of %.1f%%."
+                     % (bench["first_price"], bench["last_price"], bench["pct"], bench["balance_now"], max_drawdown_pct(priced)))
+    plain.append("The model's scores were mild: they ran from %+d to %+d with a mean of %+.2f, and reached the +6 / -6 entry bar in only %d of %d hours "
+                 "(%d hours reached +4 / -4). So the original rules (Bot 1, 2 and 6) made %s trade(s) in a month, and the lower bar (Bot 3, 4) %s."
+                 % (min(vals), max(vals), sum(vals) / len(vals), n_bar, len(vals), n_bar4,
+                    "/".join(str(base_bots[k]["trades"]) for k in ("original", "hold_longer", "opposite")),
+                    "/".join(str(base_bots[k]["trades"]) for k in ("lower_bar", "lower_bar_hold"))))
+    made = [e for e in originals if e["balance_now"] > 100.0]
+    plain.append("Of the 6 original bots, %d finished above 100 USD and %d below: %s."
+                 % (len(made), len(originals) - len(made),
+                    "; ".join("%s %.2f" % (e["label"].split(":")[0], e["balance_now"]) for e in originals)))
+    if c2.get("started"):
+        c2e = c2["bots"]
+        plain.append("Of bots 7 to 16, %d finished above 100 USD: %s."
+                     % (sum(1 for e in c2e if e["balance_now"] > 100.0),
+                        "; ".join("%s %.2f" % (e["label"].split(":")[0], e["balance_now"]) for e in c2e)))
+    if bench.get("balance_now"):
+        beat = [e["label"].split(":")[0] for e in originals + (c2.get("bots") or []) if e["balance_now"] > bench["balance_now"]]
+        plain.append("%d of %d bots finished ahead of buy and hold (%s), mostly by staying out of a falling market, which is not the same as reading news well."
+                     % (len(beat), len(originals) + len(c2.get("bots") or []), ", ".join(beat) or "none"))
+    few = max(e["trades"] for e in originals + (c2.get("bots") or []) if e["key"] not in ("calendar", "trend_only"))
+    plain.append("The luck check needs at least %d trades to mean much; the most any news reading bot made was %d, so no bot's result here can be told "
+                 "apart from luck." % (leaderboard.MIN_TRADES_FOR_LUCK, few) if few < leaderboard.MIN_TRADES_FOR_LUCK else
+                 "Read the luck check column: a bot is only interesting if few shifts of its own scores match or beat it.")
+    plain.append("The score did not predict the next move: see the prediction section (correlations near zero, none significant against the circular shift test)."
+                 if all("SIGNAL" not in l for l in pred_lines) else
+                 "At least one prediction test came out as a SIGNAL against the circular shift test: see the prediction section, and remember several tests were run.")
+    if result.stopped:
+        plain.append("THIS RUN IS INCOMPLETE: %s. Rows simulated: %d of %d planned." % (result.stopped, result.done, len(result.times)))
+    out[plain_at:plain_at] = plain
     return redact("\n".join(out)) + "\n"
 
 

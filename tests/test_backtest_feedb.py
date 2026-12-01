@@ -486,3 +486,17 @@ def test_a_dead_model_key_stops_after_a_few_failures_instead_of_eating_the_cap(t
                       bt.ScoreCache(str(tmp_path / "s.jsonl")))
     assert len(n) == bt.MAX_FAILED_SCORES_IN_A_ROW and "failed" in res.stopped
     assert FAKE_KEY not in open(str(tmp_path / "s.jsonl")).read()
+
+
+def test_report_builds_from_a_small_simulation_and_leaks_nothing(tmp_path):
+    arts = [banked(i, "2026-11-20T%02d:%02d:00Z" % (9 + i // 4, 10 + 10 * (i % 4)), "2026-11-20T%02d:%02d:00Z" % (9 + i // 4, 10 + 10 * (i % 4)))
+            for i in range(0, 56)]
+    res, calls, api, cache, counter, book = sim(tmp_path, arts, n_hours=12)
+    rows = bt.finished_rows(res.store, book, [], [])
+    text = bt.build_report(res, rows, book, cache, counter.used, {"first": "a", "last": "b", "fetched_at": "c"},
+                           sim_headlines=res.store.tabs[feed_b.HEADLINES_B], with_luck=False)
+    for part in ("IN PLAIN WORDS", "STANDINGS", "100 USD is now", "Buy and hold", "DOES THE SCORE PREDICT", "VALIDATION AGAINST LIVE",
+                 "HOW THIS SIMULATION DIFFERS", "COST AND REQUESTS", "model spend"):
+        assert part in text
+    assert "Bot 16: Trend only" in text and "Bot 7: Wide stop" in text
+    assert FAKE_KEY not in text
