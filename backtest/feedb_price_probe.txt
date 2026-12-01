@@ -1,0 +1,12 @@
+OILPRICE HISTORY PROBE, 2026-12-01 17:39 UTC, requests used so far 0 of 25
+range 1h window 1 days back (11-30 14:00): HTTP 200, 24 points, first 11-30 14:02 96.32, last 11-30 14:56 95.80, median gap 2 min
+range 1h window 3 days back (11-27 14:00): HTTP 200, 33 points, first 11-27 14:01 95.61, last 11-27 14:56 95.35, median gap 1 min
+range 1h window 6 days back (11-25 14:00): HTTP 200, 24 points, first 11-25 14:01 92.89, last 11-25 14:56 93.04, median gap 2 min
+range 1h window 8 days back (11-23 14:00): HTTP 200, 25 points, first 11-23 14:01 90.05, last 11-23 14:56 90.73, median gap 2 min
+range 1h window 10 days back (11-20 14:00): HTTP 200, 27 points, first 11-20 14:01 91.56, last 11-20 14:56 90.65, median gap 2 min
+range 1h window 14 days back (11-17 14:00): HTTP 200, 25 points, first 11-17 14:00 93.74, last 11-17 14:56 93.89, median gap 2 min
+range 1h window 20 days back (11-11 14:00): HTTP 200, 25 points, first 11-11 14:01 92.76, last 11-11 14:56 93.13, median gap 2 min
+range 1h window 29 days back (11-02 14:00): HTTP 200, 0 points, keys ['data', 'status'], body {"status":"success","data":{"prices":[],"metadata":{"instrument_disclosures":[{"instrument":"front_month_futures","display_name":"ICE Brent Crude front-month fu
+range 6h window 3 days back: HTTP 200, 100 points, first 11-27 16:55 93.92, last 11-27 19:56 95.28, median gap 1 min
+/prices/past_week: HTTP 200, 100 points, first 12-01 13:50 93.26, last 12-01 17:30 94.25, median gap 1 min
+/prices/past_month: HTTP 200, 100 points, first 12-01 14:02 93.42, last 12-01 17:38 94.24, median gap 1 min
