@@ -1,0 +1,77 @@
+name: backtest_feedb
+
+# Feed B backtest. Banks a month of NewsAPI.ai headlines (the free tier forgets
+# anything older than 30 days), then replays feed B over them hour by hour.
+# Hard caps, all counted in files and enforced in code: 400 NewsAPI.ai requests,
+# 1,500 OilPriceAPI requests, 800 model calls. Manual only.
+#
+# mode fetch   bank the headlines only
+# mode score   simulate, price, score, trade (resumable)
+# mode report  rebuild standings and the report from the saved rows
+# mode all     fetch, score, report
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "fetch | score | report | all"
+        type: choice
+        options: [fetch, score, report, all]
+        default: all
+
+permissions:
+  contents: write
+
+# Own queue. Never the hourly bot's group, never feed B's.
+concurrency:
+  group: oil-pilot
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the backtest
+        env:
+          NEWSAPI_AI_KEY: ${{ secrets.NEWSAPI_AI_KEY }}
+          OILPRICE_API_KEY: ${{ secrets.OILTRACKER }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$MODE" in
+            fetch)  python -m scripts.backtest_feedb --fetch-only ;;
+            score)  python -m scripts.backtest_feedb --score ;;
+            report) python -m scripts.backtest_feedb --report ;;
+            *)      python -m scripts.backtest_feedb --fetch-only
+                    python -m scripts.backtest_feedb --score
+                    python -m scripts.backtest_feedb --report ;;
+          esac
+      # Runs even if the job failed part way, so counters, the archive and the rows
+      # done so far are never lost. Missing files are tolerated.
+      - name: Commit the results
+        if: always()
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in backtest/feedb_archive backtest/feedb_prices.csv backtest/feedb_calls_used.txt \
+                   backtest/feedb_prices_used.txt backtest/feedb_30d_rows.csv \
+                   backtest/feedb_30d_report.txt backtest/feedb_30d_headlines.csv; do
+            [ -e "$f" ] && git add "$f"
+          done
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "Feed B backtest: ${MODE:-run} results"
+            git pull --rebase -q origin main || true
+            git push
+          fi
