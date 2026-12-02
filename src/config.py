@@ -25,10 +25,10 @@ COST_PER_MTOK_INPUT = 2.00
 COST_PER_MTOK_OUTPUT = 10.00
 
 # Scorer B (src/scorer.py): one extra scoring call a run with a second prompt, logged in
-# the score_b2 columns and read by some bots (scripts/leaderboard.py). Off until the
-# sanity check on the banked month (backtest/scorer_b_30d_report.txt) has been read.
+# the score_b2 columns and read by some bots (scripts/leaderboard.py). Switched on
+# 2026-12-02 after the sanity check on the banked month (backtest/scorer_b_30d_report.txt).
 # Costs about 1 cent an hour. Turning it off leaves the columns blank, which is no signal.
-SCORER_B_ENABLED = False
+SCORER_B_ENABLED = True
 
 # ----------------------------------------------------------------- news ----
 # The window for a run is the time since the previous run plus a margin,

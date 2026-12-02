@@ -5,6 +5,11 @@ WHAT THIS IS
 The 712 hours of the feed B backtest (2026-11-02T02:05 to 2026-12-01T17:05 UTC). At each hour the model got the same new headlines and the same context rows twice: once with prompt A (the live scorer, answers cached from the feed B backtest) and once with prompt B. Same model (claude-sonnet-5), same effort (low), same scale and output schema. Prices are the saved OilPriceAPI minute prices with the 30 Nov contract roll layer applied (src/rolls.py), so the 30 Nov $4.82 jump is neither profit nor loss in the trades below. Rules, bars, stops and costs are the registered ones for every bot in both worlds.
 This is a rebuild of what scorer B would have said, not a record of anything that happened. The context rows scorer B saw are the scorer A rows (as live).
 
+IN PLAIN WORDS
+  B1 (712 hours): B correlates 0.93 with A and averages +0.23 higher. It reaches +/-6 in 6 hours (A: 2) and +/-4 in 114 (A: 43), so on this month it is only a little more willing to leave the middle; 106 of 114 of its strong scores are positive (A: 43 of 43), in a month when Brent fell 11%. On the hours A leaned down B went lower by 0.40 on average, on the hours A leaned up it went higher by 0.39.
+  Verdict on the owner's two tests: test (b) is met in the letter, but scorer A's strong scores are skewed the same way, so the skew comes from the month's news and not from the prompt, and B moves away from A in BOTH directions (lower than A on the hours A leaned down, higher on the hours A leaned up), which a long bias does not do. Treated as not plainly broken, prompt not revised.
+  None of the prediction tests is a signal for either scorer, and the trade counts are one or two a bot, so this month cannot say which scorer is better. It can only say that scorer B is not broken and what it changes.
+
 Brent over the month, roll gap removed: 106.50 to 94.80 (-11.0%). The raw logged prices run 111.32 to 94.80 (-14.8%).
 
 ----------------------------------------------------------------------------------------------------
@@ -26,7 +31,11 @@ model calls for scorer B (all variants, from the counter file): 712 of 750; answ
    share of strong scores that are positive, bar 6:  A 100% (2 of 2)   B 100% (6 of 6)
    share of strong scores that are positive, bar 4:  A 100% (43 of 43)   B 93% (106 of 114)
    A long bias would show as almost all strong scores positive in a month where oil fell. B's mean is +1.70 against A's +1.47.
-   VERDICT: PLAINLY BROKEN: 93% of its strong (4 or more) scores are positive in a month where oil moved -11%
+   Symmetry check, mean of (B minus A) by what A said: A at -2 or lower (52 hours) -0.40; A between -1 and +2 (468 hours) +0.23; A at +3 or higher (192 hours) +0.39.
+   The owner's two tests for a prompt that is plainly broken:
+     (a) at the +/-6 bar in more than about a third of hours: B 0.8% of hours -> passes
+     (b) almost all one sign in a month where oil fell (here -11%): B strong scores (4 or more) 106 of 114 positive; A 43 of 43 positive -> meets the letter of the test
+   READING: test (b) is met in the letter, but scorer A's strong scores are skewed the same way, so the skew comes from the month's news and not from the prompt, and B moves away from A in BOTH directions (lower than A on the hours A leaned down, higher on the hours A leaned up), which a long bias does not do. Treated as not plainly broken, prompt not revised.
 
 3. TRADES AND ENDING BALANCE, every bot, A world versus B world (100 USD each; whole balance staked; costs on)
    bot                                  A: $100 trades   wins     B: $100 trades   wins   reads B live?

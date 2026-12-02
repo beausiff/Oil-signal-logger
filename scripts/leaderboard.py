@@ -113,7 +113,7 @@ REFERENCE_BOT = {"key": "original_same_window", "label": "Bot 1 over the same wi
 SCORER_B_BOTS = ("original", "hold_longer", "opposite",
                  "wide_stop", "vol_stop", "short_hold", "fade_24h", "trend_filter",
                  "event_standaside", "vol_size", "safeguards", "trend_bar")
-SCORER_B_SWITCH_PATH = os.path.join("data", "scorer_b_switch.txt")
+SCORER_B_SWITCH_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "scorer_b_switch.txt")
 
 
 def score_source(bot: dict) -> str:

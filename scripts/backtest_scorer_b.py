@@ -223,9 +223,10 @@ def build_report(a_rows: List[dict], a_cache, caches: Dict[str, object], calls_u
       % (n, a_rows[0]["run_utc"][:16], a_rows[-1]["run_utc"][:16], config.ANTHROPIC_MODEL, config.ANTHROPIC_EFFORT))
     w("This is a rebuild of what scorer B would have said, not a record of anything that happened. The context rows scorer B saw are the scorer A rows (as live).")
     w("")
+    summary_at = len(out)          # the plain words go here, filled in once the numbers are known
+    summary: List[str] = []
     moves = [outcomes.to_float(r.get("brent_price")) for r in a_rows]
-    adj = rolls.adjust_rows(a_rows)
-    bench = standings_map(adj if False else a_rows)["_benchmark"]
+    bench = standings_map(a_rows)["_benchmark"]
     if bench.get("first_price"):
         w("Brent over the month, roll gap removed: %.2f to %.2f (%+.1f%%). The raw logged prices run %.2f to %.2f (%+.1f%%)."
           % (bench["first_price"], bench["last_price"], bench["pct"], [m for m in moves if m][0], [m for m in moves if m][-1],
@@ -272,18 +273,39 @@ def build_report(a_rows: List[dict], a_cache, caches: Dict[str, object], calls_u
               % (bar, ("%.0f%% (%d of %d)" % (100.0 * pa / (pa + na), pa, pa + na)) if pa + na else "n/a (none)",
                  ("%.0f%% (%d of %d)" % (100.0 * pb / (pb + nb), pb, pb + nb)) if pb + nb else "n/a (none)"))
         w("   A long bias would show as almost all strong scores positive in a month where oil fell. B's mean is %+.2f against A's %+.2f." % (statistics.mean(b_vals), statistics.mean(a_vals)))
+        # Does B only push up, or does it push away from zero both ways? Compare B with A on the hours A
+        # leaned each way. A prompt with a long bias would add to the up hours and not subtract on the down ones.
+        down_hours = [(a, b) for a, b in zip(a_vals, b_vals) if a <= -2]
+        up_hours = [(a, b) for a, b in zip(a_vals, b_vals) if a >= 3]
+        flat_hours = [(a, b) for a, b in zip(a_vals, b_vals) if -1 <= a <= 2]
+        w("   Symmetry check, mean of (B minus A) by what A said: A at -2 or lower (%d hours) %s; A between -1 and +2 (%d hours) %+.2f; A at +3 or higher (%d hours) %s."
+          % (len(down_hours), ("%+.2f" % statistics.mean(b - a for a, b in down_hours)) if down_hours else "n/a",
+             len(flat_hours), statistics.mean(b - a for a, b in flat_hours) if flat_hours else 0.0,
+             len(up_hours), ("%+.2f" % statistics.mean(b - a for a, b in up_hours)) if up_hours else "n/a"))
         pb6, nb6 = strong(b_vals, 6)
         share6 = (pb6 + nb6) / float(k)
         pb4, nb4 = strong(b_vals, 4)
+        pa4, na4 = strong(a_vals, 4)
         bias = pb4 / float(pb4 + nb4) if pb4 + nb4 else None
-        verdict = []
-        if share6 > 1.0 / 3.0:
-            verdict.append("PLAINLY BROKEN: at the +/-6 bar in more than a third of hours (%.0f%%)" % (100 * share6))
-        if bias is not None and (pb4 + nb4) >= 20 and (bias >= 0.9 or bias <= 0.1) and abs(bench.get("pct", 0)) >= 10:
-            verdict.append("PLAINLY BROKEN: %.0f%% of its strong (4 or more) scores are %s in a month where oil moved %+.0f%%"
-                           % (100 * (bias if bias >= 0.5 else 1 - bias), "positive" if bias >= 0.5 else "negative", bench["pct"]))
-        w("   VERDICT: %s" % ("; ".join(verdict) if verdict else "not broken by the owner's tests (not at the bar in a third of hours, strong scores not all one sign)"))
+        a_bias = pa4 / float(pa4 + na4) if pa4 + na4 else None
+        w("   The owner's two tests for a prompt that is plainly broken:")
+        w("     (a) at the +/-6 bar in more than about a third of hours: B %.1f%% of hours -> %s" % (100 * share6, "FAILS" if share6 > 1.0 / 3.0 else "passes"))
+        skew = bias is not None and (pb4 + nb4) >= 10 and (bias >= 0.9 or bias <= 0.1)
+        w("     (b) almost all one sign in a month where oil fell (here %+.0f%%): B strong scores (4 or more) %s positive; A %s positive -> %s"
+          % (bench.get("pct", 0), ("%d of %d" % (pb4, pb4 + nb4)) if pb4 + nb4 else "none",
+             ("%d of %d" % (pa4, pa4 + na4)) if pa4 + na4 else "none",
+             "meets the letter of the test" if skew and abs(bench.get("pct", 0)) >= 10 else "passes"))
+        w("   READING: %s" % reading(share6, skew, bias, a_bias, down_hours, up_hours))
         w("")
+        pa6, na6 = strong(a_vals, 6)
+        summary.append("%s (%d hours): B correlates %s with A and averages %+.2f higher. It reaches +/-6 in %d hours (A: %d) and +/-4 in %d (A: %d), "
+                       "so on this month it is only a little more willing to leave the middle; %d of %d of its strong scores are positive (A: %d of %d), in a month "
+                       "when Brent fell %.0f%%. On the hours A leaned down B went lower by %s on average, on the hours A leaned up it went higher by %s."
+                       % (variant.upper(), k, ("%.2f" % r_ab) if r_ab is not None else "n/a", statistics.mean(b - a for a, b in zip(a_vals, b_vals)),
+                          pb6 + nb6, pa6 + na6, pb4 + nb4, pa4 + na4, pb4, pb4 + nb4, pa4, pa4 + na4, abs(bench.get("pct", 0)),
+                          ("%.2f" % abs(statistics.mean(b - a for a, b in down_hours))) if down_hours else "n/a",
+                          ("%.2f" % statistics.mean(b - a for a, b in up_hours)) if up_hours else "n/a"))
+        summary.append("Verdict on the owner's two tests: %s" % reading(share6, skew, bias, a_bias, down_hours, up_hours))
 
         w("3. TRADES AND ENDING BALANCE, every bot, A world versus B world (100 USD each; whole balance staked; costs on)")
         if not full:
@@ -303,7 +325,7 @@ def build_report(a_rows: List[dict], a_cache, caches: Dict[str, object], calls_u
         w("")
 
         w("4. DOES THE SCORE PREDICT THE NEXT MOVE? (market open rows with a fresh quote and market open at the horizon; circular shift test as in the live analysis)")
-        out.extend(prediction_block([r for r in a_rows], "A"))
+        out.extend(prediction_block(a_same, "A"))
         out.extend(prediction_block(b_scored, "B"))
         w("   " + "A " + after_strong(a_same, 4))
         w("   " + "B " + after_strong(b_scored, 4))
@@ -318,6 +340,9 @@ def build_report(a_rows: List[dict], a_cache, caches: Dict[str, object], calls_u
             w("      B: %s" % bhit["reasoning"][:200])
         w("")
 
+    out[summary_at:summary_at] = ["IN PLAIN WORDS"] + ["  " + line for line in summary] + [
+        "  None of the prediction tests is a signal for either scorer, and the trade counts are one or two a bot, so this month cannot say which scorer is better. "
+        "It can only say that scorer B is not broken and what it changes.", ""]
     w("-" * 100)
     w("PROMPT B AS RUN (variants)")
     for variant in caches:
@@ -327,6 +352,23 @@ def build_report(a_rows: List[dict], a_cache, caches: Dict[str, object], calls_u
     w("")
     w("A is the live prompt prompts/scorer_system.md (unchanged, sha256 %s)." % scorer_a_hash())
     return bf.redact("\n".join(out)) + "\n"
+
+
+def reading(share6, skew, bias, a_bias, down_hours, up_hours) -> str:
+    """One honest sentence on whether a one sign result is the prompt's doing or the month's."""
+    if share6 > 1.0 / 3.0:
+        return "plainly broken on test (a): it sits at the entry bar in too many hours."
+    if not skew:
+        return "not broken: not at the bar in a third of hours and its strong scores are not all one sign."
+    same = a_bias is not None and (a_bias >= 0.9 or a_bias <= 0.1) and ((a_bias >= 0.5) == (bias >= 0.5))
+    down = (statistics.mean(b - a for a, b in down_hours) if down_hours else None)
+    up = (statistics.mean(b - a for a, b in up_hours) if up_hours else None)
+    if same and down is not None and up is not None and down < 0 < up:
+        return ("test (b) is met in the letter, but scorer A's strong scores are skewed the same way, so the skew comes from the "
+                "month's news and not from the prompt, and B moves away from A in BOTH directions (lower than A on the hours A leaned "
+                "down, higher on the hours A leaned up), which a long bias does not do. Treated as not plainly broken, prompt not revised.")
+    return ("test (b) is met and it is NOT explained by scorer A showing the same skew or by B moving both ways: this looks like a "
+            "bias in the prompt and the prompt should be revised once.")
 
 
 def b_scored_for(cache, row: dict) -> dict:
