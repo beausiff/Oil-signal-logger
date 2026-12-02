@@ -390,3 +390,32 @@ def test_main_run_walks_the_30_nov_roll_without_a_stop(monkeypatch):
     assert "roll_step_unconfirmed" in notes[0]
     assert any("roll_rebased_gap=4.82" in n for n in notes)
     assert [float(r["brent_price"]) for r in client.records("signals")[3:]] == [90.80, 95.62, 95.62, 90.64, 90.70]  # as logged
+
+
+def test_when_the_position_cannot_be_rebased_the_price_is_not_acted_on(monkeypatch):
+    """A state tab with no roll_applied column cannot make the rebase idempotent, so a
+    confirmed roll must not leave the rules comparing a new contract price to an old entry."""
+    from tests.fakes import FakeSheets
+    from tests.test_main import _FrozenDatetime
+    from src import sheets
+    client = FakeSheets()
+    monkeypatch.setattr(sheets, "open_client", lambda dry_run=False: client)
+    monkeypatch.setattr(main.sheets, "open_client", lambda dry_run=False: client)
+    monkeypatch.setattr(main, "datetime", _FrozenDatetime)
+    monkeypatch.setattr(main.news, "collect", lambda known, now, **k: [])
+    monkeypatch.setattr(main.price_client, "fetch_brent_range", lambda a, b, session=None: [])
+    history = nov30_rows()[:6]
+    for h in history:
+        h.update(score="2", confidence="low", direction="neutral", rules_version="v2")
+    client.append("signals", history)
+    state = {"position": "long", "entry_price": 96.26, "entry_utc": dt(30, 4, 5).isoformat(), "entry_score": 4,
+             "best_price": 96.78, "trade_id": "T-1", "last_run_utc": dt(30, 23, 5).isoformat()}   # no roll_applied key
+    client.state = state
+    from src import price as price_client
+    _FrozenDatetime.now_value = dt(1, 0, 5, month=12)
+    quote = price_client.PriceQuote(price=90.64, price_time_utc=dt(30, 23, 10).isoformat())
+    monkeypatch.setattr(main.price_client, "fetch_brent", lambda *a, **k: quote)
+    assert main.run(force=True) == 0
+    row = client.records("signals")[-1]
+    assert "no_roll_applied_column" in row["notes"] and client.records("trades") == []
+    assert float(client.get_state()["entry_price"]) == 96.26       # untouched

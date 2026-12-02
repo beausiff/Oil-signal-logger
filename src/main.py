@@ -267,6 +267,10 @@ def run(dry_run: bool = False, force: bool = False) -> int:
         if roll_note:
             notes.append(roll_note)
             print(roll_note)
+            if "not_applied" in roll_note:
+                # The position could not be moved onto the new contract, so the price must
+                # not be compared with it either: no stop, no entry on this run.
+                rule_price = None
     except Exception as exc:  # noqa: BLE001 - never fail the run over the roll layer
         notes.append("roll_layer_failed:%s" % type(exc).__name__)
 
