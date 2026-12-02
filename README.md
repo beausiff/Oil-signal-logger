@@ -388,3 +388,34 @@ pair by pair (Bot 1 vs Bot 1B ... Bot 6 vs Bot 6B). Paper only, no broker.
 - Code: `src/news_b.py`, `src/feed_b.py`, `scripts/leaderboard_b.py`,
   `scripts/feed_b_probe.py`, `scripts/feed_b_page.py`. Secret: `NEWSAPI_AI_KEY`
   (sent in the request body, never printed or stored).
+
+
+---
+
+## Contract rolls (a data fix on top of the logged prices)
+
+The price feed is a continuous "front month" Brent price. On the last business day of each
+month the front ICE contract expires (19:30 London) and the feed moves to the next month,
+which can trade several dollars away. That jump is not a market move: a trader who rolled
+the position would have neither made nor lost it. On 2026-11-30 it was $4.82 and stopped
+out Bots 3 and 4 on 96.26 -> 90.80. `backtest/roll_fault_report.txt` has the evidence and what
+is not proven; `backtest/roll_restated_standings.txt` has every standing before and after.
+
+* `src/rolls.py`: the calendar, the detection rule (a step of at least 2.5 percent in the
+  expiry window AND a flip flop, the expired contract re-served at its old price and the new
+  level returning; a step alone is never a roll) and the adjustment. No bot rule, bar, stop or
+  cost changed.
+* `data/contract_rolls.csv`: the audit trail. One row per roll with `applied` yes or no,
+  the old and new price, the gap, how it was determined. Rebuild with `python -m scripts.roll_table`.
+  Suspected rolls without a flip flop are listed with `applied=no` and never used.
+* Raw prices in the sheet stay as logged. `scripts.leaderboard.race_rows` is the one place
+  that applies the layer, so the standings, feed B pairs, `bot_trades`, buy and hold and the race
+  page all read through it. A position open at a roll has its entry and best price moved down by
+  the gap; a re-served price of the expired contract is moved onto the new contract.
+* Live (`src/main.py`, `src/feed_b.py`): outside the days around an expiry nothing changes. Inside,
+  a step is not acted on for one run, and a confirmed roll moves the open position once (the
+  `roll_applied` column on the `state` tab and `feed_b_state` stops it happening twice).
+  Failing soft means the price is used as logged.
+* The hourly backup also rewrites `backup/leaderboard.json`, `backup/bot_trades.json` and
+  `backup/leaderboard_b.json` from the CSVs it just exported (`scripts/refresh_json.py`). They
+  were weekly before.

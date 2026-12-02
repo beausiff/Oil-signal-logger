@@ -1,0 +1,58 @@
+CONTRACT ROLL FAULT REPORT
+==============================================================================
+Written by scripts/roll_reports.py from committed data. Raw logged prices are untouched.
+
+SHORT VERSION
+On 2026-11-30, the day the front ICE Brent contract expired, the price feed switched from the expiring month to the next month, which traded $4.82 lower. For about five hours it served BOTH: the expired contract frozen at 95.62 (re-served to the cent) and the live next month contract at about 90.80. Bots 3 and 4 were stopped out on a roll, not on the market. This is a data fault, not a market move.
+PROVEN for 30 Nov (two price levels interleaved in the minute feed, the old one frozen at one value). NOT proven for 30 Sep and 30 Oct: the same size step at the same moment, but no minute data and no flip flop in the hourly rows, so those are listed as suspected and are NOT adjusted.
+
+1. THE 30 NOV EVIDENCE, HOURLY LOG (backup/signals.csv)
+  run (UTC)         logged price  price_time (UTC)
+  2026-11-30T19:05  95.75         11-30T19:01:10
+  2026-11-30T20:05  95.62         11-30T20:01:16
+  2026-11-30T21:05  90.8          11-30T21:05:23
+  2026-11-30T22:05  95.62         11-30T21:55:41
+  2026-11-30T23:05  95.62         11-30T22:56:12
+  2026-12-01T00:05  90.64         11-30T23:10:17
+  2026-12-01T01:05  90.7          12-01T01:00:19
+  2026-12-01T02:05  90.61         12-01T01:56:09
+  Read: 95.62 at 20:01, 90.80 at 21:05, 95.62 again at 21:55 and 22:56, then 90.64 at 23:10 and about 90.7 after. The same value to the cent coming back after a 5 percent step is not what a market does. The exit that matters: Bots 3 and 4 were long from 96.26 with a 3 percent trailing stop from a best price of 96.78; 90.80 is below the stop level 93.88 and they closed at 90.80 for -5.8 percent (-$5.58 a barrel).
+
+2. THE 30 NOV EVIDENCE, MINUTE FEED (backtest/feedb_prices.csv, pulled for the feed B backtest)
+  Prints from 17:00 UTC on 30 Nov to 02:00 UTC on 1 Dec: 169. At the old level (about 95 to 96): 86. At the new level (below 92.5): 83.
+  Prints at exactly 95.62: 21, first at 19:41:11 UTC, last at 23:41:25 UTC. ICE stops trading the expiring contract at 19:30 London, which is 19:30 UTC in winter. The old series was still ticking (95.87, 95.80, 95.75, 95.78, 95.83, 95.77, 95.71, 95.68) until 19:38 and then stayed at 95.62. That is a final settlement being re-served, not trading.
+  Last print at the old level: 23:41:25 UTC. After 23:41 UTC every print is at the new level.
+  A sample of the interleave, 20:36 to 21:20 UTC: 20:36:19 95.62, 20:42:29 90.85, 20:45:43 90.90, 20:50:23 95.62, 20:50:44 95.62, 20:51:23 95.62, 21:05:23 90.80, 21:06:25 95.62, 21:18:49 90.79
+  Gap between the frozen old price and the nearest new level print within 10 minutes: median 4.90, range 4.72 to 5.18, 17 pairs. The table uses 4.82, the logged old print against the first logged new print; the minute pairs say the true gap is within about 0.2 of that.
+
+3. A SECOND SERIES BEFORE THE EXPIRY (not part of the adjustment, noted because it is odd)
+  From 22 Nov 23:18 UTC the minute feed carries a second, lower series interleaved with the main one, about one print in five. Mean gap below the main series by day: 11-22 2.58 (3 prints), 11-23 2.55 (41 prints), 11-24 2.52 (52 prints), 11-25 3.15 (41 prints), 11-26 4.19 (57 prints), 11-27 4.29 (70 prints), 11-28 4.51 (18 prints), 11-29 4.51 (15 prints), 11-30 4.49 (68 prints).
+  The gap widens from 2.5 to 4.5 as the 30 Nov expiry nears, which is what the spread between the expiring and the next contract does in a steeply backwardated market, so this is probably the next month contract being mixed in. That is an inference, not something the data states. None of the hourly logged rows (price_time minutes :01, :26, :51 and so on) picked one up, so the logged prices before 30 Nov 18:30 are not affected, and the layer does not touch them.
+
+4. EARLIER MONTH ENDS (hourly rows only: the minute feed starts on 2 Nov and the vendor keeps about 30 days)
+  30 Sep (Wed): logged 103.50 at the last quote before, 97.88 at 30 Sep 23:25 UTC (price_time), a step of 5.62 (5.4 percent), then it stayed there.
+      Independent check: FRED/EIA Dated Brent spot (a different instrument, no contract roll) went from 113.96 to 115.91 that day, +1.7 percent. The futures feed fell 5.4 percent at expiry while spot rose, which fits a roll to a lower next month and does not fit a market fall.
+  30 Oct (Fri): logged 117.55 at the last quote before, 113.40 at 30 Oct 23:50 UTC (price_time), a step of 4.15 (3.5 percent), then it stayed there.
+      Independent check: FRED/EIA Dated Brent spot (a different instrument, no contract roll) went from 115.28 to 120.15 that day, +4.2 percent. The futures feed fell 3.5 percent at expiry while spot rose, which fits a roll to a lower next month and does not fit a market fall.
+  Verdict: consistent with a roll at both, because the step lands after the ICE expiry time on the expiry date and spot moved the other way. NOT proven: no flip flop was captured in the hourly rows, no minute data exists, and a real fall on expiry day would look the same. Both are kept in data/contract_rolls.csv with applied=no and are never used. They are before the race (race rows start 22 Nov), so no standing depends on them. The feed B backtest starts 2 Nov, after both.
+
+5. THE 2 NOV TO 4 NOV FALL (111.32 on 2 Nov to about 94 on 4 Nov) IS NOT A ROLL AND NOT BAD DATA
+  - 2 Nov is the Monday after the 30 Oct expiry, and the first price of the feed B backtest is the reopen price. The hourly log has the weekend frozen at 113.40 (the feed re-serving its last quote with fresh timestamps), then 111.62 on the Sunday reopen. So 111.32 is a real first quote; the oddity is that it sits 5 percent below the 117.55 of Friday evening, of which about $4.15 is the suspected 30 Oct roll step noted above.
+  - The fall that follows is gradual with one real step, not one level shift. Last print of the hour: 2 Nov 05:00 109.66; 2 Nov 16:00 104.87; 3 Nov 12:00 105.16; 4 Nov 15:00 101.09; 4 Nov 16:00 94.83; 4 Nov 23:00 94.80; 6 Nov 12:00 98.01.
+  - The largest step, 4 Nov in the 16:00 UTC hour, 100.76 to 94.83 (-5.9 percent), is not on an expiry date, the minute feed shows no return to 100 and no two level pattern, and it stays at 94 to 95 afterwards. A real move.
+  - FRED Dated Brent spot, with no contract roll in it: 2 Nov 107.39, 3 Nov 107.03, 4 Nov 91.84 (-14.5 percent from 2 Nov to 4 Nov), the same fall. So the fall is the market (a 2 Nov headline in the banked feed B news reads "Oil drops 6% as Iran signals openness to peace talks").
+  - The layer correctly leaves it alone: it is outside every roll window and fails the flip flop test. (tests/test_rolls.py has this exact step with a flip flop shape added, outside a window, as a case that must not be adjusted.)
+
+6. THE DETECTION RULE AND WHY THE THRESHOLD IS WHAT IT IS (src/rolls.py)
+  Inside the roll window (one hour before the ICE expiry, 19:30 London on the last business day of the month, to three days after that date) all three must hold: (a) a step of at least 2.5 percent between consecutive quotes no more than 6 hours apart; (b) a later quote within 0.25 dollars of the old level (the expired contract re-served), inside 6 hours; (c) after that, a quote at the new level again. A step with no flip flop is never classed as a roll, so a real crash on expiry day is left alone.
+  Threshold: 162 hourly spaced market open moves in the log, leaving out the roll hours: median 0.34 percent, 90th 0.85, 95th 1.07, 99th 1.75, largest 1.81. Any hourly move over 2.5 percent is therefore more than 1.4 times the largest ordinary one. The gaps seen at month ends are 3.5 to 5.6 percent. Nothing in the clean log gets near the threshold, and the real 4 Nov crash (5.9 percent in an hour) does clear it, which is why the threshold alone is not enough and the flip flop is required.
+  Live behaviour (hourly run): outside a window nothing changes. Inside one, a step of the right size is not acted on for that one run (no stop, no entry). If the old level then re-appears and the new level returns, the roll is confirmed, the open position's entry and best price drop by the gap once (state column roll_applied stops it happening twice) and re-served old prices are moved onto the new contract. If the step simply persists it is released as a real move on the next run, so the worst case is one hour of delay on a stop in the few days around an expiry. When a step is flagged the minute level range (one OilPriceAPI call) is read for the old level re-served, which can confirm at once. Next expiry: 2026-12-31 (after the race ends on 2026-12-20).
+
+7. WHAT IS NOT PROVEN, AND WHAT THE FIX DOES NOT DO
+  - The gap is an estimate. 4.82 is the logged old print minus the first logged new print. Minute pairs put it between about 4.7 and 5.0. A real roll would use the actual spread at the roll moment; every standing that spans it carries that uncertainty (about $0.2 a barrel, 0.2 percent).
+  - Sep 30 and Oct 30 are suspected rolls and are not adjusted. Anything that spans them (the v1 rows) still contains them.
+  - The vendor's metadata calls this series "ICE Brent Crude front-month futures". That is consistent with the diagnosis but is the vendor's own label, not proof.
+  - The feed B backtest was built from the minute feed sampled at the latest print at or before :05. That sampling showed the old level only (95.62 at 21:05, 22:05, 23:05, 00:05) and then jumped to 90.7 at 01:05, so the roll is visible there only through the committed table, not through a flip flop in its own rows.
+  - Forward move columns (price_1h to price_72h, move_*): rows whose horizon spans the roll are recomputed on the row's own contract basis in the layer (src/rolls.py adjust_rows). scripts/analyse.py, hypotheses.py, replay.py, trade_story.py and the feed B backtest's prediction section read rows through the layer. scripts/stress.py and scripts/reliability.py still read raw rows, so their tests include the few rows around 30 Nov with unadjusted moves.
+  - The ma200 and vol20_pct context columns are not adjusted (a 200 day mean moves by 5/200 percent on a 5 percent step; vol20 would see the jump as one large day). Bot 16 and the trend bots compare the price with ma200 on the contract basis in force at the time.
+  - Positions the live main run holds (the sheet state and trades tabs) were not open on 30 Nov, so no live position needed repairing. Trades already written to the sheet's trades tab were not edited.

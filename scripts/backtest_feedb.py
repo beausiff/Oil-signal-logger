@@ -363,7 +363,7 @@ from collections import deque
 from contextlib import contextmanager, redirect_stdout
 from dataclasses import dataclass, field
 
-from src import config, context, feed_b, news, outcomes, rules, scorer, sheets, stats
+from src import config, context, feed_b, news, outcomes, rolls, rules, scorer, sheets, stats
 from src import main as live_main
 
 PRICES_PATH = os.path.join(BACKTEST, "feedb_prices.csv")
@@ -1175,7 +1175,8 @@ def build_report(result: SimResult, rows: List[dict], book: PriceBook, cache: Sc
     w("")
 
     w("DOES THE SCORE PREDICT THE PRICE? (market open rows, fresh quote, market open at the horizon; the clean sample from scripts/hypotheses.py)")
-    pred_lines = prediction_lines(rows)
+    # Forward moves that span a contract roll are put on one contract basis first (src/rolls.py).
+    pred_lines = prediction_lines(rolls.adjust_rows(rows))
     out.extend(pred_lines)
     w("")
 

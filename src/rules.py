@@ -73,6 +73,9 @@ class Position:
     entry_score: Optional[int] = None
     best_price: Optional[float] = None
     trade_id: Optional[str] = None
+    # UTC time of the contract roll (src/rolls.py) this position's entry and best
+    # price were last moved for. Stops a roll being taken off twice.
+    roll_applied: Optional[str] = None
 
     @property
     def is_open(self) -> bool:

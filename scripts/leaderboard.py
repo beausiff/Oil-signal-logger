@@ -35,7 +35,7 @@ import sys
 from datetime import datetime, timezone
 from typing import List, Optional, Tuple
 
-from src import config, rules, sheets
+from src import config, rolls, rules, sheets
 from src.outcomes import parse_utc, to_float
 from src.sheets import SIGNALS
 from scripts import replay
@@ -99,10 +99,20 @@ REFERENCE_BOT = {"key": "original_same_window", "label": "Bot 1 over the same wi
 
 
 def race_rows(rows: List[dict]) -> List[dict]:
-    """Rows logged under v2, in time order."""
+    """Rows logged under v2, in time order, with the contract roll layer applied.
+
+    The raw logged prices stay in the sheet. Where data/contract_rolls.csv lists a
+    roll (the vendor switching to the next ICE Brent month, a jump that is not a
+    market move), src.rolls puts every price on the latest contract basis so a
+    roll gap is neither profit nor loss and cannot trigger a stop. Everything that
+    replays rows, the standings, the paired feed B comparison, the bot_trades
+    report, the buy and hold benchmark and the race page, reads rows through here."""
     out = [r for r in rows if str(r.get("rules_version", "")).strip().startswith("v2")]
     out.sort(key=lambda r: str(r.get("run_utc", "")))
-    return out
+    try:
+        return rolls.adjust_rows(out)
+    except Exception:  # noqa: BLE001 - never lose the standings over the roll layer
+        return out
 
 
 def negated(rows: List[dict]) -> List[dict]:
@@ -131,8 +141,9 @@ def run_bot_full(bot: dict, rows: List[dict]):
     """(closed trades, open position, info) for one bot. info carries the
     missing input counter and the open trade's size and stop width."""
     if bot.get("calendar"):
-        trades, position = replay.calendar_only(rows, use_stop=False, with_position=True)
-        return trades, position, {}
+        info = {}
+        trades, position = replay.calendar_only(rows, use_stop=False, with_position=True, info=info)
+        return trades, position, info
     if bot.get("trend_only"):
         info = {}
         trades, position = replay.trend_only(rows, with_position=True, info=info)
@@ -278,6 +289,12 @@ def _not_started_entry(bot: dict) -> dict:
 
 def _benchmark(race: List[dict], now_price: Optional[float]) -> dict:
     first = first_price(race)
+    if first is not None and race:
+        # Buy and hold across a contract roll: the first price is put on the
+        # latest contract basis, so the roll gap is not counted as a loss.
+        start_at, end_at = rolls.quote_time(race[0]), rolls.quote_time(race[-1])
+        if start_at is not None and end_at is not None:
+            first = round(first - rolls.gap_between(start_at, end_at), 4)
     benchmark = {"first_price": first, "last_price": now_price,
                  "usd": None, "pct": None,
                  "balance_now": STARTING_BALANCE if first and now_price is not None else None}
@@ -397,7 +414,10 @@ def write_tab(client, table: dict, updated_utc: Optional[str] = None) -> None:
 
 BOT_TRADE_COLUMNS = ["bot", "cohort", "status", "side", "entry_utc", "entry_price", "entry_score",
                      "exit_utc", "exit_price", "exit_reason", "pnl_pct", "size", "pnl_pct_sized",
-                     "hours_held", "stop_pct", "ma200", "vol20_pct", "event_flags", "mfe_pct", "mae_pct"]
+                     "hours_held", "stop_pct", "ma200", "vol20_pct", "event_flags", "mfe_pct", "mae_pct",
+                     # Appended: the contract roll gap taken off this trade's entry price
+                     # (src/rolls.py). entry_price is as logged, pnl_pct is after the rebase.
+                     "roll_gap_applied"]
 
 
 def _context_by_row(rows: List[dict]) -> List[tuple]:
@@ -415,12 +435,17 @@ def _context_by_row(rows: List[dict]) -> List[tuple]:
 
 def _excursions(rows: List[dict], first: int, last: int, side: str, entry_price: float) -> Tuple[float, float]:
     """(max favourable, max adverse) in percent of the entry price, at the rows
-    from entry to exit that have a price. Before the spread. Adverse is <= 0."""
+    from entry to exit that have a price. Before the spread. Adverse is <= 0.
+    A row after a contract roll is put back on the entry's contract basis."""
     best = worst = 0.0
+    entry_at = rolls.quote_time(rows[first]) if rows else None
     for row in rows[first:last + 1]:
         price = to_float(row.get("brent_price"))
         if price is None or not entry_price:
             continue
+        at = rolls.quote_time(row)
+        if entry_at is not None and at is not None:
+            price += rolls.gap_between(entry_at, at)
         move = (price - entry_price) / entry_price * 100.0
         if side == "short":
             move = -move
@@ -458,6 +483,7 @@ def bot_trade_records(bot: dict, rows: List[dict]) -> List[dict]:
             "stop_pct": "" if (bot.get("calendar") or bot.get("trend_only")) else t.get("stop_pct", config.TRAILING_STOP_PCT),
             "ma200": "" if ma200 is None else ma200, "vol20_pct": "" if vol is None else vol,
             "event_flags": flags, "mfe_pct": mfe, "mae_pct": mae,
+            "roll_gap_applied": t.get("roll_gap", 0),
         })
 
     for t in trades:
@@ -470,6 +496,8 @@ def bot_trade_records(bot: dict, rows: List[dict]) -> List[dict]:
         t = {"side": position.side, "entry_utc": position.entry_utc, "entry_price": position.entry_price,
              "entry_score": position.entry_score}
         t.update({k: v for k, v in open_info.items() if k in ("stop_pct", "size")})
+        if info.get("open_roll"):
+            t["entry_price"], t["roll_gap"] = info["open_roll"]["entry_price"], info["open_roll"]["roll_gap"]
         last_utc = str(rows[-1].get("run_utc", "")) if rows else ""
         pct = (rules.trade_pnl(position.side, position.entry_price, now_price,
                                parse_utc(position.entry_utc or ""), parse_utc(last_utc))[1]

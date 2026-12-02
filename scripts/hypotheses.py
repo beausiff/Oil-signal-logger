@@ -25,6 +25,7 @@ import sys
 from typing import List, Optional
 
 from src import config, stats
+from src import rolls
 from src.outcomes import is_clean, to_float
 from src.sheets import SIGNALS, SheetsClient
 from src import sheets
@@ -94,7 +95,7 @@ def report_both(rows: List[dict], left: str, horizon: str, absolute: bool, label
 
 def main() -> int:
     client = sheets.open_client(dry_run=False)
-    rows = client.records(SIGNALS)
+    rows = rolls.adjust_rows(client.records(SIGNALS))   # contract roll layer, see src/rolls.py
     rows.sort(key=lambda r: str(r.get("run_utc", "")))
     print("=" * 78)
     print("ALTERNATIVE HYPOTHESES, on %d rows already logged" % len(rows))

@@ -12,6 +12,7 @@ import sys
 from typing import List, Optional
 
 from src import config, stats
+from src import rolls
 from src.outcomes import is_clean, to_float
 from src.sheets import SIGNALS, WEEKEND_GAPS, SheetsClient
 
@@ -125,7 +126,7 @@ def split(rows: List[dict], field: str, buckets) -> None:
 
 def main() -> int:
     client = SheetsClient()
-    rows = client.records(SIGNALS)
+    rows = rolls.adjust_rows(client.records(SIGNALS))   # contract roll layer, see src/rolls.py
     weekends = client.records(WEEKEND_GAPS)
 
     print("=" * 78)

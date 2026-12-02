@@ -81,7 +81,8 @@ jobs:
 
       # Copy the sheet into backup/ every hour, so the race page can be
       # rebuilt from the repository alone (its refresh button does that)
-      # without anyone needing access to the sheet. Never fails the run.
+      # without anyone needing access to the sheet. Also rewrites the three
+      # standings files in backup/ (they used to be weekly). Never fails the run.
       - name: Hourly sheet backup
         if: ${{ inputs.dry_run != true }}
         continue-on-error: true
@@ -90,6 +91,9 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
         run: |
           python -m scripts.backup
+          # Rebuild the standings files from the CSVs just written. Fail soft:
+          # the CSVs are committed either way.
+          python -m scripts.refresh_json || echo "standings files not refreshed"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add backup/

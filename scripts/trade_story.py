@@ -15,6 +15,7 @@ import os
 import sys
 
 from src import rules, sheets
+from src import rolls
 from src.outcomes import to_float, parse_utc
 from src.sheets import SIGNALS
 from scripts.replay import replay, calendar_only
@@ -29,7 +30,7 @@ def trim(text, limit=320):
 
 def main() -> int:
     client = sheets.open_client(dry_run=False)
-    rows = client.records(SIGNALS)
+    rows = rolls.adjust_rows(client.records(SIGNALS))   # contract roll layer, see src/rolls.py
     rows.sort(key=lambda r: str(r.get("run_utc", "")))
 
     by_run = {str(r.get("run_utc", "")).strip(): r for r in rows}

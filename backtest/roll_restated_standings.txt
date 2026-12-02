@@ -1,0 +1,71 @@
+CONTRACT ROLL: STANDINGS RESTATED, BEFORE AND AFTER
+==============================================================================
+Rows: backup/signals.csv up to 2026-12-02T13:05 UTC (242 race rows, cohort 2 from 2026-11-25T14:05). Written by scripts/roll_reports.py.
+BEFORE = every price as logged, the replay as it ran until now. AFTER = the roll layer on (data/contract_rolls.csv): the 30 Nov roll gap of $4.82 is neither profit nor loss, no stop fires on it, re-served old contract prices are moved onto the new contract. Rules, bars, stops and costs are identical in both.
+Each bot starts with 100 and stakes its whole balance on each trade. 'Now' marks any open position at the last logged price.
+
+  bot                                   before     after  trades  trades  open position, before  ->  after
+                                      $100 now  $100 now  before   after  
+  Bot 1: Original                       100.00    100.00       0       0  flat  ->  flat
+  Bot 2: Hold longer                    100.00    100.00       0       0  flat  ->  flat
+  Bot 3: Lower bar                      101.39    108.20       2       1  long from 91.94 (opened 12-01T05:05)  ->  long from 96.26 (opened 11-30T04:05), entry moved to 91.44 for the roll  *
+  Bot 4: Lower bar + hold longer        101.39    108.20       2       1  long from 91.94 (opened 12-01T05:05)  ->  long from 96.26 (opened 11-30T04:05), entry moved to 91.44 for the roll  *
+  Bot 5: Calendar only                  102.08    107.45       1       1  long from 96.40 (opened 11-30T06:05)  ->  long from 96.40 (opened 11-30T06:05), entry moved to 91.58 for the roll  *
+  Bot 6: Opposite                       100.00    100.00       0       0  flat  ->  flat
+  Bot 7: Wide stop                      100.00    100.00       0       0  flat  ->  flat
+  Bot 8: Volatility stop                100.00    100.00       0       0  flat  ->  flat
+  Bot 9: Short hold                     100.00    100.00       0       0  flat  ->  flat
+  Bot 10: Fade 24 hours                 100.00    100.00       0       0  flat  ->  flat
+  Bot 11: Trend filter                  100.00    100.00       0       0  flat  ->  flat
+  Bot 12: Event stand aside             100.00    100.00       0       0  flat  ->  flat
+  Bot 13: Volatility size               100.00    100.00       0       0  flat  ->  flat
+  Bot 14: Safeguards                    100.00    100.00       0       0  flat  ->  flat
+  Bot 15: Trend lowers the bar          100.00    100.00       0       0  flat  ->  flat
+  Bot 16: Trend only                     96.11     90.87       1       1  short from 95.27 (opened 11-29T23:05)  ->  short from 95.27 (opened 11-29T23:05), entry moved to 90.45 for the roll  *
+  Reference: Bot 1 same window          100.00    100.00       0       0  flat  ->  flat
+  Buy and hold (race window)            103.99    109.70       -       -  Brent 92.59 -> 96.28 (+3.99%)  ->  87.77 -> 96.28 (+9.70%)
+  Buy and hold (cohort 2 window)        103.65    109.32       -       -  Brent 92.89 -> 96.28 (+3.65%)  ->  88.07 -> 96.28 (+9.32%)
+  * = changed by the roll layer. Bots 1 to 6 race from the first v2 row; bots 7 to 16 and the reference from the first row with a context_version.
+
+EVERY AFFECTED TRADE (a trade is affected if its list or open position differs)
+  Bot 3: Lower bar
+    before:
+      long 11-24T19:05 at 91.14 -> 11-27T17:05 at 93.87 (stop) pnl +2.63/bbl +2.88%
+      long 11-30T04:05 at 96.26 -> 11-30T21:05 at 90.80 (stop) pnl -5.58/bbl -5.80%
+      OPEN long from 91.94 (opened 12-01T05:05)
+    after:
+      long 11-24T19:05 at 91.14 -> 11-27T17:05 at 93.87 (stop) pnl +2.63/bbl +2.88%
+      OPEN long from 96.26 (opened 11-30T04:05), entry moved to 91.44 for the roll
+      (open now: unrealised +4.73/bbl, $100 is now 108.20)
+  Bot 4: Lower bar + hold longer
+    before:
+      long 11-24T19:05 at 91.14 -> 11-27T17:05 at 93.87 (stop) pnl +2.63/bbl +2.88%
+      long 11-30T04:05 at 96.26 -> 11-30T21:05 at 90.80 (stop) pnl -5.58/bbl -5.80%
+      OPEN long from 91.94 (opened 12-01T05:05)
+    after:
+      long 11-24T19:05 at 91.14 -> 11-27T17:05 at 93.87 (stop) pnl +2.63/bbl +2.88%
+      OPEN long from 96.26 (opened 11-30T04:05), entry moved to 91.44 for the roll
+      (open now: unrealised +4.73/bbl, $100 is now 108.20)
+  Bot 5: Calendar only
+    before:
+      long 11-23T06:05 at 92.88 -> 11-27T21:05 at 95.27 (friday) pnl +2.16/bbl +2.33%
+      OPEN long from 96.40 (opened 11-30T06:05)
+    after:
+      long 11-23T06:05 at 92.88 -> 11-27T21:05 at 95.27 (friday) pnl +2.16/bbl +2.33%
+      OPEN long from 96.40 (opened 11-30T06:05), entry moved to 91.58 for the roll
+      (open now: unrealised +4.59/bbl, $100 is now 107.45)
+  Bot 16: Trend only
+    before:
+      short 11-25T14:05 at 92.89 -> 11-27T21:05 at 95.27 (friday) pnl -2.55/bbl -2.74%
+      OPEN short from 95.27 (opened 11-29T23:05)
+    after:
+      short 11-25T14:05 at 92.89 -> 11-27T21:05 at 95.27 (friday) pnl -2.55/bbl -2.74%
+      OPEN short from 95.27 (opened 11-29T23:05), entry moved to 90.45 for the roll
+      (open now: unrealised -5.94/bbl, $100 is now 90.87)
+
+WHAT WAS NOT ADJUSTED
+  - Trades that closed before the roll, and trades that opened after it, are exactly as before (the layer only moves positions that were open at the roll).
+  - Bots 7 to 15 and the reference had no trade and no open position either way, so nothing to restate for them.
+  - The suspected 30 Sep and 30 Oct steps are not applied (see backtest/roll_fault_report.txt). They are before the race.
+  - The sheet's `signals`, `trades`, `state` tabs keep what was logged. The live bot 1 (state and trades tabs) had no position at the roll.
+  - A gap of $4.82 is an estimate (minute pairs say 4.7 to 5.0), so every restated figure carries about 0.2 percent of uncertainty on a position that spans the roll.

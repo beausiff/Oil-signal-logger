@@ -72,7 +72,11 @@ def jsonable(value):
 
 def position_dict(position):
     import dataclasses
-    return dataclasses.asdict(position)
+    out = dataclasses.asdict(position)
+    # roll_applied is live position bookkeeping added with the contract roll
+    # layer. It is not part of what the golden files pin.
+    out.pop("roll_applied", None)
+    return out
 
 
 def cohort1_view(table):

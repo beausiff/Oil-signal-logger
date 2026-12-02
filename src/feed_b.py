@@ -27,7 +27,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Sequence
 
-from . import config, main as live, news_b, outcomes, rules, scorer, sheets
+from . import config, main as live, news_b, outcomes, rolls, rules, scorer, sheets
 from .rules import FLAT
 from .sheets import HEADLINES, SIGNALS
 
@@ -45,7 +45,8 @@ _MAIN_SIGNALS: List[str] = sheets.SCHEMAS[SIGNALS]
 SIGNALS_B_SCHEMA: List[str] = _MAIN_SIGNALS[: _MAIN_SIGNALS.index("score_source") + 1] + ["feed"]
 HEADLINES_B_SCHEMA: List[str] = list(sheets.SCHEMAS[HEADLINES])
 STATE_KEYS = ["start_utc", "requests_used", "last_main_run_utc", "position", "entry_price",
-              "entry_utc", "entry_score", "best_price", "trade_id", "last_run_utc"]
+              "entry_utc", "entry_score", "best_price", "trade_id", "last_run_utc",
+              "roll_applied"]
 SCHEMAS_B: Dict[str, List[str]] = {
     SIGNALS_B: SIGNALS_B_SCHEMA,
     HEADLINES_B: HEADLINES_B_SCHEMA,
@@ -190,6 +191,11 @@ def position_for(state: dict, b_rows: Sequence[dict]):
     from scripts import replay, leaderboard
     race = leaderboard.race_rows(list(b_rows))
     position = replay.replay_variant(race)[1] if race else FLAT
+    known = rolls.table()
+    if position.is_open and known:
+        # The replay already moved it across every roll in the committed table.
+        from dataclasses import replace
+        position = replace(position, roll_applied=known[-1].t0.isoformat())
     return position, "state_rebuilt_from_rows"
 
 
@@ -239,9 +245,29 @@ def run_once(store, now_utc: Optional[datetime] = None, session=None,
         news_b.say("feed B: first run, start time set to %s" % target["run_utc"])
 
     position, repair_note = position_for(state, b_rows)
+
+    # Contract roll layer, the same as the main run (src/rolls.py): the price the
+    # rules see is on the contract basis the position is on, an open position is
+    # moved across a confirmed roll once, a lone unconfirmed step is not acted on.
+    # Uses the main feed's logged prices (feed B copies them). Fail soft.
+    price = outcomes.to_float(target.get("brent_price"))
+    rule_price = price
+    roll_notes: List[str] = []
+    try:
+        quote_when = outcomes.parse_utc(str(target.get("price_time_utc", ""))) or target_dt
+        earlier = [r for r in main_rows if run_dt(r) is not None and run_dt(r) < target_dt]
+        roll_adj = rolls.live_adjust(earlier, price, quote_when)
+        rule_price = roll_adj.price if (roll_adj.pending or roll_adj.roll is not None) else price
+        if roll_adj.note:
+            roll_notes.append(roll_adj.note)
+        position, roll_note = live.apply_roll(position, roll_adj, True)
+        if roll_note:
+            roll_notes.append(roll_note)
+    except Exception as exc:  # noqa: BLE001
+        roll_notes.append("roll_layer_failed:%s" % type(exc).__name__)
     minutes = window_for(target_dt, b_rows)
     win_start = target_dt - timedelta(minutes=minutes)
-    notes: List[str] = ["feed=B newsapi.ai", "news_window_min=%d" % minutes]
+    notes: List[str] = ["feed=B newsapi.ai", "news_window_min=%d" % minutes] + roll_notes
     if repair_note:
         notes.append(repair_note)
     notes.append("filter=%s" % (("p%d" % news_b.SOURCE_RANK_END_PERCENTILE)
@@ -301,11 +327,10 @@ def run_once(store, now_utc: Optional[datetime] = None, session=None,
         fields = live.carry_forward(list(recent))
 
     # ---- rules: the same path as the live run, on feed B's own position
-    price = outcomes.to_float(target.get("brent_price"))
     now_chicago = rules.to_chicago(target_dt)
     if scored is None and (fresh or api_failed):
         decision = rules.decide(score=None, confidence=None, position=position,
-                                now_chicago=now_chicago, price=price)
+                                now_chicago=now_chicago, price=rule_price)
         if decision.action != "close":
             decision = rules.Decision(action="error", position_after=decision.position_after,
                                       notes="scoring_error" if not api_failed else "news_error")
@@ -313,7 +338,7 @@ def run_once(store, now_utc: Optional[datetime] = None, session=None,
         decision = rules.decide(
             score=fields["score"] if fields["score"] != "" else None,
             confidence=fields["confidence"] or None,
-            position=position, now_chicago=now_chicago, price=price)
+            position=position, now_chicago=now_chicago, price=rule_price)
     if decision.notes:
         notes.append(decision.notes)
 

@@ -46,6 +46,8 @@ SCHEMAS: Dict[str, List[str]] = {
     STATE: [
         "position", "entry_price", "entry_utc", "entry_score", "best_price",
         "trade_id", "last_run_utc",
+        # Appended: the contract roll (UTC) the open position was last rebased for.
+        "roll_applied",
     ],
     WEEKEND_GAPS: [
         "weekend_start_date", "friday_last_price", "friday_last_score",
@@ -96,6 +98,7 @@ EMPTY_STATE = {
     "best_price": "",
     "trade_id": "",
     "last_run_utc": "",
+    "roll_applied": "",
 }
 
 

@@ -573,6 +573,21 @@ def scoreboard_html(table: dict, race) -> str:
     return "\n".join(out)
 
 
+def _roll_note(race) -> str:
+    """One sentence per contract roll inside the race. The line shows the jump;
+    the bots and Just holding oil do not count it as a gain or a loss."""
+    from src import rolls as roll_layer
+    try:
+        first, last = roll_layer.quote_time(race[0]), roll_layer.quote_time(race[-1])
+        found = [r for r in roll_layer.table() if first <= r.t0 <= last]
+    except Exception:  # noqa: BLE001 - a note must never stop the page
+        return ""
+    return "".join(
+        " On %s the price feed moved to the next month's contract, which trades $%.2f lower. The line shows "
+        "that step, but no bot and not Just holding oil counts it as a gain or a loss."
+        % (r.t0.strftime("%d %B"), r.gap) for r in found)
+
+
 def race_chart_html(race) -> str:
     priced = [r for r in race if to_float(r.get("brent_price")) is not None]
     out = ['<section id="race">\n<h2>The race so far</h2>']
@@ -586,7 +601,8 @@ def race_chart_html(race) -> str:
             '<figure>\n<div class="chartbox">\n%s\n</div>\n<figcaption>The grey line is Brent in dollars a '
             'barrel, every hour the logger ran. Below it is the news score from −10 to +10. The dashed '
             'lines at +6 and −6 are where Bots 1 and 2 act. The lines at +4 and −4 are where Bots 3 '
-            'and 4 act. Shaded bands are weekends, when the oil market is closed.</figcaption>\n</figure>' % svg)
+            'and 4 act. Shaded bands are weekends, when the oil market is closed.%s</figcaption>\n</figure>'
+            % (svg, _roll_note(race)))
     out.append("</section>")
     return "\n".join(out)
 

@@ -31,10 +31,22 @@ import sys
 from datetime import timedelta
 from typing import List, Optional
 
-from src import config, rules, sheets
+from src import config, rolls, rules, sheets
 from src.outcomes import parse_utc, to_float
 from src.rules import FLAT, Position
 from src.sheets import SIGNALS
+
+
+def roll_rebase(position, row: dict, last_price):
+    """At a contract roll (the row carries roll_gap, see src/rolls.py) move an open
+    position's entry and best price, and the last price seen, down by the gap, so
+    the jump is neither profit nor loss and cannot trip the trailing stop.
+    Returns (position, last_price, gap applied)."""
+    gap = to_float(row.get("roll_gap"))
+    if not gap or not position.is_open:
+        return position, last_price, 0.0
+    return (rolls.shift_position(position, gap),
+            None if last_price is None else round(last_price - gap, 4), gap)
 
 
 def truthy(value) -> bool:
@@ -169,6 +181,8 @@ def _loop(rows, use_reversal, stop_pct, vol_stop_mult, max_hold_hours, trend_fil
     last_price = None
     trades = []
     skipped_no_price = 0
+    entry_logged = None   # the entry price as logged, before any roll rebase
+    rolled = 0.0          # total roll gap taken off the open position
 
     stop_override = stop_pct is not None or vol_stop_mult is not None
     default_stop = config.TRAILING_STOP_PCT
@@ -196,6 +210,8 @@ def _loop(rows, use_reversal, stop_pct, vol_stop_mult, max_hold_hours, trend_fil
         if price is None:
             skipped_no_price += 1
 
+        position, last_price, gap = roll_rebase(position, row, last_price)
+        rolled += gap
         before = position
         if stop_override:
             config.TRAILING_STOP_PCT = trade_ctx.get("stop_pct", default_stop) if before.is_open else default_stop
@@ -271,6 +287,7 @@ def _loop(rows, use_reversal, stop_pct, vol_stop_mult, max_hold_hours, trend_fil
                 trade_id="R-%s-%s" % (str(row.get("run_utc", ""))[:16], position.side[0].upper()),
             )
             entry_source = str(row.get("score_source", "")) or "live"
+            entry_logged, rolled = position.entry_price, 0.0
             trade_ctx = {}
             if stop_override:
                 width = float(stop_pct) if stop_pct is not None else default_stop
@@ -300,12 +317,16 @@ def _loop(rows, use_reversal, stop_pct, vol_stop_mult, max_hold_hours, trend_fil
                 "pnl_usd": usd, "pnl_pct": pct, "hours": hours,
                 "source": entry_source,
             }
+            if rolled:
+                # pnl above is from the rebased entry; the trade shows the logged one.
+                trade["entry_price"], trade["roll_gap"] = entry_logged, round(rolled, 4)
             if "stop_pct" in trade_ctx:
                 trade["stop_pct"] = trade_ctx["stop_pct"]
             if "size" in trade_ctx:
                 trade["size"] = trade_ctx["size"]
             trades.append(trade)
             trade_ctx = {}
+            rolled = 0.0
 
         if price is not None:
             last_price = price
@@ -315,6 +336,8 @@ def _loop(rows, use_reversal, stop_pct, vol_stop_mult, max_hold_hours, trend_fil
         info["missing_by_feature"] = missing_by_feature
         info["blocked_entries"] = blocked
         info["open"] = dict(trade_ctx) if position.is_open else None
+        if position.is_open and rolled:
+            info["open_roll"] = {"entry_price": entry_logged, "roll_gap": round(rolled, 4)}
     return trades, position, skipped_no_price
 
 
@@ -339,6 +362,7 @@ def trend_only(rows: List[dict], with_position: bool = False, info: Optional[dic
     carry = ContextCarry()
     last_price = None
     missing = 0
+    entry_logged, rolled = None, 0.0
 
     for row in rows:
         when = parse_utc(row.get("run_chicago", ""))
@@ -346,6 +370,8 @@ def trend_only(rows: List[dict], with_position: bool = False, info: Optional[dic
             continue
         local = when.astimezone(rules.CHICAGO)
         carry.observe(row)
+        position, last_price, gap = roll_rebase(position, row, last_price)
+        rolled += gap
         price = to_float(row.get("brent_price"))
         is_open = rules.is_market_open(local)
         run_utc = str(row.get("run_utc", ""))
@@ -366,11 +392,15 @@ def trend_only(rows: List[dict], with_position: bool = False, info: Optional[dic
                 usd, pct = rules.trade_pnl(position.side, position.entry_price or 0.0, exit_price,
                                            entry_at, exit_at)
                 hours = round((exit_at - entry_at).total_seconds() / 3600.0, 1) if (entry_at and exit_at) else ""
-                trades.append({"side": position.side, "entry_utc": position.entry_utc,
-                               "entry_price": position.entry_price, "entry_score": 0,
-                               "exit_utc": run_utc, "exit_price": exit_price, "reason": reason,
-                               "pnl_usd": usd, "pnl_pct": pct, "hours": hours, "source": "trend"})
+                trade = {"side": position.side, "entry_utc": position.entry_utc,
+                         "entry_price": position.entry_price, "entry_score": 0,
+                         "exit_utc": run_utc, "exit_price": exit_price, "reason": reason,
+                         "pnl_usd": usd, "pnl_pct": pct, "hours": hours, "source": "trend"}
+                if rolled:
+                    trade["entry_price"], trade["roll_gap"] = entry_logged, round(rolled, 4)
+                trades.append(trade)
                 position = FLAT
+                rolled = 0.0
         elif is_open and price is not None and rules.entries_allowed(local):
             if ma is None:
                 missing += 1
@@ -378,6 +408,7 @@ def trend_only(rows: List[dict], with_position: bool = False, info: Optional[dic
                 side = "long" if price > ma else "short"
                 position = Position(side=side, entry_price=price, entry_utc=run_utc, entry_score=0,
                                     best_price=price, trade_id="TREND-%s-%s" % (run_utc[:16], side[0].upper()))
+                entry_logged, rolled = price, 0.0
 
         if price is not None:
             last_price = price
@@ -387,6 +418,8 @@ def trend_only(rows: List[dict], with_position: bool = False, info: Optional[dic
         info["missing_by_feature"] = {"ma200": missing} if missing else {}
         info["blocked_entries"] = {}
         info["open"] = {} if position.is_open else None
+        if position.is_open and rolled:
+            info["open_roll"] = {"entry_price": entry_logged, "roll_gap": round(rolled, 4)}
     return (trades, position) if with_position else trades
 
 
@@ -402,7 +435,8 @@ def _trading_week(local):
     return day.isocalendar()[:2]
 
 
-def calendar_only(rows: List[dict], use_stop: bool = False, with_position: bool = False):
+def calendar_only(rows: List[dict], use_stop: bool = False, with_position: bool = False,
+                  info: Optional[dict] = None):
     """The same calendar discipline with the news removed.
 
     Go long at the first priced, open, entry-allowed Monday to Friday row of each
@@ -427,20 +461,26 @@ def calendar_only(rows: List[dict], use_stop: bool = False, with_position: bool 
     trades = []
     seen_weeks = set()
     last_price = None
+    rolled = 0.0
 
     def close(row, price, reason):
         usd, pct = rules.trade_pnl("long", position.entry_price or 0.0, price,
                                    parse_utc(position.entry_utc or ""), parse_utc(str(row.get("run_utc", ""))))
-        trades.append({"side": "long", "entry_utc": position.entry_utc,
-                       "entry_price": position.entry_price,
-                       "exit_utc": str(row.get("run_utc", "")), "exit_price": price,
-                       "reason": reason, "pnl_usd": usd, "pnl_pct": pct})
+        trade = {"side": "long", "entry_utc": position.entry_utc,
+                 "entry_price": position.entry_price,
+                 "exit_utc": str(row.get("run_utc", "")), "exit_price": price,
+                 "reason": reason, "pnl_usd": usd, "pnl_pct": pct}
+        if rolled:
+            trade["entry_price"], trade["roll_gap"] = round(position.entry_price + rolled, 4), round(rolled, 4)
+        trades.append(trade)
 
     for row in rows:
         when = parse_utc(row.get("run_chicago", ""))
         if when is None:
             continue
         local = when.astimezone(rules.CHICAGO)
+        position, last_price, gap = roll_rebase(position, row, last_price)
+        rolled += gap
         price = to_float(row.get("brent_price"))
         is_open = rules.is_market_open(local)
 
@@ -458,6 +498,7 @@ def calendar_only(rows: List[dict], use_stop: bool = False, with_position: bool 
             if reason and exit_price is not None:
                 close(row, exit_price, reason)
                 position = FLAT
+                rolled = 0.0
         elif is_open and price is not None and local.weekday() != rules.SUNDAY:
             # Not on the thin Sunday reopen: the week's entry is its first
             # Monday to Friday row, and Sunday evening is the same week.
@@ -471,6 +512,10 @@ def calendar_only(rows: List[dict], use_stop: bool = False, with_position: bool 
         if price is not None:
             last_price = price
 
+    if info is not None:
+        if position.is_open and rolled:
+            info["open_roll"] = {"entry_price": round(position.entry_price + rolled, 4),
+                                 "roll_gap": round(rolled, 4)}
     return (trades, position) if with_position else trades
 
 
@@ -504,7 +549,7 @@ def shuffled_strategy(rows: List[dict], min_offset: int = 10, runner=None):
 
 def main() -> int:
     client = sheets.open_client(dry_run=False)
-    rows = client.records(SIGNALS)
+    rows = rolls.adjust_rows(client.records(SIGNALS))   # contract roll layer, see src/rolls.py
     rows.sort(key=lambda r: str(r.get("run_utc", "")))
 
     print("=" * 78)

@@ -16,7 +16,7 @@ import time
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from . import broker, config, context, news, outcomes, price as price_client, rules, scorer, sheets, weekend
+from . import broker, config, context, news, outcomes, price as price_client, rolls, rules, scorer, sheets, weekend
 from .rules import FLAT, Position
 from .sheets import CONTEXT, HEADLINES, SIGNALS, STATE, TRADES
 
@@ -40,6 +40,7 @@ def state_to_position(state: dict) -> Position:
         entry_score=int(_float_or_none(state.get("entry_score")) or 0),
         best_price=_float_or_none(state.get("best_price")),
         trade_id=(state.get("trade_id") or "").strip(),
+        roll_applied=(state.get("roll_applied") or "").strip() or None,
     )
 
 
@@ -56,7 +57,32 @@ def position_to_state(position: Position, now_utc: datetime) -> dict:
         "best_price": position.best_price if position.best_price is not None else "",
         "trade_id": position.trade_id or "",
         "last_run_utc": now_utc.isoformat(),
+        "roll_applied": position.roll_applied or "",
     }
+
+
+def apply_roll(position: Position, adj: "rolls.LiveAdjust", marker_ok: bool):
+    """Move an open position across a confirmed contract roll, once.
+
+    Returns (position, note). The entry and best price drop by the roll gap so the
+    jump is neither profit nor loss and cannot trip the trailing stop. The position
+    remembers the roll (roll_applied), so the next run does not take it off again.
+    With no marker column in the state tab nothing is changed, because a second
+    run could not tell the roll had been applied."""
+    roll = adj.roll
+    if roll is None or not position.is_open:
+        return position, ""
+    done = (position.roll_applied or "")
+    entered = outcomes.parse_utc(position.entry_utc or "")
+    if entered is not None and entered >= roll.t0:
+        return position, ""          # opened after the roll, already on the new contract
+    if done >= roll.t0.isoformat():
+        return position, ""
+    if not marker_ok:
+        return position, "roll_not_applied_state_has_no_roll_applied_column"
+    moved = rolls.shift_position(position, roll.gap)
+    from dataclasses import replace
+    return replace(moved, roll_applied=roll.t0.isoformat()), "roll_rebased_gap=%.2f" % roll.gap
 
 
 def make_trade_id(side: str, now_utc: datetime) -> str:
@@ -183,6 +209,9 @@ def run(dry_run: bool = False, force: bool = False) -> int:
     print("run %s (chicago %s) market_open=%s" % (now_utc.isoformat(), now_chicago.isoformat(), market_open))
 
     client = sheets.open_client(dry_run=dry_run)
+    if not dry_run:
+        # The state tab gained a roll_applied column; add its header cell once.
+        _ensure_columns(client, STATE)
 
     # 0. Is this attempt the one that counts this hour?
     #
@@ -215,7 +244,31 @@ def run(dry_run: bool = False, force: bool = False) -> int:
     # 4. Context.
     all_signals = client.records(SIGNALS)
     recent_signals = all_signals[-config.CONTEXT_SIGNAL_ROWS:]
-    position = state_to_position(client.get_state())
+    state_row = client.get_state()
+    position = state_to_position(state_row)
+
+    # 4b. Contract roll layer (src/rolls.py). The logged price below stays as the
+    # vendor served it. The rules see it on the contract basis the position is
+    # on: at a confirmed roll the position's entry and best price move down by
+    # the gap, a re-served price of the expired contract is moved onto the new
+    # one, and a lone unconfirmed step is not acted on this run. Outside the few
+    # days around a Brent expiry this does nothing. Fail soft.
+    quote_price = quote.price if quote.ok else None
+    rule_price = quote_price
+    try:
+        quote_when = outcomes.parse_utc(quote.price_time_utc) or now_utc
+        roll_adj = rolls.live_adjust(
+            all_signals, quote_price, quote_when,
+            fetch_range=None if dry_run else price_client.fetch_brent_range)
+        rule_price = roll_adj.price if (roll_adj.pending or roll_adj.roll is not None) else quote_price
+        if roll_adj.note:
+            notes.append(roll_adj.note)
+        position, roll_note = apply_roll(position, roll_adj, "roll_applied" in state_row)
+        if roll_note:
+            notes.append(roll_note)
+            print(roll_note)
+    except Exception as exc:  # noqa: BLE001 - never fail the run over the roll layer
+        notes.append("roll_layer_failed:%s" % type(exc).__name__)
 
     # 5. Score.
     scored = None
@@ -255,7 +308,7 @@ def run(dry_run: bool = False, force: bool = False) -> int:
         # and the reversal exit. Anything but a close is logged as an error.
         decision = rules.decide(
             score=None, confidence=None, position=position,
-            now_chicago=now_chicago, price=quote.price,
+            now_chicago=now_chicago, price=rule_price,
         )
         if decision.action != "close":
             decision = rules.Decision(
@@ -267,7 +320,7 @@ def run(dry_run: bool = False, force: bool = False) -> int:
             confidence=score_fields["confidence"] or None,
             position=position,
             now_chicago=now_chicago,
-            price=quote.price,
+            price=rule_price,
         )
     if decision.notes:
         notes.append(decision.notes)
@@ -285,12 +338,12 @@ def run(dry_run: bool = False, force: bool = False) -> int:
             trade_id=make_trade_id(new_position.side, now_utc),
         )
     elif decision.action == "close" and position.is_open:
-        exit_price = quote.price if quote.ok else last_logged_price(all_signals)
+        exit_price = rule_price if rule_price is not None else last_logged_price(all_signals)
         if exit_price is None:
             exit_price = position.entry_price
         # What decide ratcheted to on this run, which it does not hand back on a close.
-        peak = (rules.update_best_price(position, quote.price).best_price
-                if market_open and quote.ok else position.best_price)
+        peak = (rules.update_best_price(position, rule_price).best_price
+                if market_open and rule_price is not None else position.best_price)
         pnl_usd, pnl_pct = rules.pnl(position.side, position.entry_price or 0.0, exit_price or 0.0)
         entry_at = outcomes.parse_utc(position.entry_utc or "")
         hours_held = round((now_utc - entry_at).total_seconds() / 3600.0, 2) if entry_at else ""
