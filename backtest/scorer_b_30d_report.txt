@@ -8,59 +8,78 @@ This is a rebuild of what scorer B would have said, not a record of anything tha
 Brent over the month, roll gap removed: 106.50 to 94.80 (-11.0%). The raw logged prices run 111.32 to 94.80 (-14.8%).
 
 ----------------------------------------------------------------------------------------------------
-VARIANT B1: 178 of 712 hours scored by scorer B (A SAMPLE, NOT THE WHOLE MONTH)
+VARIANT B1: 712 of 712 hours scored by scorer B
 ----------------------------------------------------------------------------------------------------
 prompt: sha256 ed9f52e993a8 (frozen copy backtest/scorer_b_prompt_b1.txt)
-model calls for scorer B (all variants, from the counter file): 178 of 750; answers cached for b1: 178; failed answers: 0; spend from the usage figures for b1: $1.88
+model calls for scorer B (all variants, from the counter file): 712 of 750; answers cached for b1: 712; failed answers: 0; spend from the usage figures for b1: $7.47
 
-1. SCORE DISTRIBUTION, the 178 hours both scored
-   A      mean +1.34  sd 1.70  min -3  max +5
-   B      mean +1.57  sd 2.17  min -4  max +6
-   A counts: -3:3  -2:12  -1:18  +0:11  +1:35  +2:56  +3:31  +4:11  +5:1
-   B counts: -4:2  -3:10  -2:13  -1:7  +0:10  +1:28  +2:38  +3:46  +4:15  +5:6  +6:3
-   correlation of B with A, hour by hour: +0.94; hours B scored higher than A: 60, equal: 94, lower: 24; mean B minus A: +0.23
+1. SCORE DISTRIBUTION, the 712 hours both scored
+   A      mean +1.47  sd 1.64  min -3  max +7
+   B      mean +1.70  sd 2.04  min -5  max +8
+   A counts: -3:13  -2:39  -1:47  +0:58  +1:144  +2:219  +3:149  +4:37  +5:4  +6:1  +7:1
+   B counts: -5:1  -4:7  -3:27  -2:44  -1:30  +0:48  +1:99  +2:169  +3:181  +4:79  +5:21  +6:5  +8:1
+   correlation of B with A, hour by hour: +0.93; hours B scored higher than A: 241, equal: 384, lower: 87; mean B minus A: +0.23
 
 2. HOURS AT THE ENTRY BARS (the registered bars: +/-6 for Bots 1, 2, 6 and most others, +/-4 for Bots 3 and 4)
-   at or beyond +/-6:  A   0 hours (0 up, 0 down, 0.0% of hours)   B   3 hours (3 up, 0 down, 1.7% of hours)
-   at or beyond +/-4:  A  12 hours (12 up, 0 down, 6.7% of hours)   B  26 hours (24 up, 2 down, 14.6% of hours)
-   share of strong scores that are positive, bar 6:  A n/a (none)   B 100% (3 of 3)
-   share of strong scores that are positive, bar 4:  A 100% (12 of 12)   B 92% (24 of 26)
-   A long bias would show as almost all strong scores positive in a month where oil fell. B's mean is +1.57 against A's +1.34.
-   VERDICT: PLAINLY BROKEN: 92% of its strong (4 or more) scores are positive in a month where oil moved -11%
+   at or beyond +/-6:  A   2 hours (2 up, 0 down, 0.3% of hours)   B   6 hours (6 up, 0 down, 0.8% of hours)
+   at or beyond +/-4:  A  43 hours (43 up, 0 down, 6.0% of hours)   B 114 hours (106 up, 8 down, 16.0% of hours)
+   share of strong scores that are positive, bar 6:  A 100% (2 of 2)   B 100% (6 of 6)
+   share of strong scores that are positive, bar 4:  A 100% (43 of 43)   B 93% (106 of 114)
+   A long bias would show as almost all strong scores positive in a month where oil fell. B's mean is +1.70 against A's +1.47.
+   VERDICT: PLAINLY BROKEN: 93% of its strong (4 or more) scores are positive in a month where oil moved -11%
 
 3. TRADES AND ENDING BALANCE, every bot, A world versus B world (100 USD each; whole balance staked; costs on)
-   Only 178 of 712 hours have a scorer B score, so the B world below has gaps (no signal on the other hours) and is NOT comparable. Skipped.
+   bot                                  A: $100 trades   wins     B: $100 trades   wins   reads B live?
+   Bot 1: Original                        99.74      1      0      100.68      1      1   yes
+   Bot 2: Hold longer                     99.74      1      0       99.74      1      0   yes
+   Bot 3: Lower bar                       94.03      4      1       86.56     10      2   no (stays on A)
+   Bot 4: Lower bar + hold longer         94.03      4      1       91.80      9      3   no (stays on A)
+   Bot 5: Calendar only                   90.16      4      1       90.16      4      1   no (stays on A)
+   Bot 6: Opposite                        99.93      1      0       99.16      1      0   yes
+   Bot 7: Wide stop                       99.74      1      0      100.68      1      1   yes
+   Bot 8: Volatility stop                 99.74      1      0      100.68      1      1   yes
+   Bot 9: Short hold                      99.74      1      0      100.68      1      1   yes
+   Bot 10: Fade 24 hours                  99.93      1      0       99.16      1      0   yes
+   Bot 11: Trend filter                  100.00      0      0      100.00      0      0   yes
+   Bot 12: Event stand aside              99.74      1      0      100.68      1      1   yes
+   Bot 13: Volatility size                99.90      1      0      100.25      1      1   yes
+   Bot 14: Safeguards                    100.00      0      0      100.00      0      0   yes
+   Bot 15: Trend lowers the bar           99.74      1      0       94.74      3      1   yes
+   Bot 16: Trend only                     75.32      7      2       75.32      7      2   no (stays on A)
+   Reference: Bot 1 same rows             99.74      1      0      100.68      1      1   no (stays on A)
+   Buy and hold                           89.01      -      -       89.01      -      -   
+   Trade counts are tiny, so read them as did-it-trade, not as which bot is better. Bots 5 and 16 read no news and are the same in both worlds.
 
 4. DOES THE SCORE PREDICT THE NEXT MOVE? (market open rows with a fresh quote and market open at the horizon; circular shift test as in the live analysis)
   A         next 1h  move: n=466  r=+0.018  circular shift p=0.795  indistinguishable from chance
   A         next 4h  move: n=448  r=+0.103  circular shift p=0.149  indistinguishable from chance
   A         next 24h move: n=374  r=+0.073  circular shift p=0.633  indistinguishable from chance
-  B         next 1h  move: n=106  r=-0.041  circular shift p=0.730  indistinguishable from chance
-  B         next 4h  move: n=84   r=+0.182  circular shift p=0.072  indistinguishable from chance
-  B         next 24h move: n=82   r=+0.203  circular shift p=0.155  indistinguishable from chance
-   A after +4 or more: n=3 mean next 24h move +0.42%; after -4 or less: n=0 mean n/a
-   B after +4 or more: n=7 mean next 24h move +0.79%; after -4 or less: n=2 mean -4.80%
+  B         next 1h  move: n=466  r=+0.034  circular shift p=0.618  indistinguishable from chance
+  B         next 4h  move: n=448  r=+0.120  circular shift p=0.098  indistinguishable from chance
+  B         next 24h move: n=374  r=+0.063  circular shift p=0.729  indistinguishable from chance
+   A after +4 or more: n=16 mean next 24h move -0.57%; after -4 or less: n=0 mean n/a
+   B after +4 or more: n=41 mean next 24h move -0.18%; after -4 or less: n=6 mean -0.34%
    Several tests are run here; a lone p below 0.05 would not be a finding.
 
 5. WHERE THE TWO DISAGREE MOST (B minus A, the six largest, with each model's own reasoning)
-   2026-11-02T18:05  A -2  B -4   price 104.32
-      A: Diplomacy narrative continues dominating, already priced in with 7-8% drop; Houthi/Saudi strikes and refinery fire are noise, not materially new.
-      B: Diplomacy narrative accelerates with confirmed 7-8% price collapse, Gulf exports normalizing; Houthi/Saudi strikes unconfirmed and not offsetting dominant bearish trend.
-   2026-11-04T22:05  A -1  B -3   price 94.59
-      A: Rehash of already-priced de-escalation narrative from midterm sweep; sanctions on India/Turkey firms minor fresh friction but doesn't offset dominant bearish trend.
-      B: Confirmed sharp oil price drop as midterm sweep fuels expectations of de-escalation/war exit; extends established bearish trend with fresh price confirmation.
-   2026-11-06T18:05  A +2  B +4   price 97.25
-      A: Confirmed tanker fatality and war-prep reports add escalation, but nuclear proposal and midterm-constraint narratives offset; largely consistent with recent mixed trend.
-      B: Confirmed tanker fatality plus regional war-footing reports (Iraq, Syria, carrier deployment) build on escalation trend, outweighing nuclear proposal diplomacy.
-   2026-11-09T02:05  A -2  B +0   price 97.3
-      A: Trump's de-escalatory tone plus Iraq-US Hormuz export understanding already pushed Brent down; Iran rhetoric is rehash, net mildly bearish.
-      B: Trump de-escalatory tone and Iraq Hormuz deal offset Iran's rhetoric; Brent already fell $1, mostly confirming prior de-escalation trend.
-   2026-11-09T22:05  A -1  B -3   price 92.11
-      A: Continued de-escalatory rhetoric extends already-priced bearish trend; political noise over Hegseth impeachment not material for crude.
-      B: Trump explicitly declares war 'effectively over', extending de-escalation trend; oil continues sliding, confirming bearish momentum already priced.
-   2026-11-12T10:05  A +2  B +4   price 92.28
-      A: Tanker incident repeated from prior hour, unconfirmed by tier-1; political friction and diplomacy mix keep risk premium but no new confirmed disruption.
-      B: Tanker attack claim persists unconfirmed by tier-1 sources, plus Trump-Netanyahu rift and blockade reports sustain escalation, but lack of fresh confirmation keeps score below prior peak.
+   2026-11-02T23:05  A +2  B -2   price 104.36
+      A: Oil already down 8% on diplomacy; new drone downing and Netanyahu push add fresh escalation risk, tempering further downside after large selloff.
+      B: Diplomacy narrative still dominant with 8% price drop confirmed; drone/explosion reports unconfirmed and offsetting, keeping net bias de-escalatory but not deepening further.
+   2026-11-02T04:05  A +1  B -2   price 109.93
+      A: Market already pricing de-escalation despite unconfirmed tanker incident repeat; mixed signals but net price action shows oil falling on diplomacy hopes.
+      B: Market pricing diplomacy despite unconfirmed tanker incident; Trump delaying strikes, oil prices falling on peace hopes outweighs escalation rhetoric.
+   2026-11-02T05:05  A -2  B +1   price 110.05
+      A: Market still pricing diplomacy with Brent down 3%, but tanker attack and strike-prep reports add tail risk, keeping move modest.
+      B: Mixed signals: tanker attack and strike warnings offset by price falling on diplomacy hopes; market still pricing de-escalation despite incident reports.
+   2026-11-09T17:05  A +1  B -2   price 94.03
+      A: Fresh pipeline attack (unaffected ops) offsets confirmed de-escalatory Trump tone already pushing prices to 10-week lows; net roughly neutral, slight escalation risk from attack.
+      B: Pipeline attack fire reported but operations unaffected, offset by Trump's strong de-escalatory comments driving prices to 10-week lows; net continues bearish trend.
+   2026-11-10T09:05  A +1  B -2   price 89.96
+      A: Escalatory military threat headlines (base evacuations, Riyadh explosions) offset by continued Trump de-escalation signals; net slightly escalatory but mostly priced given ongoing bearish trend.
+      B: Continued de-escalatory trend already priced; Riyadh explosions and UK base evacuations are escalatory but offset by Trump restraint and border reopening.
+   2026-11-13T04:05  A +3  B +6   price 95.46
+      A: Direct Iran attack on US radar in Bahrain plus new tanker mine hits mark genuine escalation beyond rhetoric, though largely extends already-priced Nov12 surge trend.
+      B: Fresh multi-tanker mine attacks plus direct Iran strike on US radar mark clear widening beyond prior tit-for-tat, significant escalation to shipping/supply risk.
 
 ----------------------------------------------------------------------------------------------------
 PROMPT B AS RUN (variants)
