@@ -239,9 +239,9 @@ def all_runs(raw_rows: List[dict]) -> dict:
     out = {}
     for bot in leaderboard.ALL_BOTS + [leaderboard.REFERENCE_BOT]:
         use = race if bot.get("cohort", 1) == 1 else c2
-        trades, position, info = leaderboard.run_bot_full(bot, use)
+        trades, position, info = leaderboard.run_bot_full(bot, use, use_scorer_b=False)
         out[bot["key"]] = (bot, trades, position, info, use)
-    table = leaderboard.standings(raw_rows, with_luck=False)
+    table = leaderboard.standings(raw_rows, with_luck=False, use_scorer_b=False)
     bal = {b["key"]: b for b in table["bots"]}
     c2t = table["cohort2"]
     bal.update({b["key"]: b for b in c2t["bots"]})
@@ -269,6 +269,8 @@ def restated() -> str:
       "30 Nov roll gap of $%.2f is neither profit nor loss, no stop fires on it, re-served old contract prices are moved onto the new "
       "contract. Rules, bars, stops and costs are identical in both." % rolls.load_table()[0].gap)
     w("Each bot starts with 100 and stakes its whole balance on each trade. 'Now' marks any open position at the last logged price.")
+    w("Everything here is on scorer A (the roll effect only). From 2 Dec 15:05 UTC Bots 1, 2, 6 and 7 to 15 read scorer B; none of them had traded, "
+      "and none has since, so this table does not change by it.")
     w("")
     hdr = "  %-34s %9s %9s %7s %7s  %s"
     w(hdr % ("bot", "before", "after", "trades", "trades", "open position, before  ->  after"))

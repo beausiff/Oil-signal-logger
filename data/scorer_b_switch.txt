@@ -1,0 +1,3 @@
+# run_utc of the first signals row with a scorer B score (score_b2): the time Bots 1, 2, 6 and 7 to 15 switched
+# to reading scorer B (owner's decision, 2026-12-02). Recorded after the first live scorer B row.
+2026-12-02T15:05:38.107302+00:00
