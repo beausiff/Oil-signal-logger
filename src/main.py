@@ -301,6 +301,11 @@ def run(dry_run: bool = False, force: bool = False) -> int:
     else:
         score_fields = carry_forward(recent_signals)
 
+    # 5b. Scorer B: a second opinion on the same news, logged beside scorer A's.
+    # Nothing below reads it. It exists for the bots that switched to it
+    # (scripts/leaderboard.py), and it cannot change what this run decides.
+    b_fields = scorer.b_fields(fresh, recent_signals, window, notes)
+
     # 6. Rules.
     if scored is None and fresh:
         # The Friday close, the late weekend close and the trailing stop need a
@@ -407,6 +412,7 @@ def run(dry_run: bool = False, force: bool = False) -> int:
     }
     signal_row.update(score_fields)
     signal_row.update(context.signal_fields(now_utc, gathered))
+    signal_row.update(b_fields)
     if not dry_run:
         _ensure_columns(client, SIGNALS)
     client.append(SIGNALS, [signal_row])

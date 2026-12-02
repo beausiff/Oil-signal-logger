@@ -383,7 +383,9 @@ RUN_MINUTE = 5
 PRICE_WINDOW_MINUTES = 60
 EMPTY_WINDOW_ATTEMPTS = 2
 PLACEHOLDER_KEY = "SIMULATED-NO-NETWORK"
-SIGNALS_COLUMNS: List[str] = list(sheets.SCHEMAS[sheets.SIGNALS])
+# The columns the backtest rows have always had. The scorer B columns appended to the live
+# signals tab later (score_b2 and so on) are not part of this feed B simulation.
+SIGNALS_COLUMNS: List[str] = list(sheets.SCHEMAS[sheets.SIGNALS])[:sheets.SCHEMAS[sheets.SIGNALS].index("event_flags") + 1]
 
 
 class StopSimulation(RuntimeError):

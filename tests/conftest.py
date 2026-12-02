@@ -18,3 +18,18 @@ def offline_context(monkeypatch):
 
     offline.real = context.fetch_all  # for the one test of the real thing
     monkeypatch.setattr(context, "fetch_all", offline)
+
+
+@pytest.fixture(autouse=True)
+def offline_scorer_b(monkeypatch):
+    """The extra scorer B call (src/main.py) must never reach the network from a test.
+    A test that wants scorer B patches scorer.score_news_b itself."""
+    from src import config, scorer
+
+    monkeypatch.setattr(config, "SCORER_B_ENABLED", True)    # the switch itself is tested on its own
+
+    def unavailable(headlines, recent_signals, client=None, window_minutes=None):
+        return None, scorer.Usage(error="offline_in_tests")
+
+    unavailable.real = scorer.score_news_b      # for the test of the real thing
+    monkeypatch.setattr(scorer, "score_news_b", unavailable)

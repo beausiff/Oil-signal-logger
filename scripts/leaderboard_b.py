@@ -57,8 +57,10 @@ def paired(main_rows: List[dict], b_rows: List[dict]) -> dict:
            "pairs": []}
     if not b_common:
         return out
-    main_bots = {b["key"]: b for b in leaderboard.standings(main_common, with_luck=False)["bots"]}
-    b_bots = {b["key"]: b for b in leaderboard.standings(b_common, with_luck=False)["bots"]}
+    # Scorer A for the main bots: the pairs measure the news feed, not the scorer, and the
+    # feed B twins stay on scorer A (owner's decision, 2026-12-02, scripts/leaderboard.py).
+    main_bots = {b["key"]: b for b in leaderboard.standings(main_common, with_luck=False, use_scorer_b=False)["bots"]}
+    b_bots = {b["key"]: b for b in leaderboard.standings(b_common, with_luck=False, use_scorer_b=False)["bots"]}
     for number, bot in enumerate(leaderboard.BOTS, 1):
         m, b = main_bots[bot["key"]], b_bots[bot["key"]]
         out["pairs"].append({
@@ -73,7 +75,7 @@ def paired(main_rows: List[dict], b_rows: List[dict]) -> dict:
 
 def standings_b(b_rows: List[dict]) -> dict:
     """The leaderboard table over the B rows, labels relabelled to "Bot NB"."""
-    table = leaderboard.standings(b_rows, with_luck=False)
+    table = leaderboard.standings(b_rows, with_luck=False, use_scorer_b=False)
     for bot in table["bots"]:
         bot["label"] = relabel(bot["label"])
     return table

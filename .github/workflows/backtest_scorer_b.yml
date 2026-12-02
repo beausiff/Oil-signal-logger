@@ -1,0 +1,85 @@
+name: backtest_scorer_b
+
+# Scorer B sanity check on the banked feed B month (scripts/backtest_scorer_b.py).
+# Manual only, and only ever in the one off queue (oil-pilot), never the hourly
+# bot's group. Hard cap, counted in a file BEFORE each call and enforced in code:
+# 750 model calls for all runs together (about 8 USD). It reads the banked headlines
+# and cached prices in the repository, so it needs the model key and nothing else.
+#
+# mode score   ask scorer B for the hours it has no cached answer for (resumable)
+# mode report  rebuild backtest/scorer_b_30d_report.txt from the caches, no network
+#
+# stride 4 asks for every 4th hour first, as a cheap look before the whole month.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "score | report"
+        type: choice
+        options: [score, report]
+        default: score
+      variant:
+        description: "prompt variant (b1 = prompts/scorer_system_b.md as first written)"
+        type: choice
+        options: [b1, b2]
+        default: b1
+      stride:
+        description: "score every Nth hour (1 = all 712)"
+        type: choice
+        options: ["1", "4"]
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oil-pilot
+  cancel-in-progress: false
+
+jobs:
+  scorer_b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run
+        timeout-minutes: 130
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          MODE: ${{ inputs.mode }}
+          VARIANT: ${{ inputs.variant }}
+          STRIDE: ${{ inputs.stride }}
+        run: |
+          case "$MODE" in
+            score)  python -m scripts.backtest_scorer_b --score --variant "$VARIANT" --stride "$STRIDE"
+                    python -m scripts.backtest_scorer_b --report ;;
+            report) python -m scripts.backtest_scorer_b --report ;;
+          esac
+      # Runs even if the job failed part way, so the counter and the cached answers are never lost.
+      - name: Commit the results
+        if: always()
+        env:
+          MODE: ${{ inputs.mode }}
+          VARIANT: ${{ inputs.variant }}
+          STRIDE: ${{ inputs.stride }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in backtest/scorer_b_calls_used.txt backtest/scorer_b_30d_report.txt \
+                   backtest/scorer_b_30d_scores_b1.jsonl backtest/scorer_b_30d_scores_b2.jsonl; do
+            [ -e "$f" ] && git add "$f"
+          done
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "Scorer B backtest: ${MODE:-run} ${VARIANT:-b1} stride ${STRIDE:-1}"
+            git pull --rebase -q origin main || true
+            git push
+          fi

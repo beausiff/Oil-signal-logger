@@ -81,8 +81,9 @@ def position_dict(position):
 
 def cohort1_view(table):
     """The table as it was before cohorts: no cohort field, no cohort2 section."""
-    out = {k: v for k, v in table.items() if k != "cohort2"}
-    out["bots"] = [{k: v for k, v in b.items() if k != "cohort"} for b in table["bots"]]
+    # "scorer" and "scorer_b_switch_utc" were added with scorer B (2026-12-02) and are additive.
+    out = {k: v for k, v in table.items() if k not in ("cohort2", "scorer_b_switch_utc")}
+    out["bots"] = [{k: v for k, v in b.items() if k not in ("cohort", "scorer")} for b in table["bots"]]
     return out
 
 
@@ -470,9 +471,10 @@ def test_no_v2_rows_at_all_still_has_a_not_started_cohort_2():
 
 def test_the_cohort_1_table_shape_is_additive_only():
     table = leaderboard.standings(cohort_rows(), with_luck=False)
-    assert set(table) == {"started", "bots", "benchmark", "race_rows", "race_start", "generated_utc", "cohort2"}
+    assert set(table) == {"started", "bots", "benchmark", "race_rows", "race_start", "generated_utc", "cohort2",
+                          "scorer_b_switch_utc"}
     keys = {"key", "label", "trades", "winners", "total_usd", "total_pct", "balance", "balance_now",
-            "worst_usd", "open", "luck_p", "luck_note", "cohort"}
+            "worst_usd", "open", "luck_p", "luck_note", "cohort", "scorer"}
     assert all(set(b) == keys for b in table["bots"])
     assert [b["key"] for b in table["bots"]] == [b["key"] for b in leaderboard.BOTS]
 
@@ -629,7 +631,7 @@ def test_the_leaderboard_tab_keeps_its_cohort_1_layout_and_adds_cohort_2_below()
     leaderboard.write_tab(client, leaderboard.standings(logged_rows(), with_luck=False),
                           updated_utc="2026-11-25T00:00:00+00:00")
     rows = client.tables["leaderboard"]
-    assert rows[0][0] == "rank" and rows[0][-1] == "cohort" and rows[1][0] == 1
+    assert rows[0][0] == "rank" and rows[0][-2:] == ["cohort", "scorer"] and rows[1][0] == 1
     assert rows[7] == [] and rows[8][0] == "benchmark"
     assert rows[9] == ["updated_utc", "2026-11-25T00:00:00+00:00"]
     assert rows[10] == [] and rows[11][0] == "cohort 2" and rows[12][0] == "rank"
@@ -672,7 +674,8 @@ def test_bots_7_to_14_and_the_reference_are_unchanged_by_adding_bots_15_and_16(f
     entries = {b["key"]: b for b in section["bots"]}
     entries[REF["key"]] = section["reference"]
     for expected in golden["standings_cohort2_luck"]["bots"] + [golden["standings_cohort2_luck"]["reference"]]:
-        assert jsonable(entries[expected["key"]]) == expected, expected["key"]
+        got = {k: v for k, v in jsonable(entries[expected["key"]]).items() if k != "scorer"}   # scorer: added 2026-12-02
+        assert got == expected, expected["key"]
 
 
 # ------------------------------------------------------------ Bot 15 -----

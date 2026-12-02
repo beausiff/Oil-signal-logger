@@ -63,24 +63,24 @@ def _table(bp, c2: dict) -> str:
     else:
         bots = [{"label": b["label"], "trades": 0, "winners": 0,
                  "balance_now": leaderboard.STARTING_BALANCE, "open": None} for b in leaderboard.NEW_BOTS]
-    head = ('<tr><th class="n">Rank</th><th>Bot</th><th class="n">Closed trades</th>'
+    head = ('<tr><th class="n">Rank</th><th>Bot</th><th>Reads</th><th class="n">Closed trades</th>'
             '<th class="n">Winners</th><th class="n">$100 is now</th><th class="n">Return</th>'
             '<th>Open position</th></tr>')
     body = []
     for rank, bot in enumerate(bots, 1):
-        body.append('<tr%s><td class="n">%s</td><td class="bot">%s</td><td class="n">%d</td><td class="n">%d</td>'
+        body.append('<tr%s><td class="n">%s</td><td class="bot">%s</td><td>%s</td><td class="n">%d</td><td class="n">%d</td>'
                     '%s<td>%s</td></tr>'
                     % (' class="lead"' if started and rank == 1 and (bot["trades"] or bot["open"]) else "",
-                       str(rank) if started else "", esc(bot["label"]), bot["trades"], bot["winners"],
+                       str(rank) if started else "", esc(bot["label"]), bp.scorer_cell(bot), bot["trades"], bot["winners"],
                        bp.balance_cells(bot["balance_now"]), esc(bp.open_text(bot))))
     ref = c2["reference"]
-    body.append('<tr class="bench"><td class="n"></td><td class="bot">Bot 1 over the same hours</td>'
+    body.append('<tr class="bench"><td class="n"></td><td class="bot">Bot 1 over the same hours</td><td>%s</td>'
                 '<td class="n">%d</td><td class="n">%d</td>%s<td>%s</td></tr>'
-                % (ref["trades"], ref["winners"], bp.balance_cells(ref["balance_now"]), esc(bp.open_text(ref))))
+                % (bp.scorer_cell(ref), ref["trades"], ref["winners"], bp.balance_cells(ref["balance_now"]), esc(bp.open_text(ref))))
     bench = c2.get("benchmark")
     if bench or not started:
         cells = bp.balance_cells(bench.get("balance_now") if (started and bench) else None)
-        body.append('<tr class="bench"><td class="n"></td><td class="bot">Just holding oil</td><td class="n"></td>'
+        body.append('<tr class="bench"><td class="n"></td><td class="bot">Just holding oil</td><td></td><td class="n"></td>'
                     '<td class="n"></td>%s<td>held the whole time</td></tr>' % cells)
     return ('<div class="tablebox"><table>\n<thead>%s</thead>\n<tbody>\n%s\n</tbody></table></div>'
             % (head, "\n".join(body)))

@@ -98,6 +98,67 @@ REFERENCE_BOT = {"key": "original_same_window", "label": "Bot 1 over the same wi
                  "variant": {}, "cohort": 2, "reference": True}
 
 
+# ---------------------------------------------------------------- scorer B --
+# The owner's decision on 2026-12-02, in the middle of the race: the bots that had not
+# traded at all (Bots 1, 2, 6 and 7 to 15) read scorer B instead of scorer A from the
+# switch time on. Scorer A marked a building crisis down as "already priced", so the
+# news bots almost never reached their entry bar while oil rose. Only the score they
+# read changes: their bars, stops, holds, filters and costs are exactly as registered,
+# and Bot 6 and Bot 10 negate whatever score they read, as their definitions say.
+# Bots 3, 4, 5 and 16 had traded and stay on scorer A (5 and 16 read no news). The
+# reference (Bot 1's rules over the cohort 2 rows) stays on scorer A as the control.
+# Before the switch these bots' history is unchanged (no trades, $100).
+# Scorer B is a different prompt on the same headlines (src/scorer.py). It is not
+# feed B, a different news source (src/feed_b.py), and the feed B twins stay on scorer A.
+SCORER_B_BOTS = ("original", "hold_longer", "opposite",
+                 "wide_stop", "vol_stop", "short_hold", "fade_24h", "trend_filter",
+                 "event_standaside", "vol_size", "safeguards", "trend_bar")
+SCORER_B_SWITCH_PATH = os.path.join("data", "scorer_b_switch.txt")
+
+
+def score_source(bot: dict) -> str:
+    """"A" or "B": which scorer this bot reads."""
+    return "B" if bot["key"] in SCORER_B_BOTS and not bot.get("reference") else "A"
+
+
+def scorer_b_switch(rows: List[dict]) -> Optional[str]:
+    """run_utc of the first row that has a scorer B score: the time the bots switched.
+
+    Read from the committed file data/scorer_b_switch.txt once it has been recorded
+    (first line, a run_utc). Until then it is found from the rows themselves, so the
+    standings do not wait for a commit. None before any row has a scorer B score."""
+    try:
+        with open(SCORER_B_SWITCH_PATH, encoding="utf-8") as handle:
+            for line in handle:
+                text = line.strip()
+                if text and not text.startswith("#"):
+                    return text
+    except OSError:
+        pass
+    found = [str(r.get("run_utc", "")) for r in rows if str(r.get("score_b2", "")).strip() != ""]
+    return min(found) if found else None
+
+
+def effective_rows(bot: dict, rows: List[dict], use_scorer_b: bool = True) -> List[dict]:
+    """The rows as this bot reads them: from the switch time on, a scorer B bot sees
+    score_b2 and confidence_b2 in place of score and confidence (a blank scorer B
+    score is no signal, exactly like a blank scorer A score). Rows without the
+    scorer B columns (feed B rows, the backtest) are never touched."""
+    if not use_scorer_b or score_source(bot) != "B":
+        return rows
+    switch = parse_utc(scorer_b_switch(rows) or "")
+    if switch is None:
+        return rows
+    out = []
+    for row in rows:
+        when = parse_utc(str(row.get("run_utc", "")))
+        if "score_b2" in row and when is not None and when >= switch:
+            row = dict(row, score=row.get("score_b2", ""), confidence=row.get("confidence_b2", ""),
+                       direction="", score_source="scorer_b")
+        out.append(row)
+    return out
+
+
 def race_rows(rows: List[dict]) -> List[dict]:
     """Rows logged under v2, in time order, with the contract roll layer applied.
 
@@ -137,9 +198,16 @@ def cohort2_rows(rows: List[dict]) -> List[dict]:
     return []
 
 
-def run_bot_full(bot: dict, rows: List[dict]):
+def run_bot_full(bot: dict, rows: List[dict], use_scorer_b: bool = True):
     """(closed trades, open position, info) for one bot. info carries the
-    missing input counter and the open trade's size and stop width."""
+    missing input counter and the open trade's size and stop width. A bot on
+    scorer B reads scorer B's score from the switch time (see SCORER_B_BOTS);
+    use_scorer_b=False gives every bot scorer A, which the feed B pairs use."""
+    return _run_core(bot, effective_rows(bot, rows, use_scorer_b))
+
+
+def _run_core(bot: dict, rows: List[dict]):
+    """run_bot_full on rows whose score columns are already what the bot reads."""
     if bot.get("calendar"):
         info = {}
         trades, position = replay.calendar_only(rows, use_stop=False, with_position=True, info=info)
@@ -155,9 +223,9 @@ def run_bot_full(bot: dict, rows: List[dict]):
     return trades, position, info
 
 
-def run_bot(bot: dict, rows: List[dict]):
+def run_bot(bot: dict, rows: List[dict], use_scorer_b: bool = True):
     """(closed trades, open position) for one bot over the race rows."""
-    trades, position, _ = run_bot_full(bot, rows)
+    trades, position, _ = run_bot_full(bot, rows, use_scorer_b)
     return trades, position
 
 
@@ -190,7 +258,7 @@ def _sized_trades(trades: List[dict]) -> List[dict]:
     return [dict(t, pnl_usd=sized_usd(t)) if "size" in t else t for t in trades]
 
 
-def luck_p(bot: dict, race: List[dict], real_total: float) -> Optional[float]:
+def luck_p(bot: dict, race: List[dict], real_total: float, use_scorer_b: bool = True) -> Optional[float]:
     """Share of circular score shifts that match or beat the real total.
 
     Deterministic: the shifts are every offset, there is no random draw. The
@@ -199,8 +267,11 @@ def luck_p(bot: dict, race: List[dict], real_total: float) -> Optional[float]:
     negated after the shift, as it is in the real run, and a sized bot's
     shifted totals are sized the same way as its real total.
     """
+    # The shift moves the scores the bot actually reads, so scorer B rows are
+    # swapped in first and the shifted copies are run as they are.
+    seen = effective_rows(bot, race, use_scorer_b)
     totals = replay.shuffled_strategy(
-        race, runner=lambda scratch: (_sized_trades(run_bot(bot, scratch)[0]),))
+        seen, runner=lambda scratch: (_sized_trades(_run_core(bot, scratch)[0]),))
     if not totals:
         return None
     beaten = sum(1 for t in totals if t >= real_total)
@@ -219,7 +290,8 @@ def compound(trades: List[dict], start: float = STARTING_BALANCE) -> float:
     return balance
 
 
-def _luck(bot: dict, race: List[dict], trades: List[dict], total: float, with_luck: bool):
+def _luck(bot: dict, race: List[dict], trades: List[dict], total: float, with_luck: bool,
+          use_scorer_b: bool = True):
     if bot.get("calendar") or bot.get("trend_only"):
         return None, "n/a, reads no news"
     if len(trades) < MIN_TRADES_FOR_LUCK:
@@ -228,12 +300,13 @@ def _luck(bot: dict, race: List[dict], trades: List[dict], total: float, with_lu
         return None, "need %d rows" % MIN_ROWS_FOR_LUCK
     if not with_luck:
         return None, "see analysis run"
-    p = luck_p(bot, race, total)
+    p = luck_p(bot, race, total, use_scorer_b)
     return p, ("" if p is not None else "too few rows to shift")
 
 
-def _bot_entry(bot: dict, race: List[dict], now_price: Optional[float], with_luck: bool) -> dict:
-    trades, position, info = run_bot_full(bot, race)
+def _bot_entry(bot: dict, race: List[dict], now_price: Optional[float], with_luck: bool,
+               use_scorer_b: bool = True) -> dict:
+    trades, position, info = run_bot_full(bot, race, use_scorer_b)
     total = sum(sized_usd(t) for t in trades)
     balance = compound(trades)
     balance_now = balance
@@ -253,10 +326,11 @@ def _bot_entry(bot: dict, race: List[dict], now_price: Optional[float], with_luc
         if size is not None:
             open_position["size"] = size
 
-    p, note = _luck(bot, race, trades, total, with_luck)
+    p, note = _luck(bot, race, trades, total, with_luck, use_scorer_b)
     usd = [sized_usd(t) for t in trades]
     entry = {
         "key": bot["key"], "label": bot["label"], "cohort": bot.get("cohort", 1),
+        "scorer": score_source(bot) if use_scorer_b else "A",
         "trades": len(trades),
         "winners": sum(1 for t in trades if t["pnl_usd"] > 0),
         "total_usd": round(total, 4),
@@ -277,7 +351,8 @@ def _bot_entry(bot: dict, race: List[dict], now_price: Optional[float], with_luc
 
 
 def _not_started_entry(bot: dict) -> dict:
-    entry = {"key": bot["key"], "label": bot["label"], "cohort": 2, "trades": 0, "winners": 0,
+    entry = {"key": bot["key"], "label": bot["label"], "cohort": 2, "scorer": score_source(bot),
+             "trades": 0, "winners": 0,
              "total_usd": 0, "total_pct": 0, "balance": STARTING_BALANCE, "balance_now": STARTING_BALANCE,
              "worst_usd": 0, "open": None, "luck_p": None, "luck_note": "not started",
              "state": "not started", "missing_input_decisions": 0, "missing_by_feature": {},
@@ -305,7 +380,7 @@ def _benchmark(race: List[dict], now_price: Optional[float]) -> dict:
     return benchmark
 
 
-def _cohort2_section(rows: List[dict], with_luck: bool) -> dict:
+def _cohort2_section(rows: List[dict], with_luck: bool, use_scorer_b: bool = True) -> dict:
     """Bots 7 to 16 plus the reference, over their own rows only."""
     race = cohort2_rows(rows)
     if not race:
@@ -317,30 +392,32 @@ def _cohort2_section(rows: List[dict], with_luck: bool) -> dict:
     now_price = last_price(race)
     return {"started": True, "state": "running", "note": "",
             "rows": len(race), "start_utc": str(race[0].get("run_utc", "")),
-            "bots": [_bot_entry(b, race, now_price, with_luck) for b in NEW_BOTS],
-            "reference": _bot_entry(REFERENCE_BOT, race, now_price, with_luck),
+            "bots": [_bot_entry(b, race, now_price, with_luck, use_scorer_b) for b in NEW_BOTS],
+            "reference": _bot_entry(REFERENCE_BOT, race, now_price, with_luck, use_scorer_b),
             "benchmark": _benchmark(race, now_price)}
 
 
-def standings(rows: List[dict], with_luck: bool = True) -> dict:
+def standings(rows: List[dict], with_luck: bool = True, use_scorer_b: bool = True) -> dict:
     """The table. with_luck=False skips the shifted null, which costs seconds.
 
     "bots" is cohort 1 (bots 1 to 6) exactly as before, each with cohort 1
     added. "cohort2" is the separate section for bots 7 to 16 and the reference.
     """
     race = race_rows(rows)
+    switch = (scorer_b_switch(rows) or "") if use_scorer_b else ""
     if not race:
         return {"started": False, "bots": [], "benchmark": None,
-                "race_rows": 0, "race_start": "",
-                "cohort2": _cohort2_section(rows, with_luck)}
+                "race_rows": 0, "race_start": "", "scorer_b_switch_utc": switch,
+                "cohort2": _cohort2_section(rows, with_luck, use_scorer_b)}
 
     now_price = last_price(race)
-    bots = [_bot_entry(bot, race, now_price, with_luck) for bot in BOTS]
+    bots = [_bot_entry(bot, race, now_price, with_luck, use_scorer_b) for bot in BOTS]
 
     return {"started": True, "bots": bots, "benchmark": _benchmark(race, now_price),
             "race_rows": len(race), "race_start": str(race[0].get("run_utc", "")),
             "generated_utc": str(race[-1].get("run_utc", "")),
-            "cohort2": _cohort2_section(rows, with_luck)}
+            "scorer_b_switch_utc": switch,
+            "cohort2": _cohort2_section(rows, with_luck, use_scorer_b)}
 
 
 def ranked(table: dict) -> List[dict]:
@@ -369,7 +446,7 @@ def ranked_cohort2(section: dict) -> List[dict]:
 
 
 TAB_HEADER = ["rank", "bot", "$100 is now", "trades", "winners", "total_usd", "total_pct", "worst_usd",
-              "open_side", "open_entry", "open_unrealised_usd", "luck_p", "luck_note", "cohort"]
+              "open_side", "open_entry", "open_unrealised_usd", "luck_p", "luck_note", "cohort", "scorer"]
 
 
 def _tab_row(rank, bot: dict) -> list:
@@ -377,7 +454,8 @@ def _tab_row(rank, bot: dict) -> list:
     return [rank, bot["label"], bot["balance_now"], bot["trades"], bot["winners"], bot["total_usd"],
             bot["total_pct"], bot["worst_usd"], o.get("side", "flat"),
             o.get("entry_price", ""), o.get("unrealised_usd", ""),
-            bot["luck_p"] if bot["luck_p"] is not None else "", bot["luck_note"], bot.get("cohort", 1)]
+            bot["luck_p"] if bot["luck_p"] is not None else "", bot["luck_note"], bot.get("cohort", 1),
+            bot.get("scorer", "A")]
 
 
 def write_tab(client, table: dict, updated_utc: Optional[str] = None) -> None:
@@ -405,6 +483,9 @@ def write_tab(client, table: dict, updated_utc: Optional[str] = None) -> None:
         ref = c2["reference"]
         row = _tab_row("reference", dict(ref, label="%s (reference, not a bot)" % ref["label"]))
         rows.append(row)
+    rows.append(["scorer", "Bots 1, 2, 6 and 7 to 15 read scorer B from the switch time (owner's decision, 2026-12-02), "
+                           "the others and the reference read scorer A",
+                 "switch_utc", table.get("scorer_b_switch_utc", "")])
     # The tab was first made 30 x 12; the cohort 2 block needs more room.
     _ensure_grid(client, TAB, len(rows), len(TAB_HEADER))
     client.write_table(TAB, rows)
@@ -557,11 +638,13 @@ def write_bot_trades_tab(client, report: dict, updated_utc: Optional[str] = None
 
 def print_table(table: dict) -> None:
     print("race started %s, %d race rows" % (table["race_start"], table["race_rows"]))
-    print("\n  %-4s %-32s %11s %6s %8s %12s %9s %10s  %-26s %s"
-          % ("rank", "bot", "$100 is now", "trades", "winners", "total $/bbl", "total %", "worst $", "open", "luck p"))
+    print("scorer: Bots 1, 2, 6 and 7 to 15 read scorer B from %s (owner's decision, 2026-12-02), "
+          "the other bots and the reference read scorer A" % (table.get("scorer_b_switch_utc") or "(no scorer B score logged yet)"))
+    print("\n  %-4s %-32s %-6s %11s %6s %8s %12s %9s %10s  %-26s %s"
+          % ("rank", "bot", "scorer", "$100 is now", "trades", "winners", "total $/bbl", "total %", "worst $", "open", "luck p"))
     for rank, bot in enumerate(ranked(table), start=1):
-        print("  %-4d %-32s %11.2f %6d %8d %12.2f %8.2f%% %10.2f  %-26s %s"
-              % (rank, bot["label"], bot["balance_now"], bot["trades"], bot["winners"], bot["total_usd"],
+        print("  %-4d %-32s %-6s %11.2f %6d %8d %12.2f %8.2f%% %10.2f  %-26s %s"
+              % (rank, bot["label"], bot.get("scorer", "A"), bot["balance_now"], bot["trades"], bot["winners"], bot["total_usd"],
                  bot["total_pct"], bot["worst_usd"], _open_text(bot), _luck_text(bot)))
     b = table["benchmark"]
     if b and b["usd"] is not None:
@@ -574,13 +657,13 @@ def print_table(table: dict) -> None:
         else:
             print("\n  cohort 2 (bots 7 to 16), %d rows from %s" % (c2["rows"], c2["start_utc"]))
             for rank, bot in enumerate(ranked_cohort2(c2), start=1):
-                print("  %-4d %-32s %11.2f %6d %8d %12.2f %8.2f%% %10.2f  %-26s %s  missing %d"
-                      % (rank, bot["label"], bot["balance_now"], bot["trades"], bot["winners"], bot["total_usd"],
+                print("  %-4d %-32s %-6s %11.2f %6d %8d %12.2f %8.2f%% %10.2f  %-26s %s  missing %d"
+                      % (rank, bot["label"], bot.get("scorer", "A"), bot["balance_now"], bot["trades"], bot["winners"], bot["total_usd"],
                          bot["total_pct"], bot["worst_usd"], _open_text(bot), _luck_text(bot),
                          bot["missing_input_decisions"]))
             ref = c2["reference"]
-            print("  ref  %-32s %11.2f %6d %8d %12.2f %8.2f%% %10.2f  %-26s %s  (reference, not a bot)"
-                  % (ref["label"], ref["balance_now"], ref["trades"], ref["winners"], ref["total_usd"],
+            print("  ref  %-32s %-6s %11.2f %6d %8d %12.2f %8.2f%% %10.2f  %-26s %s  (reference, not a bot)"
+                  % (ref["label"], ref.get("scorer", "A"), ref["balance_now"], ref["trades"], ref["winners"], ref["total_usd"],
                      ref["total_pct"], ref["worst_usd"], _open_text(ref), _luck_text(ref)))
     print("\n  With 16 bots, one will lead by luck, and Bot 1 will often be it. "
           "A winner has to repeat in a second period.")

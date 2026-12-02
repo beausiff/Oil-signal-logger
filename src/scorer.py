@@ -19,6 +19,14 @@ import anthropic
 from . import config
 
 PROMPT_PATH = Path(__file__).resolve().parent.parent / "prompts" / "scorer_system.md"
+# Scorer B (owner's mid race decision, 2026-12-02): the same model, effort, scale and
+# output schema, with a prompt that scores a building story on its cumulative state
+# and direction instead of marking later news down as "already priced". Prompt A
+# above is never edited. Scorer B is one extra call a run, logged in its own columns
+# (score_b2 and friends) and read only by the bots listed in scripts/leaderboard.py.
+# This is NOT feed B (a different news source, src/feed_b.py).
+PROMPT_B_PATH = Path(__file__).resolve().parent.parent / "prompts" / "scorer_system_b.md"
+SCORER_B_VERSION = "b1"
 
 VALID_CONFIDENCE = {"low", "medium", "high"}
 VALID_DIRECTION = {"escalation", "de_escalation", "neutral"}
@@ -66,6 +74,16 @@ class Usage:
 
 def load_system_prompt() -> str:
     return PROMPT_PATH.read_text(encoding="utf-8")
+
+
+def load_system_prompt_b() -> str:
+    return PROMPT_B_PATH.read_text(encoding="utf-8")
+
+
+def prompt_b_label() -> str:
+    """Version and the first 12 characters of the SHA 256 of prompt B, as logged in scorer_b2_version."""
+    import hashlib
+    return "%s:%s" % (SCORER_B_VERSION, hashlib.sha256(load_system_prompt_b().encode("utf-8")).hexdigest()[:12])
 
 
 def build_user_message(headlines: Sequence[dict], recent_signals: Sequence[dict],
@@ -169,6 +187,7 @@ def score_news(
     recent_signals: Sequence[dict],
     client: Optional[anthropic.Anthropic] = None,
     window_minutes: Optional[int] = None,
+    system_prompt: Optional[str] = None,
 ):
     """Return (Score|None, Usage).
 
@@ -186,7 +205,8 @@ def score_news(
         print("scorer unavailable: %s" % exc)
         return None, usage
 
-    system_prompt = load_system_prompt()
+    if system_prompt is None:
+        system_prompt = load_system_prompt()
     user_message = build_user_message(headlines, recent_signals, window_minutes)
 
     messages = [{"role": "user", "content": user_message}]
@@ -248,3 +268,55 @@ def score_news(
 
     print("scorer failed twice: %s" % last_error)
     return None, usage
+
+
+def score_news_b(
+    headlines: Sequence[dict],
+    recent_signals: Sequence[dict],
+    client: Optional[anthropic.Anthropic] = None,
+    window_minutes: Optional[int] = None,
+):
+    """Scorer B: score_news with prompt B. Same inputs, same return, same failure
+    handling (None means no score this hour)."""
+    return score_news(headlines, recent_signals, client=client, window_minutes=window_minutes,
+                      system_prompt=load_system_prompt_b())
+
+
+B_BLANK = {"score_b2": "", "confidence_b2": "", "reasoning_b2": "", "scorer_b2_version": ""}
+
+
+def carry_forward_b(recent_signals: List[dict]) -> dict:
+    """Scorer B's version of carry_forward: no new headlines, so reuse B's last score."""
+    for row in reversed(recent_signals):
+        if str(row.get("score_b2", "")).strip() != "":
+            return {"score_b2": int(float(row["score_b2"])),
+                    "confidence_b2": (row.get("confidence_b2") or "low").strip(),
+                    "reasoning_b2": "carried from %s" % row.get("run_utc", "previous run"),
+                    "scorer_b2_version": (row.get("scorer_b2_version") or "").strip()}
+    return dict(B_BLANK)
+
+
+def b_fields(fresh, recent_signals: List[dict], window: int, notes: List[str]) -> dict:
+    """The scorer B columns for this run, from the same headlines and context scorer A saw.
+
+    One extra model call when there is news, a carried score when there is none.
+    Strictly fail soft: any problem leaves the four columns blank, which means the
+    bots that read scorer B see no signal this hour. It never touches scorer A's
+    score, the rules, or a trade."""
+    try:
+        if not config.SCORER_B_ENABLED:
+            return dict(B_BLANK)
+        if not fresh:
+            return carry_forward_b(recent_signals)
+        scored_b, usage_b = score_news_b(
+            [h.as_dict() for h in fresh], recent_signals, window_minutes=window)
+        if usage_b:
+            notes.append("b2_" + usage_b.as_note())
+        if scored_b is None:
+            notes.append("b2_" + (usage_b.error if usage_b and usage_b.error else "scorer_unavailable"))
+            return dict(B_BLANK)
+        return {"score_b2": scored_b.score, "confidence_b2": scored_b.confidence,
+                "reasoning_b2": scored_b.reasoning, "scorer_b2_version": prompt_b_label()}
+    except Exception as exc:  # noqa: BLE001 - never fail the run over the extra score
+        notes.append("b2_failed:%s" % type(exc).__name__)
+        return dict(B_BLANK)

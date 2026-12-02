@@ -36,6 +36,11 @@ SCHEMAS: Dict[str, List[str]] = {
         # (src/context.py): "c1" on every row the new code writes, then three
         # values that stay blank whenever their data is unavailable.
         "context_version", "vol20_pct", "ma200", "event_flags",
+        # Appended after event_flags, same rule. Scorer B (src/scorer.py): a second
+        # score of the same headlines with a different prompt, read by some bots
+        # from the switch time on (scripts/leaderboard.py). Blank when the extra call
+        # failed. Not feed B, which is a different news source (src/feed_b.py).
+        "score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version",
     ],
     TRADES: [
         "trade_id", "side", "entry_utc", "entry_price", "entry_score", "exit_utc",

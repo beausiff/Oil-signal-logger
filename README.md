@@ -419,3 +419,34 @@ is not proven; `backtest/roll_restated_standings.txt` has every standing before 
 * The hourly backup also rewrites `backup/leaderboard.json`, `backup/bot_trades.json` and
   `backup/leaderboard_b.json` from the CSVs it just exported (`scripts/refresh_json.py`). They
   were weekly before.
+
+---
+
+## Scorer B (a second prompt, NOT feed B)
+
+Two different things carry a "B":
+
+* **Feed B** is a different news SOURCE (NewsAPI.ai instead of Google News RSS) with its own
+  tabs (`signals_b`, `headlines_b`) and twin bots 1B to 6B. See above. It is unchanged by scorer B.
+* **Scorer B** is a different PROMPT on the same headlines. It adds four columns at the end of the
+  `signals` tab: `score_b2`, `confidence_b2`, `reasoning_b2`, `scorer_b2_version`.
+
+Why: scorer A (`prompts/scorer_system.md`, never edited) marks a story "already priced in" and
+scores repeats 0, so a crisis that keeps building scored low and the news bots almost never reached
+their +6 bar while oil rose. Scorer B (`prompts/scorer_system_b.md`) keeps the model, effort, scale
+and output schema but scores the cumulative state of a building story and its direction, counts one
+incident once however many outlets run it, and is written to be symmetric (a building glut or
+de-escalation scores as far down as a building crisis scores up).
+
+* Live: one extra call a run on the same headlines and context, about 1 cent an hour, fail soft
+  (a failed call leaves the four columns blank, which the bots read as no signal; with no news the
+  last scorer B score is carried like scorer A's). Switch: `SCORER_B_ENABLED` in `src/config.py`.
+* The owner's decision, 2026-12-02, in the middle of the race: from the first row that has a scorer B
+  score (recorded in `data/scorer_b_switch.txt`) the bots that had not traded read scorer B. Bots
+  1, 2, 6 and 7 to 15. Bots 3, 4, 5, 16 and the "Bot 1 over the same window" reference stay on
+  scorer A (the reference is the control). Their rules, bars, stops and costs are not touched; Bot 6
+  and Bot 10 negate whatever they read. The leaderboard, its tab, the json and the race page say
+  which scorer each bot reads (`scripts/leaderboard.py`, `SCORER_B_BOTS`).
+* The feed B twins and the feed B pairs stay on scorer A.
+* Sanity check on the banked month: `backtest/scorer_b_30d_report.txt` (workflow `backtest_scorer_b`,
+  one off queue, at most 750 model calls).

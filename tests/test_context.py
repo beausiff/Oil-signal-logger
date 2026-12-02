@@ -41,7 +41,9 @@ ORIGINAL_SIGNALS = [
 def test_signals_columns_are_appended_in_the_agreed_order():
     columns = SCHEMAS[SIGNALS]
     assert columns[:25] == ORIGINAL_SIGNALS
-    assert columns[25:] == ["context_version", "vol20_pct", "ma200", "event_flags"]
+    assert columns[25:29] == ["context_version", "vol20_pct", "ma200", "event_flags"]
+    # then the scorer B columns, appended last (src/scorer.py)
+    assert columns[29:] == ["score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version"]
 
 
 def test_the_context_tab_exists_is_keyed_by_run_utc_and_is_backed_up():
@@ -647,13 +649,14 @@ def test_ensure_columns_appends_only_the_missing_header_cells_and_grows_the_grid
     ws = FakeWorksheet(old, cols=25)
     client, _ = make_client(ws)
     changes = client.ensure_columns(SIGNALS)
-    assert ws.resized == 29
-    assert ws.updates == [("Z1:AC1", [["context_version", "vol20_pct", "ma200", "event_flags"]])]
+    assert ws.resized == len(SCHEMAS[SIGNALS]) == 33
+    assert ws.updates == [("Z1:AG1", [["context_version", "vol20_pct", "ma200", "event_flags",
+                                       "score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version"]])]
     assert changes and "context_version" in changes[0]
 
 
 def test_ensure_columns_is_a_no_op_on_a_current_or_foreign_header():
-    current = FakeWorksheet(SCHEMAS[SIGNALS], cols=29)
+    current = FakeWorksheet(SCHEMAS[SIGNALS], cols=33)
     client, _ = make_client(current)
     assert client.ensure_columns(SIGNALS) == []
     assert current.updates == []

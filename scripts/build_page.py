@@ -540,6 +540,23 @@ REPLAY_NOTE = (" Bots 7 to 16 were added on 25 Nov. Their results before 14:05 U
                "numbers deserve less trust than Bots 1 to 6.")
 
 
+def scorer_cell(bot: dict) -> str:
+    """Which news scorer this bot reads: A, the original prompt, or B."""
+    return esc("Scorer %s" % bot.get("scorer", "A"))
+
+
+def scorer_note(table: dict) -> str:
+    """One paragraph on scorer B, shown once switched, so nobody has to guess why the Reads column differs."""
+    switch = table.get("scorer_b_switch_utc") or ""
+    if not switch:
+        return ""
+    return ('<p class="note">On 2 December, in the middle of the race, the owner decided that the bots that had not '
+            'traded yet (Bots 1, 2, 6 and 7 to 15) would read a second scorer, scorer B, from %s UTC on. It reads the same '
+            'headlines, but it scores a crisis that keeps building on where it has got to and which way it is heading, '
+            'where scorer A marked later news down as already priced in. Their rules, bars and stops are unchanged. '
+            'Bots 3, 4, 5 and 16 and the reference line stay on scorer A.</p>' % esc(switch[:16].replace("T", " ")))
+
+
 def scoreboard_html(table: dict, race) -> str:
     out = ['<section id="scoreboard">\n<h2>The scoreboard</h2>']
     started = table["started"]
@@ -550,21 +567,22 @@ def scoreboard_html(table: dict, race) -> str:
                  "balance_now": leaderboard.STARTING_BALANCE, "open": None} for b in leaderboard.BOTS]
         out.append('<p class="lede">The race has not started yet. Every bot sits at $100 until the first '
                    'race hour is logged.</p>')
-    head = ('<tr><th class="n">Rank</th><th>Bot</th><th class="n">Closed trades</th>'
+    head = ('<tr><th class="n">Rank</th><th>Bot</th><th>Reads</th><th class="n">Closed trades</th>'
             '<th class="n">Winners</th><th class="n">$100 is now</th><th class="n">Return</th>'
             '<th>Open position</th></tr>')
     body = []
     for rank, bot in enumerate(bots, 1):
-        body.append('<tr%s><td class="n">%s</td><td class="bot">%s</td><td class="n">%d</td><td class="n">%d</td>%s<td>%s</td></tr>'
+        body.append('<tr%s><td class="n">%s</td><td class="bot">%s</td><td>%s</td><td class="n">%d</td><td class="n">%d</td>%s<td>%s</td></tr>'
                     % (' class="lead"' if started and rank == 1 and (bot["trades"] or bot["open"]) else "",
-                       str(rank) if started else "", esc(bot["label"]), bot["trades"], bot["winners"],
+                       str(rank) if started else "", esc(bot["label"]), scorer_cell(bot), bot["trades"], bot["winners"],
                        balance_cells(bot["balance_now"]), esc(open_text(bot))))
     bench = table.get("benchmark") or {}
     bench_cells = balance_cells(bench.get("balance_now") if started else None)
-    body.append('<tr class="bench"><td class="n"></td><td class="bot">Just holding oil</td><td class="n"></td>'
+    body.append('<tr class="bench"><td class="n"></td><td class="bot">Just holding oil</td><td></td><td class="n"></td>'
                 '<td class="n"></td>%s<td>held the whole time</td></tr>' % bench_cells)
     out.append('<div class="tablebox"><table>\n<thead>%s</thead>\n<tbody>\n%s\n</tbody></table></div>'
                % (head, "\n".join(body)))
+    out.append(scorer_note(table))
     out.append('<p class="note">Each bot started the race with $100 of pretend money and puts all of it into '
                'every trade, with no borrowing. Returns are after costs: the spread (doubled at night) and an '
                'overnight fee of 0.02%% a night, 3 nights on a Friday. With %d bots, 1 will be ahead by luck, so a winner has to '
