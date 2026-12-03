@@ -1,12 +1,12 @@
 key,value
 start_utc,2026-11-25T13:05:38.492742+00:00
-requests_used,197
-last_main_run_utc,2026-12-03T14:05:33.610718+00:00
+requests_used,198
+last_main_run_utc,2026-12-03T15:05:38.036670+00:00
 position,flat
 entry_price,
 entry_utc,
 entry_score,
 best_price,
 trade_id,
-last_run_utc,2026-12-03T14:06:26.255543+00:00
+last_run_utc,2026-12-03T15:06:25.550769+00:00
 roll_applied,
