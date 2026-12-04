@@ -1,10 +1,10 @@
 {
  "benchmark": {
-  "balance_now": 104.842,
+  "balance_now": 104.636,
   "first_price": 87.36,
-  "last_price": 91.59,
-  "pct": 4.842,
-  "usd": 4.23
+  "last_price": 91.41,
+  "pct": 4.636,
+  "usd": 4.05
  },
  "bots": [
   {
@@ -336,10 +336,10 @@
   "state": "not started"
  },
  "feed_b_start": "2026-11-25T13:05:38.492742+00:00",
- "generated_utc": "2026-12-04T21:05:39.677446+00:00",
+ "generated_utc": "2026-12-04T22:05:55.013862+00:00",
  "paired": {
-  "common_end": "2026-12-04T21:05:39.677446+00:00",
-  "common_rows": 223,
+  "common_end": "2026-12-04T22:05:55.013862+00:00",
+  "common_rows": 224,
   "common_start": "2026-11-25T13:05:38.492742+00:00",
   "pairs": [
    {
@@ -410,7 +410,7 @@
    }
   ]
  },
- "race_rows": 223,
+ "race_rows": 224,
  "race_start": "2026-11-25T13:05:38.492742+00:00",
  "scorer_b_switch_utc": "",
  "started": true
