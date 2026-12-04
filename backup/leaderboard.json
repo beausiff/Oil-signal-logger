@@ -1,10 +1,10 @@
 {
  "benchmark": {
-  "balance_now": 104.5118,
+  "balance_now": 104.3523,
   "first_price": 87.77,
-  "last_price": 91.73,
-  "pct": 4.5118,
-  "usd": 3.96
+  "last_price": 91.59,
+  "pct": 4.3523,
+  "usd": 3.82
  },
  "bots": [
   {
@@ -40,67 +40,52 @@
    "worst_usd": 0
   },
   {
-   "balance": 104.6808,
-   "balance_now": 105.4398,
+   "balance": 105.1873,
+   "balance_now": 105.1873,
    "cohort": 1,
    "key": "lower_bar",
    "label": "Bot 3: Lower bar",
    "luck_note": "need 10 trades",
    "luck_p": null,
-   "open": {
-    "entry_price": 91.02,
-    "entry_utc": "2026-12-04T10:05:38.641146+00:00",
-    "side": "long",
-    "unrealised_usd": 0.66
-   },
+   "open": null,
    "scorer": "A",
-   "total_pct": 4.6304,
-   "total_usd": 4.2254,
-   "trades": 2,
-   "winners": 2,
+   "total_pct": 5.1142,
+   "total_usd": 4.6658,
+   "trades": 3,
+   "winners": 3,
    "worst_usd": 0
   },
   {
-   "balance": 104.6808,
-   "balance_now": 105.4398,
+   "balance": 105.1873,
+   "balance_now": 105.1873,
    "cohort": 1,
    "key": "lower_bar_hold",
    "label": "Bot 4: Lower bar + hold longer",
    "luck_note": "need 10 trades",
    "luck_p": null,
-   "open": {
-    "entry_price": 91.02,
-    "entry_utc": "2026-12-04T10:05:38.641146+00:00",
-    "side": "long",
-    "unrealised_usd": 0.66
-   },
+   "open": null,
    "scorer": "A",
-   "total_pct": 4.6304,
-   "total_usd": 4.2254,
-   "trades": 2,
-   "winners": 2,
+   "total_pct": 5.1142,
+   "total_usd": 4.6658,
+   "trades": 3,
+   "winners": 3,
    "worst_usd": 0
   },
   {
-   "balance": 102.3255,
-   "balance_now": 102.3274,
+   "balance": 102.0817,
+   "balance_now": 102.0817,
    "cohort": 1,
    "key": "calendar",
    "label": "Bot 5: Calendar only",
    "luck_note": "n/a, reads no news",
    "luck_p": null,
-   "open": {
-    "entry_price": 91.58,
-    "entry_utc": "2026-11-30T06:05:37.524585+00:00",
-    "side": "long",
-    "unrealised_usd": 0.0017
-   },
+   "open": null,
    "scorer": "A",
-   "total_pct": 2.3255,
-   "total_usd": 2.16,
-   "trades": 1,
+   "total_pct": 2.0872,
+   "total_usd": 1.9418,
+   "trades": 2,
    "winners": 1,
-   "worst_usd": 0
+   "worst_usd": -0.2182
   },
   {
    "balance": 100.0,
@@ -121,11 +106,11 @@
  ],
  "cohort2": {
   "benchmark": {
-   "balance_now": 104.1558,
+   "balance_now": 103.9968,
    "first_price": 88.07,
-   "last_price": 91.73,
-   "pct": 4.1558,
-   "usd": 3.66
+   "last_price": 91.59,
+   "pct": 3.9968,
+   "usd": 3.52
   },
   "bots": [
    {
@@ -309,8 +294,8 @@
     "worst_usd": 0
    },
    {
-    "balance": 97.2571,
-    "balance_now": 95.7223,
+    "balance": 95.7876,
+    "balance_now": 95.7876,
     "blocked_entries": {},
     "cohort": 2,
     "key": "trend_only",
@@ -319,17 +304,12 @@
     "luck_p": null,
     "missing_by_feature": {},
     "missing_input_decisions": 0,
-    "open": {
-     "entry_price": 90.45,
-     "entry_utc": "2026-11-29T23:05:39.737085+00:00",
-     "side": "short",
-     "unrealised_usd": -1.4274
-    },
+    "open": null,
     "scorer": "A",
     "state": "running",
-    "total_pct": -2.7429,
-    "total_usd": -2.5479,
-    "trades": 1,
+    "total_pct": -4.2538,
+    "total_usd": -3.9145,
+    "trades": 2,
     "winners": 0,
     "worst_usd": -2.5479
    }
@@ -356,13 +336,13 @@
    "winners": 0,
    "worst_usd": 0
   },
-  "rows": 222,
+  "rows": 223,
   "start_utc": "2026-11-25T14:05:36.903684+00:00",
   "started": true,
   "state": "running"
  },
- "generated_utc": "2026-12-04T20:05:34.100430+00:00",
- "race_rows": 297,
+ "generated_utc": "2026-12-04T21:05:39.677446+00:00",
+ "race_rows": 298,
  "race_start": "2026-11-22T10:17:37.658952+00:00",
  "scorer_b_switch_utc": "2026-12-02T15:05:38.107302+00:00",
  "started": true
