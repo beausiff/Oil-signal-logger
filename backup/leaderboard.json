@@ -336,13 +336,13 @@
    "winners": 0,
    "worst_usd": 0
   },
-  "rows": 245,
+  "rows": 248,
   "start_utc": "2026-11-25T14:05:36.903684+00:00",
   "started": true,
   "state": "running"
  },
- "generated_utc": "2026-12-05T19:05:35.632629+00:00",
- "race_rows": 320,
+ "generated_utc": "2026-12-05T22:05:45.492861+00:00",
+ "race_rows": 323,
  "race_start": "2026-11-22T10:17:37.658952+00:00",
  "scorer_b_switch_utc": "2026-12-02T15:05:38.107302+00:00",
  "started": true
