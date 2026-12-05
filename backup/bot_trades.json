@@ -1,5 +1,5 @@
 {
- "cohort2_rows": 225,
+ "cohort2_rows": 226,
  "cohort2_state": "running",
  "columns": [
   "bot",
@@ -24,8 +24,8 @@
   "mae_pct",
   "roll_gap_applied"
  ],
- "generated_utc": "2026-12-04T23:05:38.631303+00:00",
- "race_rows": 300,
+ "generated_utc": "2026-12-05T00:05:34.505234+00:00",
+ "race_rows": 301,
  "trades": [
   {
    "bot": "lower_bar",
