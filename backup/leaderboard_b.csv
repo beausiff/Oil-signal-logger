@@ -1,21 +1,21 @@
 rank,bot,$100 is now,trades,winners,total_usd,total_pct,worst_usd,open_side,open_entry,open_unrealised_usd
 1,Bot 1B: Original,100.5713,1,1,0.5327,0.5713,0,flat,,
 2,Bot 2B: Hold longer,100.5713,1,1,0.5327,0.5713,0,flat,,
-3,Bot 5B: Calendar only,100.1721,2,1,2.7046,2.9325,-0.2182,long,92.91,-2.485
-4,Bot 3B: Lower bar,97.7272,2,1,-0.675,-0.7096,-1.2077,long,91.89,-1.44
-5,Bot 4B: Lower bar + hold longer,97.7272,2,1,-0.675,-0.7096,-1.2077,long,91.89,-1.44
-6,Bot 6B: Opposite,96.913,1,0,-2.8787,-3.087,-2.8787,flat,,
+3,Bot 5B: Calendar only,99.308,2,1,2.7046,2.9325,-0.2182,long,92.91,-3.265
+4,Bot 6B: Opposite,96.913,1,0,-2.8787,-3.087,-2.8787,flat,,
+5,Bot 3B: Lower bar,96.8845,2,1,-0.675,-0.7096,-1.2077,long,91.89,-2.22
+6,Bot 4B: Lower bar + hold longer,96.8845,2,1,-0.675,-0.7096,-1.2077,long,91.89,-2.22
 ,,,,,,,,,,
-benchmark,Buy and hold,103.5943,,,3.14,3.5943,,,,
+benchmark,Buy and hold,102.7015,,,2.36,2.7015,,,,
 ,,,,,,,,,,
 paired comparison over the common period (rows in both feeds),,,,,,,,,,
 pair,main bot,B bot,main $100 is now,B $100 is now,B minus main,main trades,B trades,,,
-1 vs 1B,Bot 1: Original,Bot 1B: Original,98.102,100.5713,2.4693,0,1,,,
-2 vs 2B,Bot 2: Hold longer,Bot 2B: Hold longer,98.102,100.5713,2.4693,0,1,,,
-3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,100.7772,97.7272,-3.05,3,2,,,
-4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,100.7772,97.7272,-3.05,3,2,,,
-5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,100.1721,100.1721,0,2,2,,,
-6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,101.7896,96.913,-4.8766,0,1,,,
-common_rows,292,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-07T19:05:37.009947+00:00,,,,,
+1 vs 1B,Bot 1: Original,Bot 1B: Original,97.256,100.5713,3.3153,0,1,,,
+2 vs 2B,Bot 2: Hold longer,Bot 2B: Hold longer,97.256,100.5713,3.3153,0,1,,,
+3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,99.9082,96.8845,-3.0237,3,2,,,
+4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,99.9082,96.8845,-3.0237,3,2,,,
+5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,99.308,99.308,0,2,2,,,
+6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,102.6356,96.913,-5.7226,0,1,,,
+common_rows,293,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-07T20:05:41.469681+00:00,,,,,
 feed_b_start,2026-11-25T13:05:38.492742+00:00,,,,,,,,,
-updated_utc,2026-12-07T19:50:37.439983+00:00,,,,,,,,,
+updated_utc,2026-12-07T20:06:48.097798+00:00,,,,,,,,,
