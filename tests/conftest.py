@@ -27,6 +27,9 @@ def offline_scorer_b(monkeypatch):
     from src import config, scorer
 
     monkeypatch.setattr(config, "SCORER_B_ENABLED", True)    # the switch itself is tested on its own
+    # Rule tests predate the live switch to scorer B and wire scorer A; the switch
+    # has its own tests in tests/test_live_scorer_b.py.
+    monkeypatch.setattr(config, "LIVE_DECISION_SCORER", "A")
 
     def unavailable(headlines, recent_signals, client=None, window_minutes=None):
         return None, scorer.Usage(error="offline_in_tests")

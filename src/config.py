@@ -163,3 +163,7 @@ WEEKEND_FALLBACK_WINDOW_MINUTES = 120
 # A weekend price still missing this long after its target is given up on,
 # so it stops costing a price API call on every run. It is left blank.
 WEEKEND_GIVE_UP_DAYS = 7
+
+# Which scorer the live position (Bot 1, mirrored to the OANDA demo) trades on.
+# "B" since 2026-12-07 so the demo follows Bot 1 exactly as the leaderboard scores it.
+LIVE_DECISION_SCORER = "B"

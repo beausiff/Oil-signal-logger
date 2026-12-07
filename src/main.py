@@ -310,8 +310,22 @@ def run(dry_run: bool = False, force: bool = False) -> int:
     # (scripts/leaderboard.py), and it cannot change what this run decides.
     b_fields = scorer.b_fields(fresh, recent_signals, window, notes)
 
-    # 6. Rules.
-    if scored is None and fresh:
+    # 6. Rules. The live position (and the OANDA demo mirror of it) is Bot 1, so it
+    # reads the same scorer Bot 1 reads on the leaderboard. Owner's decision on
+    # 2026-12-07: Bot 1 switched to scorer B on 2026-12-02, so the live decision
+    # follows scorer B too. A blank scorer B score is no signal, exactly as in the
+    # leaderboard replay. Scorer A is still logged in its own columns.
+    decide_score, decide_conf = score_fields["score"], score_fields["confidence"]
+    no_signal = scored is None and fresh
+    if config.LIVE_DECISION_SCORER == "B" and config.SCORER_B_ENABLED:
+        decide_score = b_fields.get("score_b2", "")
+        decide_conf = b_fields.get("confidence_b2", "") or ""
+        if decide_score is None:
+            decide_score = ""
+        no_signal = decide_score == "" and bool(fresh)
+        notes.append("decision_scorer=B")
+
+    if no_signal:
         # The Friday close, the late weekend close and the trailing stop need a
         # price, not a score, so they still apply. A blank score blocks entries
         # and the reversal exit. Anything but a close is logged as an error.
@@ -325,8 +339,8 @@ def run(dry_run: bool = False, force: bool = False) -> int:
             )
     else:
         decision = rules.decide(
-            score=score_fields["score"] if score_fields["score"] != "" else None,
-            confidence=score_fields["confidence"] or None,
+            score=decide_score if decide_score != "" else None,
+            confidence=decide_conf or None,
             position=position,
             now_chicago=now_chicago,
             price=rule_price,
