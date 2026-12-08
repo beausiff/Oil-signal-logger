@@ -351,6 +351,14 @@ How it behaves:
   between runs. The paper 3% trailing stop normally exits first.
 * Units per trade are capped at `BROKER_MAX_UNITS`.
 * Any OANDA error is written to the `notes` column. It never fails the run.
+* OANDA Brent follows ICE, which halts 23:00 to 01:00 London time (23:00 to 01:00 UTC
+  in winter, 22:00 to 00:00 UTC in British summer time), not the CME calendar the
+  paper rules use. In that window the hourly run sends nothing, notes
+  `oanda_demo=deferred_halt`, and dispatches `broker_retry.yml`, which waits for the
+  reopen plus a minute, reads the `state` tab and makes OANDA match it (opening only
+  if the entry is under 90 minutes old). A `MARKET_HALTED` rejection outside the
+  known window dispatches the same retry after 10 minutes. The window comes from the
+  2026-12-08 rejection and ICE's hours, not from OANDA's API.
 
 Setup:
 

@@ -387,11 +387,16 @@ def run(dry_run: bool = False, force: bool = False) -> int:
 
     # 6b. Mirror onto the OANDA practice account. Off by default, never fails the run.
     # Skipped while the market is shut: the next open run catches up.
+    # OANDA Brent follows ICE, which halts 23:00 to 01:00 London time: inside that
+    # window no order is sent, and a retry is dispatched for the reopen instead.
+    retry_at = None
     if not dry_run and market_open:
-        broker_note = broker.sync(new_position.side, allow_open=decision.action in ("buy", "sell"))
+        broker_note = broker.sync(new_position.side, allow_open=decision.action in ("buy", "sell"),
+                                  halted_until=broker.halt_reopen(now_utc))
         if broker_note:
             notes.append(broker_note)
             print(broker_note)
+            retry_at = broker.retry_time(broker_note, now_utc)
 
     # 6c. Context for the log (src/context.py). Strictly fail soft and after
     # the decision: nothing it does can reach the score, the rules or the
@@ -435,6 +440,10 @@ def run(dry_run: bool = False, force: bool = False) -> int:
         _ensure_columns(client, SIGNALS)
     client.append(SIGNALS, [signal_row])
     client.write_state(position_to_state(new_position, now_utc))
+
+    # After the state write, so the retry job reads the position this run decided.
+    if retry_at is not None:
+        print(broker.dispatch_retry(retry_at))
 
     if trade_row:
         client.append(TRADES, [trade_row])

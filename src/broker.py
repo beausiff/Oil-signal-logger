@@ -24,7 +24,9 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from datetime import datetime, time as dtime, timedelta, timezone
 from typing import List, Optional
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -34,8 +36,73 @@ PRACTICE_URL = "https://api-fxpractice.oanda.com/v3"
 DEFAULT_INSTRUMENT = "BCO_USD"
 
 
+# OANDA's Brent CFD follows ICE Brent, not the CME calendar the paper rules use.
+# ICE Brent has a daily close from 23:00 to 01:00 London time, which is 23:00 to
+# 01:00 UTC in winter (GMT) and 22:00 to 00:00 UTC in British summer time. OANDA
+# rejects orders in that window with MARKET_HALTED (seen 2026-12-08 00:05 UTC).
+# Derived from that rejection and ICE's published hours, not read from OANDA: its
+# v20 API exposes only a per-quote `tradeable` flag, no schedule, and the pricing
+# endpoint needs the account token.
+LONDON = ZoneInfo("Europe/London")
+HALT_START_HOUR = 23
+HALT_END_HOUR = 1
+RETRY_AFTER_REOPEN = timedelta(minutes=1)
+UNKNOWN_HALT_RETRY = timedelta(minutes=10)
+RETRY_WORKFLOW = "broker_retry.yml"
+
+
 class BrokerError(Exception):
     pass
+
+
+def halt_reopen(now_utc: datetime) -> Optional[datetime]:
+    """When OANDA Brent reopens (UTC) if `now_utc` is inside the daily halt, else None."""
+    local = now_utc.astimezone(LONDON)
+    if local.hour >= HALT_START_HOUR:
+        day = local.date() + timedelta(days=1)
+    elif local.hour < HALT_END_HOUR:
+        day = local.date()
+    else:
+        return None
+    return datetime.combine(day, dtime(HALT_END_HOUR), tzinfo=LONDON).astimezone(timezone.utc)
+
+
+def is_halt_note(note: str) -> bool:
+    """True when a sync note says the order waited on, or was refused by, a market halt."""
+    if note.startswith("oanda_demo=deferred_halt"):
+        return True
+    return note.startswith("oanda_demo_error") and (
+        "MARKET_HALTED" in note or "not tradeable" in note)
+
+
+def retry_time(note: str, now_utc: datetime) -> Optional[datetime]:
+    """When a retry should run for this note, or None if none is needed."""
+    if not is_halt_note(note):
+        return None
+    reopen = halt_reopen(now_utc)
+    return reopen + RETRY_AFTER_REOPEN if reopen else now_utc + UNKNOWN_HALT_RETRY
+
+
+def dispatch_retry(not_before: datetime, http=None) -> str:
+    """Ask GitHub to run broker_retry.yml at `not_before`. Fail soft, returns a log line."""
+    token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+    if not (token and repo):
+        return "oanda_retry=not_dispatched:no_github_token"
+    ref = (os.environ.get("GITHUB_REF_NAME") or "main").strip()
+    when = not_before.astimezone(timezone.utc)
+    try:
+        resp = (http or requests).post(
+            "https://api.github.com/repos/%s/actions/workflows/%s/dispatches" % (repo, RETRY_WORKFLOW),
+            json={"ref": ref, "inputs": {"not_before": when.isoformat()}},
+            headers={"Authorization": "Bearer %s" % token, "Accept": "application/vnd.github+json"},
+            timeout=config.HTTP_TIMEOUT_SECONDS,
+        )
+        if resp.status_code == 204:
+            return "oanda_retry=dispatched:%s" % when.strftime("%H:%MZ")
+        return "oanda_retry=not_dispatched:http_%s" % resp.status_code
+    except Exception as exc:  # noqa: BLE001 - never fail the run
+        return "oanda_retry=not_dispatched:%s" % type(exc).__name__
 
 
 def mode() -> str:
@@ -159,12 +226,17 @@ def stake() -> float:
     return units
 
 
-def sync(desired: str, allow_open: bool, client: Optional[Oanda] = None) -> str:
+def sync(desired: str, allow_open: bool, client: Optional[Oanda] = None,
+         halted_until: Optional[datetime] = None) -> str:
     """Make OANDA match the paper position and return a note for the signals row.
 
     Closes anything on the instrument that disagrees with `desired`. Opens only
     when the paper rules just entered (`allow_open`), so a missed entry is never
     chased at a worse price later.
+
+    `halted_until` is set while OANDA is in its known daily halt: the reads still
+    run, but an order that would be needed is not sent, the note says
+    `deferred_halt`, and the caller schedules a retry for the reopen.
     """
     if mode() == "off":
         return ""
@@ -174,12 +246,15 @@ def sync(desired: str, allow_open: bool, client: Optional[Oanda] = None) -> str:
         client = client or Oanda()
         client.login()
 
+        held = client.positions(instrument)
+        remaining = [p for p in held if p.side == desired]
+        stale = [p for p in held if p.side != desired]
+        needs_open = desired in ("long", "short") and not remaining and allow_open
+        if halted_until and (stale or needs_open):
+            return "%s=deferred_halt" % tag
+
         done = []
-        remaining = []
-        for pos in client.positions(instrument):
-            if pos.side == desired:
-                remaining.append(pos)
-                continue
+        for pos in stale:
             result = client.close(pos)
             done.append("closed:%s@%s" % (pos.deal_id, result.get("level")))
 

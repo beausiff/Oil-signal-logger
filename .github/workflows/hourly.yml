@@ -18,9 +18,11 @@ on:
         type: boolean
         default: true
 
-# Write access is only for the hourly backup commit below.
+# Write access is only for the hourly backup commit below. actions: write lets
+# the run dispatch broker_retry.yml after an OANDA market halt.
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: oil-signal-logger
@@ -64,6 +66,7 @@ jobs:
           OANDA_ACCOUNT_ID: ${{ secrets.OANDA_ACCOUNT_ID }}
           OANDA_INSTRUMENT: ${{ vars.OANDA_INSTRUMENT }}
           OANDA_UNITS: ${{ vars.OANDA_UNITS }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           # A hand started run is normally meant, so it defaults to skipping
           # the gap guard. Setting force=false is how the guard itself gets

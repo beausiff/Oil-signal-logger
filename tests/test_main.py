@@ -244,7 +244,7 @@ def test_a_monday_break_run_does_not_touch_the_weekend_row(wired, monkeypatch):
 def test_entry_is_mirrored_to_the_broker_and_noted(wired, monkeypatch):
     calls = []
     monkeypatch.setattr(main.broker, "sync",
-                        lambda side, allow_open: calls.append((side, allow_open)) or "oanda_demo=opened:long:7@75.1")
+                        lambda side, allow_open, **kw: calls.append((side, allow_open)) or "oanda_demo=opened:long:7@75.1")
     wire_news(monkeypatch, [fake_headline()])
     wire_price(monkeypatch, 80.0)
     wire_score(monkeypatch, 8)

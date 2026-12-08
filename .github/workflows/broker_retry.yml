@@ -1,0 +1,48 @@
+name: broker_retry
+
+# Dispatch only. The hourly run starts this when an OANDA practice order was
+# deferred or rejected by the daily Brent halt (23:00 to 01:00 London time). It
+# waits for the reopen, then makes OANDA match the live position in the state
+# tab. It never writes the signals sheet. Own concurrency group on purpose: never
+# oil-signal-logger (hourly) or oil-pilot.
+
+on:
+  workflow_dispatch:
+    inputs:
+      not_before:
+        description: "Earliest time to send, ISO UTC (waits up to 75 minutes)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: broker-retry
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Retry OANDA practice mirror
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          BROKER_MODE: ${{ vars.BROKER_MODE }}
+          OANDA_API_TOKEN: ${{ secrets.OANDA_API_TOKEN }}
+          OANDA_ACCOUNT_ID: ${{ secrets.OANDA_ACCOUNT_ID }}
+          OANDA_INSTRUMENT: ${{ vars.OANDA_INSTRUMENT }}
+          OANDA_UNITS: ${{ vars.OANDA_UNITS }}
+          NOT_BEFORE: ${{ inputs.not_before }}
+        run: python -m scripts.broker_retry --not-before "$NOT_BEFORE"
