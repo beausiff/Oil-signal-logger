@@ -1,21 +1,21 @@
 rank,bot,$100 is now,trades,winners,total_usd,total_pct,worst_usd,open_side,open_entry,open_unrealised_usd
-1,Bot 5B: Calendar only,100.7734,2,1,2.7046,2.9325,-0.2182,long,92.91,-1.9422
-2,Bot 1B: Original,100.5713,1,1,0.5327,0.5713,0,flat,,
-3,Bot 2B: Hold longer,100.5713,1,1,0.5327,0.5713,0,flat,,
-4,Bot 3B: Lower bar,97.7395,3,1,-3.2984,-3.5645,-2.6234,long,89.81,1.202
-5,Bot 4B: Lower bar + hold longer,97.7395,3,1,-3.2984,-3.5645,-2.6234,long,89.81,1.202
+1,Bot 1B: Original,100.5713,1,1,0.5327,0.5713,0,flat,,
+2,Bot 2B: Hold longer,100.5713,1,1,0.5327,0.5713,0,flat,,
+3,Bot 5B: Calendar only,100.4854,2,1,2.7046,2.9325,-0.2182,long,92.91,-2.2022
+4,Bot 3B: Lower bar,97.4603,3,1,-3.2984,-3.5645,-2.6234,long,89.81,0.942
+5,Bot 4B: Lower bar + hold longer,97.4603,3,1,-3.2984,-3.5645,-2.6234,long,89.81,0.942
 6,Bot 6B: Opposite,96.913,1,0,-2.8787,-3.087,-2.8787,flat,,
 ,,,,,,,,,,
-benchmark,Buy and hold,104.2582,,,3.72,4.2582,,,,
+benchmark,Buy and hold,103.9606,,,3.46,3.9606,,,,
 ,,,,,,,,,,
 paired comparison over the common period (rows in both feeds),,,,,,,,,,
 pair,main bot,B bot,main $100 is now,B $100 is now,B minus main,main trades,B trades,,,
 1 vs 1B,Bot 1: Original,Bot 1B: Original,96.8184,100.5713,3.7529,1,1,,,
 2 vs 2B,Bot 2: Hold longer,Bot 2B: Hold longer,96.8184,100.5713,3.7529,1,1,,,
-3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,99.4586,97.7395,-1.7191,4,3,,,
-4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,99.4586,97.7395,-1.7191,4,3,,,
-5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,100.7734,100.7734,0,2,2,,,
-6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,101.1205,96.913,-4.2075,0,1,,,
-common_rows,329,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-09T08:05:34.034149+00:00,,,,,
+3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,99.4586,97.4603,-1.9983,4,3,,,
+4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,99.4586,97.4603,-1.9983,4,3,,,
+5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,100.4854,100.4854,0,2,2,,,
+6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,101.4025,96.913,-4.4895,0,1,,,
+common_rows,330,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-09T09:05:34.879059+00:00,,,,,
 feed_b_start,2026-11-25T13:05:38.492742+00:00,,,,,,,,,
-updated_utc,2026-12-09T08:06:25.493018+00:00,,,,,,,,,
+updated_utc,2026-12-09T09:06:29.227548+00:00,,,,,,,,,
