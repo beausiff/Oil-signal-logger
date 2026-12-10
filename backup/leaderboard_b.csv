@@ -1,21 +1,21 @@
 rank,bot,$100 is now,trades,winners,total_usd,total_pct,worst_usd,open_side,open_entry,open_unrealised_usd
 1,Bot 1B: Original,100.5713,1,1,0.5327,0.5713,0,flat,,
 2,Bot 2B: Hold longer,100.5713,1,1,0.5327,0.5713,0,flat,,
-3,Bot 5B: Calendar only,99.3515,2,1,2.7046,2.9325,-0.2182,long,92.91,-3.2257
+3,Bot 5B: Calendar only,99.4512,2,1,2.7046,2.9325,-0.2182,long,92.91,-3.1357
 4,Bot 6B: Opposite,96.913,1,0,-2.8787,-3.087,-2.8787,flat,,
-5,Bot 3B: Lower bar,96.3617,3,1,-3.2984,-3.5645,-2.6234,long,89.81,-0.0809
-6,Bot 4B: Lower bar + hold longer,96.3617,3,1,-3.2984,-3.5645,-2.6234,long,89.81,-0.0809
+5,Bot 3B: Lower bar,96.4584,3,1,-3.2984,-3.5645,-2.6234,long,89.81,0.0091
+6,Bot 4B: Lower bar + hold longer,96.4584,3,1,-3.2984,-3.5645,-2.6234,long,89.81,0.0091
 ,,,,,,,,,,
-benchmark,Buy and hold,102.8388,,,2.48,2.8388,,,,
+benchmark,Buy and hold,102.9418,,,2.57,2.9418,,,,
 ,,,,,,,,,,
 paired comparison over the common period (rows in both feeds),,,,,,,,,,
 pair,main bot,B bot,main $100 is now,B $100 is now,B minus main,main trades,B trades,,,
 1 vs 1B,Bot 1: Original,Bot 1B: Original,96.8184,100.5713,3.7529,1,1,,,
 2 vs 2B,Bot 2: Hold longer,Bot 2B: Hold longer,96.8184,100.5713,3.7529,1,1,,,
-3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,99.4586,96.3617,-3.0969,4,3,,,
-4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,99.4586,96.3617,-3.0969,4,3,,,
-5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,99.3515,99.3515,0,2,2,,,
-6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,102.4183,96.913,-5.5053,0,1,,,
-common_rows,349,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-10T04:05:40.369127+00:00,,,,,
+3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,99.4586,96.4584,-3.0002,4,3,,,
+4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,99.4586,96.4584,-3.0002,4,3,,,
+5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,99.4512,99.4512,0,2,2,,,
+6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,102.3207,96.913,-5.4077,0,1,,,
+common_rows,350,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-10T05:05:42.866370+00:00,,,,,
 feed_b_start,2026-11-25T13:05:38.492742+00:00,,,,,,,,,
-updated_utc,2026-12-10T04:06:48.264249+00:00,,,,,,,,,
+updated_utc,2026-12-10T05:06:37.753420+00:00,,,,,,,,,
