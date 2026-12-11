@@ -6,7 +6,7 @@
     <description>Mehr News Agency</description>
     <language>en</language>
     <copyright>© 2017 Mehr News Agency. All rights reserved</copyright>
-    <lastBuildDate>Fri, 11 Dec 2026 10:30:52 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:39:14 GMT</lastBuildDate>
     <generator>Saba Enterprise Newsroom (www.nastooh.ir)</generator>
     <item>
       <title>Teo more violating tankers explode in Hormuz: IRGC Navy</title>

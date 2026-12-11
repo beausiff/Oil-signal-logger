@@ -6,8 +6,18 @@
     <description>IRNA English</description>
     <language>en</language>
     <copyright />
-    <lastBuildDate>Fri, 11 Dec 2026 10:30:37 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:39:42 GMT</lastBuildDate>
     <generator>Saba Enterprise Newsroom (www.nastooh.ir)</generator>
+    <item>
+      <title>Culture minister proposes expanding Iran-Greece cultural, scientific cooperation</title>
+      <link>https://en.irna.ir/news/86346893/Culture-minister-proposes-expanding-Iran-Greece-cultural-scientific</link>
+      <description>Tehran, IRNA – Minister of Cultural Heritage, Tourism and Handicrafts Reza Salehi-Amiri has proposed a series of initiatives to expand bilateral cooperation with Greece in cultural diplomacy, archaeology, maritime heritage preservation, museum exchanges, handicrafts, and academic studies.</description>
+      <content:encoded />
+      <enclosure url="https://img9.irna.ir/d/r2/2026/12/11/4/173297740.jpg" length="1024000" type="image/jpeg" />
+      <category domain="Culture">Iran &gt; Arts &amp; Culture</category>
+      <pubDate>Fri, 11 Dec 2026 10:39:06 GMT</pubDate>
+      <guid>https://en.irna.ir/news/86346893/Culture-minister-proposes-expanding-Iran-Greece-cultural-scientific</guid>
+    </item>
     <item>
       <title>Iran FM holds talks with Algerian counterpart on regional developments</title>
       <link>https://en.irna.ir/news/86346819/Iran-FM-holds-talks-with-Algerian-counterpart-on-regional-developments</link>
@@ -61,14 +71,4 @@
     <item>
       <title>Iran captures third US underwater vehicle in Strait of Hormuz</title>
       <link>https://en.irna.ir/news/86346677/Iran-captures-third-US-underwater-vehicle-in-Strait-of-Hormuz</link>
-      <description>Tehran, IRNA – The Islamic Revolution Guards Corps (IRGC) Navy has announced the seizure of a third unmanned underwater vehicle (UUV), belonging to the US terrorist military, in the Strait of Hormuz.</description>
-      <content:encoded />
-      <enclosure url="https://img9.irna.ir/d/r2/2026/12/11/4/173297513.jpg" length="1024000" type="image/jpeg" />
-      <category domain="Defense">Iran &gt; Defense</category>
-      <pubDate>Fri, 11 Dec 2026 07:28:57 GMT</pubDate>
-      <guid>https://en.irna.ir/news/86346677/Iran-captures-third-US-underwater-vehicle-in-Strait-of-Hormuz</guid>
-    </item>
-    <item>
-      <title>Iran’s security chief: ‘Butcher of Gaza’ defeated like his backers in Washington</title>
-      <link>https://en.irna.ir/news/86346689/Iran-s-security-chief-Butcher-of-Gaza-defeated-like-his-backers</link>
-      <description>Tehran, IRNA - Iran’s top security official has described the ouster of Benjamin Netanyahu as a defeat for the Israeli regime’s expansionist ambitions, saying the Israeli leader
+      <description>Tehran, IRNA – The Islamic Revolution Guards Corps (IRGC) Navy has
