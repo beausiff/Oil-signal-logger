@@ -179,9 +179,59 @@ def round2(lines: list, now: datetime) -> None:
         lines.append(f"[feed {name}] items={len(fp.entries)} with dates={len(dates)} newest={common.iso(newest) if newest else '-'} age_h={((now - newest).total_seconds() / 3600 if newest else float('nan')):.1f} oldest={common.iso(min(dates)) if dates else '-'}")
 
 
+def round4(lines: list, now: datetime) -> None:
+    """UKMTO, JWC, Safe Airspace feeds, and OilPriceAPI per contract codes."""
+    lines += ["", "=== round 4 ==="]
+    r = common.http_get("https://www.ukmto.org/recent-incidents", max_bytes=900_000)
+    html = r.text
+    chunks = sorted(set(re.findall(r'/_next/static/[A-Za-z0-9_/.\-]+\.js', html)))
+    lines.append(f"[ukmto] page status={r.status} bytes={len(html)} next chunks={len(chunks)}")
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    nd = m.group(1) if m else ""
+    lines.append(f"    __NEXT_DATA__ bytes={len(nd)}; strings with incident/api/warning: " + "; ".join(sorted(set(re.findall(r'"([^"]{3,80}(?:ncident|/api|arning|dvisor)[^"]{0,60})"', nd)))[:25]))
+    apis = set()
+    for ch in chunks[:14]:
+        c = common.http_get("https://www.ukmto.org" + ch, max_bytes=1_500_000)
+        for a in re.findall(r'["\'`](/?(?:api|graphql|sitecore/api)[A-Za-z0-9_/.\-?=&{}$]{2,80})["\'`]', c.text):
+            apis.add(a)
+        for a in re.findall(r'https://[A-Za-z0-9.\-]*ukmto[A-Za-z0-9./_\-?=&]{0,100}', c.text):
+            if "api" in a.lower() or "incident" in a.lower():
+                apis.add(a)
+    lines.append("    api like strings in chunks: " + "; ".join(sorted(apis)[:40]))
+    for url in ("https://www.ukmto.org/api/incidents", "https://www.ukmto.org/api/recent-incidents", "https://www.ukmto.org/feed", "https://www.ukmto.org/rss"):
+        c = common.http_get(url)
+        lines.append(f"[ukmto try] {url}: status={c.status} bytes={len(c.text)} {clean(c.text)[:200]}")
+    r = common.http_get("https://www.lmalloyds.com/LMA/Underwriting/Marine/Joint_War_Committee/LMA/Underwriting/Marine/Joint_War_Committee.aspx", max_bytes=900_000)
+    links = re.findall(r'<a[^>]+href="([^"]+)"[^>]*>([^<]{4,120})</a>', r.text)
+    keep = [(h, t.strip()) for h, t in links if re.search(r"JWLA|listed|circular|war risk|JWC|Joint War", h + t, re.I)]
+    lines.append(f"[jwc] status={r.status} links={len(links)} matching={len(keep)}: " + "; ".join(f"{t[:60]} -> {h[:90]}" for h, t in keep[:25]))
+    lines.append("    title: " + (re.search(r"<title>(.*?)</title>", r.text, re.S).group(1).strip()[:100] if re.search(r"<title>", r.text) else "-"))
+    for url in ("https://safeairspace.net/feed/", "https://safeairspace.net/wp-json/wp/v2/posts?per_page=5", "https://www.lmalloyds.com/LMA/Underwriting/Marine/Joint_War_Committee/LMA/Underwriting/Marine/Joint_War_Committee.aspx?rss=1"):
+        c = common.http_get(url, max_bytes=400_000)
+        lines.append(f"[feed try] {url}: status={c.status} bytes={len(c.text)} {clean(c.text)[:400]}")
+    key = os.environ.get("OILPRICE_API_KEY", "")
+    if key:
+        hdr = {"Authorization": f"Token {key}"}
+        for code in ("BRENT_FUTURES_2027_02", "BRENT_FUTURES_2027_03", "BRENT_FUTURES_2027_04", "WTI_FUTURES_2027_02"):
+            c = common.http_get("https://api.oilpriceapi.com/v1/prices/latest", params={"by_code": code}, headers=hdr)
+            lines.append(f"[oilpriceapi] {code}: status={c.status} {clean(c.text)[:260]}")
+        c = common.http_get("https://api.oilpriceapi.com/v1/prices/past_week", params={"by_code": "BRENT_FUTURES_CONTINUOUS", "interval": "1h"}, headers=hdr)
+        lines.append(f"[oilpriceapi] past_week continuous: status={c.status} bytes={len(c.text)} {clean(c.text)[:260]}")
+        rl = {k: v for k, v in c.headers.items() if "remaining" in k.lower()}
+        lines.append(f"    remaining: {rl}")
+
+
 def main() -> int:
+    global OUT
     now = datetime.now(timezone.utc)
     SAMPLES.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1:] == ["4"]:
+        OUT = common.ROOT / "backtest" / "edge_probe_4.txt"
+        lines = [f"edge probe round 4 at {common.iso(now)} from GitHub Actions"]
+        round4(lines, now)
+        OUT.write_text("\n".join(lines) + "\n")
+        print("\n".join(l[:200] for l in lines))
+        return 0
     lines = [f"edge probe at {common.iso(now)} from GitHub Actions", ""]
     first_poly_token = None
     kalshi_pick = None

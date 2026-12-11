@@ -122,12 +122,14 @@ class RequestCounter:
     """Per source request count kept in a file, written BEFORE the request is made."""
 
     def __init__(self, path: Optional[Path] = None, cap: int = HISTORY_REQUEST_CAP):
-        self.path = Path(path) if path else EDGE_DIR / "requests_used.json"
+        self.path = Path(path) if path else EDGE_DIR / "requests_used.csv"      # csv: *.json is gitignored
         self.cap = cap
         self.counts: Dict[str, int] = {}
         try:
-            self.counts = json.loads(self.path.read_text())
-        except (OSError, ValueError):
+            with open(self.path, newline="") as fh:
+                for rec in csv.DictReader(fh):
+                    self.counts[rec["source"]] = int(rec["count"])
+        except (OSError, KeyError, ValueError):
             self.counts = {}
 
     def allow(self, source: str) -> bool:
@@ -139,7 +141,11 @@ class RequestCounter:
         self.counts[source] = self.counts.get(source, 0) + 1
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text(json.dumps(self.counts, indent=1, sort_keys=True))
+            with open(self.path, "w", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow(["source", "count"])
+                for k, v in sorted(self.counts.items()):
+                    w.writerow([k, v])
         except OSError:
             pass
         return True

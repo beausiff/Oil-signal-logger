@@ -10,7 +10,7 @@ on:
       mode:
         description: "probe (reachability and samples) or history (pull the banked month)"
         type: choice
-        options: [probe, history]
+        options: [probe, probe4, history]
         default: probe
 
 permissions:
@@ -38,6 +38,8 @@ jobs:
         run: |
           if [ "$MODE" = "history" ]; then
             python -m scripts.edge_history
+          elif [ "$MODE" = "probe4" ]; then
+            python -m scripts.edge_probe 4
           else
             python -m scripts.edge_probe
           fi
@@ -46,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in backtest/edge_probe.txt backtest/edge_history_report.txt data/edge; do [ -e "$f" ] && git add "$f"; done
+          for f in backtest/edge_probe.txt backtest/edge_probe_4.txt backtest/edge_history_report.txt data/edge; do [ -e "$f" ] && git add "$f"; done
           if git diff --staged --quiet; then
             echo "no change"
           else

@@ -2,7 +2,7 @@
 
 Writes under data/edge/history/ and the tracked market list data/edge/markets.json, plus
 backtest/edge_history_report.txt (what was obtained: rows, first and last time, requests used).
-Caps: 2,000 requests per source (data/edge/requests_used.json counts them, written before each call).
+Caps: 2,000 requests per source (data/edge/requests_used.csv counts them, written before each call).
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ def main() -> int:
     found = pm.discover_polymarket(get)
     kal, scanned = pm.discover_kalshi(get, None, statuses=("open", "settled"), max_pages=25, min_close=datetime(2026, 10, 25, tzinfo=timezone.utc))
     keep = [m for m in found + kal if m.get("active") or (m.get("end") or "")[:10] >= KEEP_CLOSED_SINCE]
-    tracked = pm.merge_tracked(pm.load_tracked(), keep, max_live=40, min_volume=2000.0)
+    tracked = pm.merge_tracked(pm.load_tracked(), keep, min_volume=2000.0)
     pm.save_tracked(tracked, now=now)
     lines.append(f"[prediction markets] polymarket candidates={len(found)} kalshi candidates={len(kal)} (events scanned={scanned}); tracked={len(tracked)}")
     themes = {}
@@ -113,7 +113,7 @@ def main() -> int:
     lines.append(f"[ice cot] rows with BRENT in the name={len(ice)}; markets: " + "; ".join(sorted({r['market'] for r in ice})[:6]))
     common.write_csv(HIST / "cot_weekly.csv", ["report_date", "source", "market", "mm_long", "mm_short", "oi"], rows)
 
-    lines += ["", "requests used per host (cumulative, file data/edge/requests_used.json): " + ", ".join(f"{k}={v}" for k, v in sorted(counter.counts.items()))]
+    lines += ["", "requests used per host (cumulative, file data/edge/requests_used.csv): " + ", ".join(f"{k}={v}" for k, v in sorted(counter.counts.items()))]
     REPORT.write_text("\n".join(lines) + "\n")
     print("\n".join(l[:220] for l in lines))
     return 0

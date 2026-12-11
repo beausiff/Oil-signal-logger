@@ -11,7 +11,7 @@ Latency: the probability is the market's own last price, so it is as fresh as th
 (minutes on liquid markets, hours on thin ones). Thin markets move on one trade: the log keeps
 volume so thin ones can be dropped in the test.
 
-Discovery matches question text against oil driver keywords and writes data/edge/markets.json.
+Discovery matches question text against oil driver keywords and writes data/edge/markets.csv.
 The tracked list only ever grows (a market that closed stays in it, flagged inactive), so
 the hourly log has no holes.
 """
@@ -30,19 +30,25 @@ from .common import Resp, from_unix, http_get, iso, parse_utc, to_float
 GAMMA = "https://gamma-api.polymarket.com"
 DATA_API = "https://data-api.polymarket.com"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
-MARKETS_PATH = common.EDGE_DIR / "markets.json"
+MARKETS_PATH = common.EDGE_DIR / "markets.csv"      # csv: the repo .gitignore drops *.json
+MARKET_COLUMNS = ["src", "id", "token", "series", "event", "slug", "theme", "question", "volume", "end", "active", "updated_utc"]
 
 SEARCH_QUERIES = ["iran", "hormuz", "ceasefire", "israel", "netanyahu", "war powers", "opec",
                   "crude oil", "brent", "oil price", "iran strike", "iran deal", "khamenei",
                   "strait of hormuz", "houthi", "saudi", "gulf"]
 
-# A market must mention one of these to be kept at all.
-RELEVANT = re.compile(r"\b(iran|iranian|tehran|hormuz|israel|israeli|netanyahu|opec|brent|crude|oil|"
-                      r"war powers|houthi|houthis|ceasefire|cease-fire|khamenei|persian gulf|saudi|"
-                      r"gaza|hezbollah|lebanon|yemen|iraq|kharg|sanction|sanctions)\b", re.I)
-# Obvious noise that shares a word (sports "oil kings", "gulf" golf and so on).
+# A market is kept only when it names a STRONG oil driver, or a WEAK regional word together with a war word.
+STRONG = re.compile(r"\b(iran|iranian|tehran|hormuz|khamenei|persian gulf|opec|brent|wti|crude|oil price|price of oil|"
+                    r"oil prices|war powers|houthi|houthis|netanyahu|kharg|barrel)\b", re.I)
+WEAK = re.compile(r"\b(israel|israeli|saudi|gaza|lebanon|hezbollah|yemen|iraq|syria|oil|sanction|sanctions)\b", re.I)
+WAR_WORD = re.compile(r"\b(war|ceasefire|cease-fire|strike|strikes|attack|invade|invasion|missile|nuclear|regime|"
+                      r"prime minister|election|peace|military|troops|tanker|embargo)\b", re.I)
+# Obvious noise that shares a word (sports, golf "gulf", esports).
 NOISE = re.compile(r"\b(nba|nfl|nhl|mlb|ncaa|premier league|counter-strike|cs2|valorant|dota|league of legends|"
-                   r"oilers|oil kings|world series|super bowl|o/u|spread:|vs\.)\b", re.I)
+                   r"oilers|oil kings|world series|super bowl|o/u|spread:|fifa|world cup|eurovision|lol:|esports)\b", re.I)
+# Caps for NEW additions per (source, theme), highest volume first. The tracked list never loses a market.
+THEME_CAP = {"other_mideast": 8, "oil_price": 14, "israel_leadership": 10, "iran_regime": 6}
+DEFAULT_CAP = 14
 
 THEMES: List[Tuple[str, re.Pattern]] = [
     ("hormuz", re.compile(r"hormuz|shipping lane|tanker", re.I)),
@@ -60,7 +66,9 @@ THEMES: List[Tuple[str, re.Pattern]] = [
 
 
 def classify(text: str) -> Optional[str]:
-    if not text or NOISE.search(text) or not RELEVANT.search(text):
+    if not text or NOISE.search(text):
+        return None
+    if not (STRONG.search(text) or (WEAK.search(text) and WAR_WORD.search(text))):
         return None
     for name, pat in THEMES:
         if pat.search(text):
@@ -182,10 +190,9 @@ def parse_poly_history(payload) -> List[Tuple[datetime, float]]:
 
 
 HISTORY_VARIANTS = [
-    lambda tok, a, b, fid: (f"{DATA_API}/v2/prices-history", {"market": tok, "startTs": a, "endTs": b, "fidelity": fid}),
-    lambda tok, a, b, fid: (f"{DATA_API}/v2/prices-history", {"market": tok, "start_ts": a, "end_ts": b, "fidelity": fid}),
-    lambda tok, a, b, fid: (f"{DATA_API}/v2/prices-history", {"market": tok, "interval": "max", "fidelity": fid}),
-    lambda tok, a, b, fid: (f"{DATA_API}/v2/prices-history", {"asset_id": tok, "startTs": a, "endTs": b, "fidelity": fid}),
+    # documented 2026-12 spelling: token_id, start, end (unix seconds), bucket_seconds; answer {"data":[{"timestamp","price"}]}
+    lambda tok, a, b, fid: (f"{DATA_API}/v2/prices-history", {"token_id": tok, "start": a, "end": b, "bucket_seconds": fid * 60}),
+    lambda tok, a, b, fid: (f"{DATA_API}/v2/prices-history", {"token_id": tok, "interval": "max", "bucket_seconds": fid * 60}),
 ]
 
 
@@ -341,44 +348,55 @@ def kalshi_history(series: str, ticker: str, start: datetime, end: datetime, get
 # -------------------------------------------------------- tracked list --
 
 def load_tracked(path: Path = MARKETS_PATH) -> List[dict]:
-    try:
-        data = json.loads(Path(path).read_text())
-        return data.get("markets", []) if isinstance(data, dict) else []
-    except (OSError, ValueError):
-        return []
+    out = []
+    for rec in common.read_csv(Path(path)):
+        rec["volume"] = to_float(rec.get("volume")) or 0.0
+        rec["active"] = str(rec.get("active")).strip().lower() in ("1", "true", "yes")
+        out.append(rec)
+    return out
+
+
+def tracked_updated(path: Path = MARKETS_PATH) -> Optional[datetime]:
+    stamps = [parse_utc(r.get("updated_utc")) for r in common.read_csv(Path(path))]
+    stamps = [s for s in stamps if s]
+    return max(stamps) if stamps else None
 
 
 def save_tracked(markets: List[dict], path: Path = MARKETS_PATH, now: Optional[datetime] = None) -> None:
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
     stamp = iso(now or datetime.now(timezone.utc))
-    path.write_text(json.dumps({"updated_utc": stamp, "markets": markets}, indent=1, sort_keys=True))
+    common.write_csv(Path(path), MARKET_COLUMNS,
+                     ({**m, "active": "yes" if m.get("active") else "no", "updated_utc": stamp} for m in markets))
 
 
-def merge_tracked(old: List[dict], new: List[dict], max_live: int = 60, min_volume: float = 5000.0) -> List[dict]:
-    """The list only grows. New markets are added when liquid enough; live markets beyond `max_live`
-    (lowest volume first) are left out of NEW additions, never removed from the old list."""
+def merge_tracked(old: List[dict], new: List[dict], min_volume: float = 5000.0) -> List[dict]:
+    """The list only grows. Existing markets are refreshed; a NEW market is added when it is liquid
+    enough (or already closed, for history) and its (source, theme) is under its cap, highest volume first."""
     by_key = {(m["src"], m["id"]): dict(m) for m in old}
+    counts: Dict[Tuple[str, str], int] = {}
+    for m in by_key.values():
+        counts[(m["src"], m["theme"])] = counts.get((m["src"], m["theme"]), 0) + 1
+    fresh = []
     for m in new:
         key = (m["src"], m["id"])
         if key in by_key:
             by_key[key].update({k: m[k] for k in ("volume", "active", "end", "question", "theme") if k in m})
+        else:
+            fresh.append(m)
+    for m in sorted(fresh, key=lambda m: -(m.get("volume") or 0)):
+        key, tk = (m["src"], m["id"]), (m["src"], m["theme"])
+        if m.get("active") and (m.get("volume") or 0) < min_volume:
             continue
-        if m.get("volume", 0) >= min_volume or not m.get("active"):
-            by_key[key] = dict(m)
-    live = sorted((m for m in by_key.values() if m.get("active")), key=lambda m: -m.get("volume", 0))
-    drop = {(m["src"], m["id"]) for m in live[max_live:] if (m["src"], m["id"]) not in {(o["src"], o["id"]) for o in old}}
-    return [m for k, m in sorted(by_key.items()) if k not in drop]
+        if counts.get(tk, 0) >= THEME_CAP.get(m["theme"], DEFAULT_CAP):
+            continue
+        by_key[key] = dict(m)
+        counts[tk] = counts.get(tk, 0) + 1
+    return [m for _, m in sorted(by_key.items())]
 
 
 def rediscover(now: datetime, get: Callable = http_get, path: Path = MARKETS_PATH, max_age_hours: float = 24.0) -> List[dict]:
     """Refresh the tracked list at most once per `max_age_hours`; always returns the list in force."""
     old = load_tracked(path)
-    try:
-        stamp = json.loads(Path(path).read_text()).get("updated_utc")
-    except (OSError, ValueError):
-        stamp = None
-    last = parse_utc(stamp)
+    last = tracked_updated(path)
     if last is not None and (now - last) < timedelta(hours=max_age_hours):
         return old
     counter = common.RequestCounter(cap=10_000)
