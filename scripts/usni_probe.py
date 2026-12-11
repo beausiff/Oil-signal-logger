@@ -50,42 +50,28 @@ def text_of(markup):
 
 
 def main():
-    r = get("https://news.usni.org/category/fleet-tracker")
-    if r is not None and r.status_code != 200:
-        say("body start: %r" % r.text[:300])
-    links = []
-    if r is not None and r.status_code == 200:
-        links = sorted(set(re.findall(r'href="(https://news\.usni\.org/\d{4}/\d\d/\d\d/[^"]*fleet-and-marine-tracker[^"]*)"', r.text)))
-        say("tracker links on category page: %d" % len(links))
-        for u in links[:12]:
-            say("  " + u)
     j = get("https://news.usni.org/wp-json/wp/v2/posts", params={"search": "fleet and marine tracker", "per_page": 20,
-                                                                 "after": "2026-10-20T00:00:00", "_fields": "id,date,slug,link,title"})
+                                                                 "after": "2026-10-20T00:00:00",
+                                                                 "_fields": "id,date,link,title,content"})
     posts = []
     if j is not None and j.status_code == 200:
         try:
             posts = j.json()
         except ValueError:
             say("wp-json not JSON: %r" % j.text[:200])
-        say("wp-json posts: %d" % len(posts))
-        for p in posts:
-            say("  %s %s" % (p.get("date"), p.get("link")))
-    elif j is not None:
-        say("wp-json body start: %r" % j.text[:200])
-    pages = [p["link"] for p in posts if "tracker" in p.get("link", "")] or links
-    shown = 0
-    for u in pages[:3]:
-        pr = get(u)
-        if pr is None or pr.status_code != 200:
-            continue
-        body = text_of(pr.text)
-        say("PAGE %s: %d text lines" % (u, len(body)))
-        key = re.compile(r"CVN|carrier|strike group|amphibious|ARG|MEU|Middle East|Arabian|Red Sea|Mediterranean|Persian|Gulf|Indian Ocean|Fleet Tracker|Marine Tracker", re.I)
-        picked = [ln for ln in body if key.search(ln)]
-        say("  matching lines: %d" % len(picked))
-        for ln in picked[:60]:
-            say("  | " + ln[:300])
-        shown += 1
+    trackers = [p for p in posts if "fleet-and-marine-tracker" in p.get("link", "")]
+    say("tracker posts with content: %d of %d" % (len(trackers), len(posts)))
+    for k, p in enumerate(sorted(trackers, key=lambda p: p["date"])):
+        body = text_of(p.get("content", {}).get("rendered", ""))
+        say("")
+        say("PAGE %s %s: %d text lines, %d chars" % (p["date"], p["link"], len(body), sum(len(b) for b in body)))
+        if k in (1, len(trackers) - 1):
+            for ln in body[:140]:
+                say("  | " + ln[:400])
+        else:
+            key = re.compile(r"CVN|strike group|Middle East|Arabian|Red Sea|Mediterranean|Persian|Gulf|Indian Ocean", re.I)
+            for ln in [b for b in body if key.search(b)][:25]:
+                say("  | " + ln[:300])
     say("requests used: %d" % used["n"])
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
