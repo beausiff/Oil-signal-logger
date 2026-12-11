@@ -251,7 +251,7 @@ def extract_step(now: datetime, fresh: Sequence[dict], log: Sequence[Event], ask
     raw: dict = {}
     messages: dict = {}
     counts = {"added": 0, "merged": 0, "updated": 0, "dropped": 0}
-    current = events.expire(list(log), now)
+    current = events.expire(list(log), now, stale_hours=config.BOT17_STALE_HOURS)
     if fresh:
         msg = build_extraction_message(now, fresh, current, window_minutes)
         messages["extract"] = msg
@@ -273,7 +273,7 @@ def extract_step(now: datetime, fresh: Sequence[dict], log: Sequence[Event], ask
                     updates.append(clean_up)
             current, merged = events.merge(current, items, updates, now)
             counts.update(merged)
-            current = events.expire(current, now)
+            current = events.expire(current, now, stale_hours=config.BOT17_STALE_HOURS)
     return current, counts, notes, usages, raw, messages
 
 

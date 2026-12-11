@@ -239,7 +239,7 @@ class Replay:
         self.done = 0
 
 
-def replay(rows: List[dict], by_run: Dict[str, List[dict]], states: List[dict], ask_factory,
+def _replay(rows: List[dict], by_run: Dict[str, List[dict]], states: List[dict], ask_factory,
            current: Dict[str, str], limit: Optional[int] = None, deadline: Optional[float] = None) -> Replay:
     out = Replay()
     ask = ask_factory
@@ -281,7 +281,7 @@ def replay(rows: List[dict], by_run: Dict[str, List[dict]], states: List[dict], 
     return out
 
 
-def replay_pipelined(rows: List[dict], by_run: Dict[str, List[dict]], states: List[dict], ask, current,
+def _replay_pipelined(rows: List[dict], by_run: Dict[str, List[dict]], states: List[dict], ask, current,
                      limit: Optional[int] = None, deadline: Optional[float] = None, lead: int = 8) -> Replay:
     """The same replay with two threads: one reads each hour's headlines into the event log (every hour
     needs the log of the hour before), the other makes the forecast once its hour's log is ready (every
@@ -372,6 +372,27 @@ def replay_pipelined(rows: List[dict], by_run: Dict[str, List[dict]], states: Li
     elif out.done < n:
         out.stopped = halt["msg"]
     return out
+
+
+class AsRun:
+    """The backtest was run with the live stale event rule off (it was added afterwards); keep it off while replaying."""
+
+    def __enter__(self):
+        self.saved = config.BOT17_STALE_HOURS
+        config.BOT17_STALE_HOURS = 0
+
+    def __exit__(self, *exc):
+        config.BOT17_STALE_HOURS = self.saved
+
+
+def replay(*args, **kwargs) -> Replay:
+    with AsRun():
+        return _replay(*args, **kwargs)
+
+
+def replay_pipelined(*args, **kwargs) -> Replay:
+    with AsRun():
+        return _replay_pipelined(*args, **kwargs)
 
 
 def run_main(limit: Optional[int]) -> int:

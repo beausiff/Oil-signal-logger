@@ -239,3 +239,12 @@ def test_the_sheet_schema_matches_the_event_columns():
     from src import sheets
     assert sheets.SCHEMAS[sheets.BOT17_EVENTS] == events.COLUMNS
     assert [c for c in events.COLUMNS if c.endswith("_utc")] == ["start_utc", "end_utc", "first_seen_utc", "last_seen_utc", "source_published_utc"]
+
+
+def test_an_open_event_nobody_mentions_any_more_goes_stale_even_with_a_far_window():
+    log, _ = merged([], clean(start_utc="2026-12-09T12:05:00Z", end_utc="2028-12-09T12:05:00Z"))
+    assert events.expire(log, NOW + timedelta(hours=60), stale_hours=72)[0].status == "open"
+    assert events.expire(log, NOW + timedelta(hours=80), stale_hours=72)[0].status == "expired"
+    assert events.expire(log, NOW + timedelta(hours=80))[0].status == "open"          # off by default
+    again, _ = events.merge(log, [clean(start_utc="2026-12-09T12:05:00Z", end_utc="2028-12-09T12:05:00Z")], [], NOW + timedelta(hours=60))
+    assert events.expire(again, NOW + timedelta(hours=80), stale_hours=72)[0].status == "open"       # a new mention keeps it

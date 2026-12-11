@@ -297,7 +297,7 @@ def merge(log: Sequence[Event], items: Iterable[dict], updates: Iterable[dict], 
     return out, counts
 
 
-def expire(log: Sequence[Event], now: datetime, keep_days: int = 14) -> List[Event]:
+def expire(log: Sequence[Event], now: datetime, keep_days: int = 14, stale_hours: float = 0) -> List[Event]:
     """Open events whose time has passed become expired; old closed events are dropped; the
     log is capped. Closed events stay for keep_days so the audit trail and the 'just happened'
     section have something to read."""
@@ -308,6 +308,10 @@ def expire(log: Sequence[Event], now: datetime, keep_days: int = 14) -> List[Eve
             end = effective_end(ev)
             if end is not None and end + grace < now:
                 ev = replace(ev, status=EXPIRED)
+            elif stale_hours:
+                seen = parse_time(ev.last_seen_utc)
+                if seen is not None and now - seen > timedelta(hours=stale_hours):
+                    ev = replace(ev, status=EXPIRED)
         if ev.status != OPEN:
             seen = parse_time(ev.last_seen_utc)
             end = effective_end(ev)

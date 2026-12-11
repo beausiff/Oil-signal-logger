@@ -187,3 +187,7 @@ BOT17_BUDGET_SECONDS = 110
 # 4.6 cents an hour once the log had filled, above the 3 cent target. Live shows the nearest few only.
 BOT17_NEAR_EVENTS_MAX = 10
 BOT17_OPEN_EVENTS_FOR_EXTRACTION = 20
+# An open event nobody has mentioned for this many hours is expired, whatever its window says (a model
+# reading "lasting 24 months" would otherwise keep it in the prompt for two years). 0 switches it off. The
+# backtest ran with it off (scripts/backtest_bot17.py sets it to 0 while replaying, so its report stays as run).
+BOT17_STALE_HOURS = 72
