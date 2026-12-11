@@ -1,0 +1,46 @@
+edge history pull at 2026-12-11T10:34:43+00:00 (GitHub Actions)
+
+[prediction markets] polymarket candidates=5017 kalshi candidates=471 (events scanned=10000); tracked=1271
+    by source and theme: kalshi/hormuz=20, kalshi/iran_regime=1, kalshi/iran_war_end=3, kalshi/israel_leadership=100, kalshi/oil_price=28, kalshi/other_mideast=190, polymarket/hormuz=137, polymarket/iran_regime=8, polymarket/iran_war_end=90, polymarket/israel_leadership=53, polymarket/oil_price=117, polymarket/other_mideast=469, polymarket/us_strikes_iran=54, polymarket/war_powers=1
+[polymarket history] markets asked=90 with data=0 rows=0 working request variant=None
+    variant 0 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
+    variant 1 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
+    variant 2 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
+    variant 3 status=400 bytes=168 '{"error":"required query param \'token_id\' not provided","code":"invalid_request","parameter":"token_id","retryable":fals'
+    variant 0 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
+    variant 1 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
+    variant 2 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
+    variant 3 status=400 bytes=168 '{"error":"required query param \'token_id\' not provided","code":"invalid_request","parameter":"token_id","retryable":fals'
+    variant 0 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
+    variant 1 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
+    variant 2 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
+    variant 3 status=400 bytes=168 '{"error":"required query param \'token_id\' not provided","code":"invalid_request","parameter":"token_id","retryable":fals'
+[kalshi history] markets asked=60 with data=26 rows=15659
+    KXISRAELPM-26OCT27-BNET status=200 bytes=498995
+    KXISRAELPM-26OCT27-GEIZ status=200 bytes=497426
+    KXWTIMAX-26DEC31-T115 status=200 bytes=466690
+    KXTIME-26-BEN status=200 bytes=337259
+[fred OVXCLS] rows=91 span=('2026-08-03T00:00:00+00:00', '2026-12-09T00:00:00+00:00')
+[fred DCOILBRENTEU] rows=91 span=('2026-08-03T00:00:00+00:00', '2026-12-08T00:00:00+00:00')
+[fred DCOILWTICO] rows=90 span=('2026-08-03T00:00:00+00:00', '2026-12-08T00:00:00+00:00')
+[fred VIXCLS] rows=93 span=('2026-08-03T00:00:00+00:00', '2026-12-09T00:00:00+00:00')
+[yahoo ^OVX] hourly bars=152 span=('2026-10-21T13:30:00+00:00', '2026-12-10T21:00:00+00:00')
+[yahoo BZ=F] hourly bars=814 span=('2026-10-15T00:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[yahoo CL=F] hourly bars=817 span=('2026-10-15T00:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[yahoo ^VIX] hourly bars=510 span=('2026-10-15T07:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[yahoo DX-Y.NYB] hourly bars=844 span=('2026-10-15T00:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[yahoo GC=F] hourly bars=816 span=('2026-10-15T00:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[yahoo FRO] hourly bars=250 span=('2026-10-15T13:30:00+00:00', '2026-12-10T21:00:00+00:00')
+[yahoo DHT] hourly bars=250 span=('2026-10-15T13:30:00+00:00', '2026-12-10T21:00:00+00:00')
+[yahoo STNG] hourly bars=250 span=('2026-10-15T13:30:00+00:00', '2026-12-10T21:00:00+00:00')
+[yahoo TNK] hourly bars=250 span=('2026-10-15T13:30:00+00:00', '2026-12-10T21:00:00+00:00')
+[yahoo BZG27.NYM] hourly bars=784 span=('2026-10-15T00:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[yahoo BZH27.NYM] hourly bars=705 span=('2026-10-15T01:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[yahoo BZJ27.NYM] hourly bars=353 span=('2026-10-15T04:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[yahoo BZH27.NYM] hourly bars=705 span=('2026-10-15T01:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[yahoo CLG27.NYM] hourly bars=814 span=('2026-10-15T00:00:00+00:00', '2026-12-04T21:00:00+00:00')
+[cftc brent_nymex] weekly rows=27 span=('2026-06-02T00:00:00+00:00', '2026-12-01T00:00:00+00:00')
+[cftc wti_nymex] weekly rows=27 span=('2026-06-02T00:00:00+00:00', '2026-12-01T00:00:00+00:00')
+[ice cot] rows with BRENT in the name=88; markets: ICE Brent Crude Futures - ICE Futures Europe; ICE Brent Crude Futures and Options - ICE Futures Europe
+
+requests used per host (cumulative, file data/edge/requests_used.json): api.elections.kalshi.com=144, data-api.polymarket.com=360, fred.stlouisfed.org=4, gamma-api.polymarket.com=32, publicreporting.cftc.gov=2, query1.finance.yahoo.com=15, www.ice.com=1
