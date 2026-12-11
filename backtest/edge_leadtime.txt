@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-11T11:01:41+00:00
-fast items logged: 101 (with a publish time: 101); main and feed B headlines compared: 19079
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-11T11:06:42+00:00
+fast items logged: 101 (with a publish time: 101); main and feed B headlines compared: 19124
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                     26 |            1    -44.3   -44.3   -44.3         0% |             6       47      66.7%
+irna_en                     26 |            2    172.3   -44.3   172.3        50% |             6       47      66.7%
 jpost_front                 11 |            0        -       -       -         -% |             0        -         -%
 mehr_en                     24 |            3     -1.8    -1.8   335.5      33.3% |             2   1941.8       100%
 trump_truth_archive         33 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           3 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         4 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 5 of 101, median lead -1.8 min, fast source first in 40.0%; feed B matched 9 of 101, median lead 65.9 min, first in 77.8%
+ALL SOURCES: main feed matched 6 of 101, median lead 172.3 min, fast source first in 50.0%; feed B matched 9 of 101, median lead 65.9 min, first in 77.8%
 
 Examples (newest 15 matched):
   irna_en              2026-12-09T12:16 main=None feedB=65.9 | Iran slams US economic terrorism as crime against humanity || Iran slams US 'Economic Outcast' as economic terrorism
@@ -26,3 +26,4 @@ Examples (newest 15 matched):
   irna_en              2026-12-10T13:35 main=None feedB=72.0 | Insecurity, instability along borders a red line for Iran: Araghchi || Insecurity on borders Iran's red line: Araghchi
   irna_en              2026-12-10T16:55 main=None feedB=-12.2 | Iran, Tajikistan FMs discuss West Asia developments via phone || Iran, Tajikistan FMs discuss West Asia developments
   mehr_en              2026-12-11T07:01 main=None feedB=114.7 | Iran Army captures yet another MQM-170 drone over Hormuz || Iran Shoots Down New US MQM-170 Drone over Strait of Hormuz 
+  irna_en              2026-12-11T07:28 main=172.3 feedB=None | Iran captures third US underwater vehicle in Strait of Hormuz || Iran says two oil tankers hit naval mines in Strait of Hormu
