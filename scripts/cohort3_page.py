@@ -82,7 +82,8 @@ def section_html(rows: List[dict]) -> str:
     start = parse_utc(c3["start_utc"])
     when = ("%s %s UTC" % (bp.day_text(start), start.strftime("%H:%M"))) if start else "an unknown time"
     out.append('<p class="note">Bot 17 started late, at %s, so it is compared only with Bot 1 and with just holding oil over the same hours. '
-               'It is not part of the race result and is not ranked with Bots 1 to 16. %s</p>' % (bp.esc(when), bp.esc(c3["note"])))
+               'It is not part of the race result and is not ranked with Bots 1 to 16. A few weeks of rows cannot show whether it works.</p>'
+               % bp.esc(when))
     out.append(_table(bp, c3))
     out.append(_trades(bp, rows))
     out.append("</section>")
