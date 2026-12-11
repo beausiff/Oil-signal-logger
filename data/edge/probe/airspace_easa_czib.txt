@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+<script src="/_fs-ch-1T1wmsGaOgGaSxcX/assets/easa-main.js"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="/modules/custom/easa_favicons/favicons/pro/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/modules/custom/easa_favicons/favicons/pro/favicon-32x32.png"> 
+<link rel="icon" type="image/png" sizes="16x16" href="/modules/custom/easa_favicons/favicons/pro/favicon-16x16.png">
+<link rel="mask-icon" href="/modules/custom/easa_favicons/favicons/pro/safari-pinned-tab.svg" color="#007fc2">
+<meta name="msapplication-TileColor" content="#1c5893">
+<meta name="theme-color" content="#ffffff"><meta name="favicon-generator" content="EASA responsive_favicons + realfavicongenerator.net" />
+<link rel="manifest" href="/modules/custom/easa_pwa/assets-root/manifest.json?tpvapb" />
+<style>/* @see https://github.com/aFarkas/lazysizes#broken-image-symbol */.js img.lazyload:not([src]) { visibility: hidden; }/* @see https://github.com/aFarkas/lazysizes#automatically-setting-the-sizes-attribute */.js img.lazyloaded[data-sizes=auto] { display: block; width: 100%; }/* Transition effect. */.js .lazyload, .js .lazyloading { opacity: 0; }.js .lazyloaded { opacity: 1; -webkit-transition: opacity 2000ms; transition: opacity 2000ms; }</style>
+<script>var _mtm = window._mtm = window._mtm || [];_mtm.push({"mtm.startTime": (new Date().getTime()), "event": "mtm.Start"});var d = document, g = d.createElement("script"), s = d.getElementsByTagName("script")[0];g.type = "text/javascript";g.async = true;g.src="https://www.easa.europa.eu/piwik/js/container_Xh9tOlaT.js";s.parentNode.insertBefore(g, s);</script>
+<meta name="description" content="The European Union Authority for aviation safety" />
+<meta name="keywords" content="EASA, European Union Aviation, Aviation, Safety" />
+<link rel="canonical" href="https://www.easa.europa.eu/en/domains/air-operations/czibs" />
+<link rel="shortlink" href="https://www.easa.europa.eu/en/domains/air-operations/czibs" />
+<link rel="image_src" href="https://www.easa.europa.eu/sites/default/files/ifu/social-media-logo.png" />
+<meta name="rights" content="easa.europa.eu" />
+<meta property="og:site_name" content="EASA" />
+<meta property="og:type" content="Website" />
+<meta property="og:url" content="https://www.easa.europa.eu/en/domains/air-operations/czibs" />
+<meta property="og:title" content="Conflict Zones Advisories | EASA" />
+<meta property="og:description" content="The European Union Authority for aviation safety" />
+<meta property="og:image" content="https://www.easa.europa.eu/sites/default/files/ifu/social-media-logo.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="fb:app_id" content="1601682143285265" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@EASA" />
+<meta name="twitter:title" content="Conflict Zones Advisories | EASA" />
+<meta name="twitter:description" content="The European Union Authority for aviation safety" />
+<meta name="twitter:image:alt" content="EASA Logo" />
+<meta name="twitter:image" content="https://www.easa.europa.eu/sites/default/files/ifu/social-media-logo.png" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>div#sliding-popup, div#sliding-popup .eu-cookie-withdraw-banner, .eu-cookie-withdraw-tab {background: #0779bf} div#sliding-popup.eu-cookie-withdraw-wrapper { background: transparent; } #sliding-popup h1, #sliding-popup h2, #sliding-popup h3, #sliding-popup p, #sliding-popup label, #sliding-popup div, .eu-cookie-compliance-more-button, .eu-cookie-compliance-secondary-button, .eu-cookie-withdraw-tab { color: #ffffff;} .eu-cookie-withdraw-tab { border-color: #ffffff;}</style>
+<meta http-equiv="ImageToolbar" content="false" />
+<link rel="icon" href="/themes/custom/easa_foundation/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" type="text/csv" title="Conflict Zones Advisories" href="/en/domains/air-operations/czibs/export?page&amp;_format=csv" />
+<link rel="alternate" type="application/json" title="Conflict Zones Advisories" href="/en/domains/air-operations/czibs/export-json?page&amp;_format=json" />
+<link rel="alternate" type="application/rss+xml" title="Conflict Zones Advisories" href="https://www.easa.europa.eu/en/domains/air-operations/czibs/feed.xml" />
+<script src="/sites/default/files/eu_cookie_compliance/eu_cookie_compliance.script.js?tpvapb" defer></script>
+
+    <title>Conflict Zones Advisories | EASA</title>
+    <link as="font" rel="preload" href="/themes/custom/easa_foundation/fonts/OpenSans/open-sans-v44-regular.woff2" type="font/woff2" crossorigin="anonymous" />
+    <link as="font" rel="preload" href="/themes/custom/easa_foundation/fonts/OpenSans/open-sans-v44-700.woff2" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_DDqAIo5KZ0KSN-gRAh7pOlZW55vVKxSFdVoMMAWK8tg.css?delta=0&amp;language=en&amp;theme=easa_foundation&amp;include=eJyNk4Fu4yAMhl8olOmkk-5tkAE38Uowh6Fd9_TnJWza1p46KSL484-xLQNkgdyc2EOaQASbo_yMoXG1QeSAMVzQ_Xn6fc-5UETne2uc1eEC84kUQM5Y_6unFWaUN33FBA2jy3iRyUM4ucb6Fftp7yhwnjy2htXhS2HRA0dKaoqdUS_SvMOiONtYe4F02K0BXSJv9-1BU5hGjhq0YW7OJw4n1Ow2bAY2A6u6ovrWwlmxdgME3JF7jtCIszFQiphYuUS-5MfyI3P7SdgFIb7rSFOqWet6_tuxXl2nnY9qS-W54lbZj4IaQahheSxfcYYVc3-sFGpofIUcKc-P5V00iy3yN5eNeL5hmy2JwunGNab2O17ZU8LtBsNnrAmuu2av3GnHgjaMdYDu46EuCWSx-89s0zw8Z9KBtSHpOfAJNUDSGZ-wu4_pWksiyAHtPegiHqGnNu0Hf3l-QbHD-AovFGdU4VUarvouBKf99m09rBx7Gshp-bA9kdrsDZlee_W3zfsHcQ2QTQ" />
+<link rel="stylesheet" media="all" href="/modules/contrib/select2boxes/css/select2boxes.theme.css?tpvapb" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_nKCTlw2ySHuXiTUAX_pz28Fv55Nw-ve1IdDlMkqLd

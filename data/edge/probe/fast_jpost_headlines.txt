@@ -1,0 +1,112 @@
+<rss xmlns:jpostChannel="https://www.jpost.com" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>JPost.com - Breaking News | The Jerusalem Post</title>
+    <channelName>Breaking News | The Jerusalem Post</channelName>
+    <link>https://www.jpost.com</link>
+    <description>www.jpost.com</description>
+    <copyright>© 1995 - 2026 The Jerusalem Post. All rights reserved.</copyright>
+    <generator>RSSFeeds</generator>
+    <item>
+      <title>IDF issues evacuation order for Tehran ahead of strikes</title>
+      <link>https://www.jpost.com/breaking-news/article-857933</link>
+      <description> &lt;img align='right' src='https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/534687' alt=' breaking news (photo credit: JPOST STAFF)' title=' breaking news (photo credit: JPOST STAFF)' /&gt;&lt;br /&gt;&lt;br /&gt; </description>
+      <Photographer>JPOST STAFF</Photographer>
+      <pubDate>Mon, 16 Jun 2025 13:39:27 GMT</pubDate>
+      <UpdateDate>Mon, 16 Jun 2025 13:41:19 GMT</UpdateDate>
+      <itemID>857933</itemID>
+      <isPremium>N</isPremium>
+      <isVideo>False</isVideo>
+      <RelatedItemID1 />
+      <RelatedItemID2 />
+      <RelatedItemID3 />
+      <Author>BY JERUSALEM POST STAFF</Author>
+      <Sponsored>False</Sponsored>
+      <Tags>
+      </Tags>
+      <CategoryID>2</CategoryID>
+      <SocialTitle>IDF issues evacuation order for Tehran ahead of strikes</SocialTitle>
+    </item>
+    <item>
+      <title>Defense Ministry to conduct exercise on Highway 35 on Sunday afternoon </title>
+      <link>https://www.jpost.com/breaking-news/article-856900</link>
+      <description> &lt;img align='right' src='https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/534687' alt=' breaking news (photo credit: JPOST STAFF)' title=' breaking news (photo credit: JPOST STAFF)' /&gt;&lt;br /&gt;&lt;br /&gt; </description>
+      <Photographer>JPOST STAFF</Photographer>
+      <pubDate>Sun, 08 Jun 2025 05:21:23 GMT</pubDate>
+      <UpdateDate>Sun, 08 Jun 2025 05:21:23 GMT</UpdateDate>
+      <itemID>856900</itemID>
+      <isPremium>N</isPremium>
+      <isVideo>False</isVideo>
+      <RelatedItemID1 />
+      <RelatedItemID2 />
+      <RelatedItemID3 />
+      <Author>BY JERUSALEM POST STAFF</Author>
+      <Sponsored>False</Sponsored>
+      <Tags>
+      </Tags>
+      <CategoryID>2</CategoryID>
+      <SocialTitle>Defense Ministry to conduct exercise on Highway 35 on Sunday afternoon </SocialTitle>
+    </item>
+    <item>
+      <title>Ukrainian drone attack on Moscow forces airport closure, Russia says </title>
+      <link>https://www.jpost.com/breaking-news/article-856899</link>
+      <description> &lt;img align='right' src='https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/534687' alt=' breaking news (photo credit: JPOST STAFF)' title=' breaking news (photo credit: JPOST STAFF)' /&gt;&lt;br /&gt;&lt;br /&gt; </description>
+      <Photographer>JPOST STAFF</Photographer>
+      <pubDate>Sun, 08 Jun 2025 04:57:56 GMT</pubDate>
+      <UpdateDate>Sun, 08 Jun 2025 04:57:56 GMT</UpdateDate>
+      <itemID>856899</itemID>
+      <isPremium>N</isPremium>
+      <isVideo>False</isVideo>
+      <RelatedItemID1 />
+      <RelatedItemID2 />
+      <RelatedItemID3 />
+      <Author>BY REUTERS</Author>
+      <Sponsored>False</Sponsored>
+      <Tags>
+      </Tags>
+      <CategoryID>2</CategoryID>
+      <SocialTitle>Ukrainian drone attack on Moscow forces airport closure, Russia says </SocialTitle>
+    </item>
+    <item>
+      <title>US condemns shooting of Colombian presidential candidate Miguel Uribe</title>
+      <link>https://www.jpost.com/breaking-news/article-856897</link>
+      <description> &lt;img align='right' src='https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/534687' alt=' breaking news (photo credit: JPOST STAFF)' title=' breaking news (photo credit: JPOST STAFF)' /&gt;&lt;br /&gt;&lt;br /&gt; </description>
+      <Photographer>JPOST STAFF</Photographer>
+      <pubDate>Sun, 08 Jun 2025 02:36:59 GMT</pubDate>
+      <UpdateDate>Sun, 08 Jun 2025 04:55:19 GMT</UpdateDate>
+      <itemID>856897</itemID>
+      <isPremium>N</isPremium>
+      <isVideo>False</isVideo>
+      <RelatedItemID1 />
+      <RelatedItemID2 />
+      <RelatedItemID3 />
+      <Author>BY REUTERS</Author>
+      <Sponsored>False</Sponsored>
+      <Tags>
+      </Tags>
+      <CategoryID>2</CategoryID>
+      <SocialTitle>US condemns shooting of Colombian presidential candidate Miguel Uribe</SocialTitle>
+    </item>
+    <item>
+      <title>Israeli man arrested in Albania after trying to leave with undeclared €194,000 - report </title>
+      <link>https://www.jpost.com/breaking-news/article-856864</link>
+      <description> &lt;img align='right' src='https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/534687' alt=' breaking news (photo credit: JPOST STAFF)' title=' breaking news (photo credit: JPOST STAFF)' /&gt;&lt;br /&gt;&lt;br /&gt; </description>
+      <Photographer>JPOST STAFF</Photographer>
+      <pubDate>Sat, 07 Jun 2025 14:43:54 GMT</pubDate>
+      <UpdateDate>Sat, 07 Jun 2025 14:43:54 GMT</UpdateDate>
+      <itemID>856864</itemID>
+      <isPremium>N</isPremium>
+      <isVideo>False</isVideo>
+      <RelatedItemID1 />
+      <RelatedItemID2 />
+      <RelatedItemID3 />
+      <Author>BY JERUSALEM POST STAFF</Author>
+      <Sponsored>False</Sponsored>
+      <Tags>
+      </Tags>
+      <CategoryID>2</CategoryID>
+      <SocialTitle>Israeli man arrested in Albania over undeclared funds in Rinas</SocialTitle>
+    </item>
+    <item>
+      <title>IDF Arabic Spokesperson Avichay Adraee issues evacuation notice to residents north of Gaza City</title>
+      <link>https://www.jpost.com/breaking-news/article-856852</link>
+      <description> &lt;img align='right' src='https://

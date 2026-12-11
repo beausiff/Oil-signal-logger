@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:truth="https://truthsocial.com/ns" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:archive="https://www.trumpstruth.org/rss-extensions">
+    <channel>
+        <atom:link href="https://www.trumpstruth.org/feed" rel="self" type="application/rss+xml" />
+        <title><![CDATA[Trump’s Truth - Latest Posts]]></title>
+        <link>https://www.trumpstruth.org</link>
+        <description><![CDATA[Archive of Donald Trump's TRUTH Social posts]]></description>
+        <language>en-US</language>
+        <pubDate>Fri, 11 Dec 2026 00:30:21 +0000</pubDate>
+
+                    <item>
+                <title><![CDATA[THE FED IS KILLING THE MARKET!!! President DJT]]></title>
+                <link>https://www.trumpstruth.org/statuses/43931</link>
+                <description><![CDATA[<p>THE FED IS KILLING THE MARKET!!! President DJT</p>]]></description>
+                <dc:creator>Donald J. Trump</dc:creator>
+                <guid>https://www.trumpstruth.org/statuses/43931</guid>
+                <pubDate>Fri, 11 Dec 2026 00:30:21 +0000</pubDate>
+                                                <truth:originalUrl>https://truthsocial.com/@realDonaldTrump/117764851076599104</truth:originalUrl>
+                                                <truth:originalId>117764851076599104</truth:originalId>
+                                <archive:postType>original</archive:postType>
+                <archive:removed>false</archive:removed>
+                                                            </item>
+                    <item>
+                <title><![CDATA[The Federal Reserve Board just drove down the Stock Market 1500 points, or 2.3 Trillion Dollars. Their Interest Rate Policy is INSANE! If they would lower Rates, they would save 660 Billion Dollars for each point, open the Housing Market, and allow our Country to start making serious money — and immediately use that money to pay down debt. It’s almost as though they want to see our Country do badly, but that couldn’t be possible, could it? It’s all so simple. We should pay the lowest Interest Rate of any country in the World because, without us, those countries would not be elite, they would be bankrupt! President DONALD J. TRUMP]]></title>
+                <link>https://www.trumpstruth.org/statuses/43930</link>
+                <description><![CDATA[<p>The Federal Reserve Board just drove down the Stock Market 1500 points, or 2.3 Trillion Dollars. Their Interest Rate Policy is INSANE! If they would lower Rates, they would save 660 Billion Dollars for each point, open the Housing Market, and allow our Country to start making serious money — and immediately use that money to pay down debt. It’s almost as though they want to see our Country do badly, but that couldn’t be possible, could it? It’s all so simple. We should pay the lowest Interest Rate of any country in the World because, without us, those countries would not be elite, they would be bankrupt! President DONALD J. TRUMP</p>]]></description>
+                <dc:creator>Donald J. Trump</dc:creator>
+                <guid>https://www.trumpstruth.org/statuses/43930</guid>
+                <pubDate>Thu, 10 Dec 2026 19:12:15 +0000</pubDate>
+                                                <truth:originalUrl>https://truthsocial.com/@realDonaldTrump/117763600257404139</truth:originalUrl>
+                                                <truth:originalId>117763600257404139</truth:originalId>
+                                <archive:postType>original</archive:postType>
+                <archive:removed>false</archive:removed>
+                                                            </item>
+                    <item>
+                <title><![CDATA[RT @realDonaldTrumpWe’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. But we can’t do that because Iran can never have a Nuclear Weapon, and they won’t! President DJT]]></title>
+                <link>https://www.trumpstruth.org/statuses/43928</link>
+                <description><![CDATA[<p>RT <span class="h-card"><a href="https://truthsocial.com/@realDonaldTrump" rel="nofollow">@<span>realDonaldTrump</span></a></span>We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. But we can’t do that because Iran can never have a Nuclear Weapon, and they won’t! President DJT</p><p>Reposted <a href="https://www.trumpstruth.org/statuses/43920">Donald J. Trump</a></p><blockquote><p>We’re in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops, and quit. But we can’t do that because Iran can never have a Nuclear Weapon, and they won’t! President DJT</p></blockquote>]]></description>
+                <dc:creator>Donald J. Trump</dc:creator>
+                <guid>https://www.trumpstruth.org/statuses/43928</guid>
+                <pubDate>Thu, 10 Dec 2026 11:12:19 +0000</pubDate>
+                                                <truth:originalUrl>https://truthsocial.com/@realDonaldTrump/117761713045815695</truth:originalUrl>
+                                                <truth:originalId>117761713045815695</truth:originalId>
+                                <archive:postType>repost</archive:postType>
+                <archive:removed>false</archive:removed>
+                                                                <archive:reference type="repost" originalId="117759062229698118">
+                                        <archive:link>https://www.trumpstruth.org/statuses/43920</archive:link>
+                                                            <archive:originalUrl>https://truthsocial.com/@realDonaldTrump/117759062229698118</archive:originalUrl>
+                                                            <dc:creator>Donald J. Trump</dc:creator>
+  

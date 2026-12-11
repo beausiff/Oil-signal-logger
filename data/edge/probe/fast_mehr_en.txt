@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>Mehr News Agency</title>
+    <link>https://en.mehrnews.com/rss</link>
+    <description>Mehr News Agency</description>
+    <language>en</language>
+    <copyright>© 2017 Mehr News Agency. All rights reserved</copyright>
+    <lastBuildDate>Fri, 11 Dec 2026 10:30:52 GMT</lastBuildDate>
+    <generator>Saba Enterprise Newsroom (www.nastooh.ir)</generator>
+    <item>
+      <title>Teo more violating tankers explode in Hormuz: IRGC Navy</title>
+      <link>https://en.mehrnews.com/news/250043/Teo-more-violating-tankers-explode-in-Hormuz-IRGC-Navy</link>
+      <description>TEHRAN, Dec. 11 (MNA) – IRGC Navy said in a statement on Friday that two non-compliant oil tankers exploded after striking naval mines east of the Strait of Hormuz and north of Ghanim Island.</description>
+      <content:encoded />
+      <enclosure url="https://media.mehrnews.com/d/2026/12/08/4/6294972.jpg" length="1024000" type="image/jpeg" />
+      <category domain="politics">Politics</category>
+      <pubDate>Fri, 11 Dec 2026 10:10:56 GMT</pubDate>
+      <guid>https://en.mehrnews.com/news/250043/Teo-more-violating-tankers-explode-in-Hormuz-IRGC-Navy</guid>
+    </item>
+    <item>
+      <title>43 US troops wounded in Iran attack on Kuwait Shuaiba Port</title>
+      <link>https://en.mehrnews.com/news/250042/43-US-troops-wounded-in-Iran-attack-on-Kuwait-Shuaiba-Port</link>
+      <description>TEHRAN, Dec. 11 (MNA) – Local US media have called into question the Pentagon's earlier report on the US casualties in the Iranian strike on their base in Shuaiba Port in Kuwait during the recent war.</description>
+      <content:encoded />
+      <enclosure url="https://media.mehrnews.com/d/2026/12/11/4/6297295.jpg" length="1024000" type="image/jpeg" />
+      <category domain="politics">Politics</category>
+      <pubDate>Fri, 11 Dec 2026 09:09:38 GMT</pubDate>
+      <guid>https://en.mehrnews.com/news/250042/43-US-troops-wounded-in-Iran-attack-on-Kuwait-Shuaiba-Port</guid>
+    </item>
+    <item>
+      <title>FM Araghchi, Algerian counterpart hold phone call</title>
+      <link>https://en.mehrnews.com/news/250041/FM-Araghchi-Algerian-counterpart-hold-phone-call</link>
+      <description>TEHRAN, Dec. 11 (MNA) – The Foreign Minister of the Islamic Republic of Iran and the Foreign Minister of Algeria held a phone conversation to consult and exchange views on bilateral relations as well as regional and international developments.</description>
+      <content:encoded />
+      <enclosure url="https://media.mehrnews.com/d/2026/12/11/4/6297263.jpg" length="1024000" type="image/jpeg" />
+      <category domain="politics">Politics</category>
+      <pubDate>Fri, 11 Dec 2026 08:43:05 GMT</pubDate>
+      <guid>https://en.mehrnews.com/news/250041/FM-Araghchi-Algerian-counterpart-hold-phone-call</guid>
+    </item>
+    <item>
+      <title>Yet another tanker hits naval mine, catches fire in Hormuz</title>
+      <link>https://en.mehrnews.com/news/250040/Yet-another-tanker-hits-naval-mine-catches-fire-in-Hormuz</link>
+      <description>TEHRAN, Dec. 11 (MNA) – The naval forces of the Iranian army said in a statement on Friday that one more oil tanker caught fire and was disabled after striking a naval mine in the eastern Strait of Hormuz.</description>
+      <content:encoded />
+      <enclosure url="https://media.mehrnews.com/d/2026/11/11/4/6257087.jpg" length="1024000" type="image/jpeg" />
+      <category domain="Iran">Iran &gt; Iran</category>
+      <pubDate>Fri, 11 Dec 2026 08:30:34 GMT</pubDate>
+      <guid>https://en.mehrnews.com/news/250040/Yet-another-tanker-hits-naval-mine-catches-fire-in-Hormuz</guid>
+    </item>
+    <item>
+      <title>US economic war against Iran comes at a cost for Washington</title>
+      <link>https://en.mehrnews.com/news/250039/US-economic-war-against-Iran-comes-at-a-cost-for-Washington</link>
+      <description>TEHRAN, Dec. 11 (MNA) – The IRGC has reacted to the recent remarks by US Treasury Secretary Scott Bessent about Iran’s economy, saying that the US economic warfare has backfired on the US economy as the blockade in the Strait of Hormuz continues.</description>
+      <content:encoded />
+      <enclosure url="https://media.mehrnews.com/d/2026/11/30/4/6284402.jpg" length="1024000" type="image/jpeg" />
+      <category domain="economy">Economy</category>
+      <pubDate>Fri, 11 Dec 2026 08:04:40 GMT</pubDate>
+      <guid>https://en.mehrnews.com/news/250039/US-economic-war-against-Iran-comes-at-a-cost-for-Washington</guid>
+    </item>
+    <item>
+      <title>Eisenkot unseats Netanyahu as PM of Zionist Israeli regime</title>
+      <link>https://en.mehrnews.com/news/250038/Eisenkot-unseats-Netanyahu-as-PM-of-Zionist-Israeli-regime</link>
+      <description>TEHRAN, Dec. 11 (MNA) –  Ex-Israeli military chief Gadi Eisenkot has been sworn in as the new prime minister of the Israeli regime after winning a narrow confidence vote in the Knesset, ending Benjamin Netanyahu’s long tenure as the entity's premier.</description>
+      <content:encoded />
+      <enclosure url="https://media.mehrnews.com/d/2026/11/29/4/6282827.jpg" length="1024000" type="image/jpeg" />
+      <category domain="middleeast">World &gt; Middle East</category>
+      <pubDate>Fri, 11 Dec 2026 07:16:08 GMT</pubDate>
+      <guid>https://en.mehrnews.com/news/250038/Eisenkot-unseats-Netanyahu-as-PM-of-Zionist-Israeli-regime</guid>
+    </item>
+    <item>
+      <title>Iran Army captures yet another MQM-170 drone over Hormuz</title>
+      <link>https://en.mehrnews.com/news/250037/Iran-Army-captures-yet-another-MQM-170-drone-over-Hormuz</link>
+      <description>TEHRAN, Dec. 11 (MNA) – The Iranian Army Air Defence Force has intercepted and brought down a US MQM-170 drone over the Persian Gulf and the Strait of Hormuz using advanced electronic warfare systems.</description>

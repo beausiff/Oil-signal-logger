@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>IRNA English</title>
+    <link>https://en.irna.ir/rss</link>
+    <description>IRNA English</description>
+    <language>en</language>
+    <copyright />
+    <lastBuildDate>Fri, 11 Dec 2026 10:30:37 GMT</lastBuildDate>
+    <generator>Saba Enterprise Newsroom (www.nastooh.ir)</generator>
+    <item>
+      <title>Iran FM holds talks with Algerian counterpart on regional developments</title>
+      <link>https://en.irna.ir/news/86346819/Iran-FM-holds-talks-with-Algerian-counterpart-on-regional-developments</link>
+      <description>Tehran, IRNA – Foreign Minister Abbas Araghchi and his Algerian counterpart, Ahmed Attaf, have emphasized expanding bilateral relations and continuing cooperation in regional and international forums.</description>
+      <content:encoded />
+      <enclosure url="https://img9.irna.ir/d/r2/2026/12/11/4/173297682.jpg" length="1024000" type="image/jpeg" />
+      <category domain="Politic">Iran &gt; Politics</category>
+      <pubDate>Fri, 11 Dec 2026 09:09:55 GMT</pubDate>
+      <guid>https://en.irna.ir/news/86346819/Iran-FM-holds-talks-with-Algerian-counterpart-on-regional-developments</guid>
+    </item>
+    <item>
+      <title>FM Araghchi reaffirms Iran’s support for Iraq’s unity, calls for stronger bilateral ties</title>
+      <link>https://en.irna.ir/news/86346773/FM-Araghchi-reaffirms-Iran-s-support-for-Iraq-s-unity-calls</link>
+      <description>Tehran, IRNA – Foreign Minister Abbas Araghchi has reaffirmed Tehran’s support for Iraq’s unity and territorial integrity, stressing the importance of expanding economic, trade, and cultural ties and strengthening security cooperation.</description>
+      <content:encoded />
+      <enclosure url="https://img9.irna.ir/d/r2/2026/12/11/4/173297590.jpg" length="1024000" type="image/jpeg" />
+      <category domain="Politic">Iran &gt; Politics</category>
+      <pubDate>Fri, 11 Dec 2026 09:09:10 GMT</pubDate>
+      <guid>https://en.irna.ir/news/86346773/FM-Araghchi-reaffirms-Iran-s-support-for-Iraq-s-unity-calls</guid>
+    </item>
+    <item>
+      <title>Two Iranian villages added to UN list of world’s best tourism villages</title>
+      <link>https://en.irna.ir/news/86346786/Two-Iranian-villages-added-to-UN-list-of-world-s-best-tourism</link>
+      <description>Tehran, IRNA - Two Iranian villages, Qaleh Bala in Semnan Province and Moiel in Ardabil Province, have been named among the world’s best tourism villages by the UN World Tourism Organization (UN Tourism), out of eight candidates submitted by Iran.</description>
+      <content:encoded />
+      <enclosure url="https://img9.irna.ir/d/r2/2026/12/10/4/173297374.jpg" length="1024000" type="image/jpeg" />
+      <category domain="Tourism">Iran &gt; Tourism</category>
+      <pubDate>Fri, 11 Dec 2026 08:12:10 GMT</pubDate>
+      <guid>https://en.irna.ir/news/86346786/Two-Iranian-villages-added-to-UN-list-of-world-s-best-tourism</guid>
+    </item>
+    <item>
+      <title>VP Aref proposes EAEU-ECO framework for cooperation</title>
+      <link>https://en.irna.ir/news/86346729/VP-Aref-proposes-EAEU-ECO-framework-for-cooperation</link>
+      <description>Moscow, IRNA – Iran’s First Vice President Mohammad-Reza Aref has proposed establishing a framework for cooperation between the Eurasian Economic Union (EAEU) and the Economic Cooperation Organization (ECO).</description>
+      <content:encoded />
+      <enclosure url="https://img9.irna.ir/d/r2/2026/12/11/4/173297542.jpg" length="1024000" type="image/jpeg" />
+      <category domain="Politic">Iran &gt; Politics</category>
+      <pubDate>Fri, 11 Dec 2026 07:43:08 GMT</pubDate>
+      <guid>https://en.irna.ir/news/86346729/VP-Aref-proposes-EAEU-ECO-framework-for-cooperation</guid>
+    </item>
+    <item>
+      <title>Araghchi: Addressing Israeli influence in US is key to ending ‘delusion’ of Iran surrender</title>
+      <link>https://en.irna.ir/news/86346761/Araghchi-Addressing-Israeli-influence-in-US-is-key-to-ending</link>
+      <description>Tehran, IRNA - Foreign Minister Abbas Araghchi says addressing Israel’s influence within the US government is the only way to dispel Washington’s delusion that Iran will surrender.</description>
+      <content:encoded />
+      <enclosure url="https://img9.irna.ir/d/r2/2026/11/12/4/173234860.jpg" length="1024000" type="image/jpeg" />
+      <category domain="Politic">Iran &gt; Politics</category>
+      <pubDate>Fri, 11 Dec 2026 07:31:50 GMT</pubDate>
+      <guid>https://en.irna.ir/news/86346761/Araghchi-Addressing-Israeli-influence-in-US-is-key-to-ending</guid>
+    </item>
+    <item>
+      <title>Iran captures third US underwater vehicle in Strait of Hormuz</title>
+      <link>https://en.irna.ir/news/86346677/Iran-captures-third-US-underwater-vehicle-in-Strait-of-Hormuz</link>
+      <description>Tehran, IRNA – The Islamic Revolution Guards Corps (IRGC) Navy has announced the seizure of a third unmanned underwater vehicle (UUV), belonging to the US terrorist military, in the Strait of Hormuz.</description>
+      <content:encoded />
+      <enclosure url="https://img9.irna.ir/d/r2/2026/12/11/4/173297513.jpg" length="1024000" type="image/jpeg" />
+      <category domain="Defense">Iran &gt; Defense</category>
+      <pubDate>Fri, 11 Dec 2026 07:28:57 GMT</pubDate>
+      <guid>https://en.irna.ir/news/86346677/Iran-captures-third-US-underwater-vehicle-in-Strait-of-Hormuz</guid>
+    </item>
+    <item>
+      <title>Iran’s security chief: ‘Butcher of Gaza’ defeated like his backers in Washington</title>
+      <link>https://en.irna.ir/news/86346689/Iran-s-security-chief-Butcher-of-Gaza-defeated-like-his-backers</link>
+      <description>Tehran, IRNA - Iran’s top security official has described the ouster of Benjamin Netanyahu as a defeat for the Israeli regime’s expansionist ambitions, saying the Israeli leader

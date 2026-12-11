@@ -1,0 +1,1 @@
+{"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/prices-order-books"}

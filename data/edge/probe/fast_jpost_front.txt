@@ -1,0 +1,73 @@
+<rss xmlns:jpostChannel="https://www.jpost.com" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>JPost.com - The Jerusalem Post - All News from the Middle East, Israel, and the Jewish World</title>
+    <channelName>The Jerusalem Post - All News from the Middle East, Israel, and the Jewish World</channelName>
+    <link>https://www.jpost.com</link>
+    <description>www.jpost.com</description>
+    <copyright>© 1995 - 2026 The Jerusalem Post. All rights reserved.</copyright>
+    <generator>RSSFeeds</generator>
+    <item>
+      <title>Haredi deal, Oct. 7 commission: Eisenkot’s government faces key landmines in first weeks - analysis</title>
+      <link>https://www.jpost.com/israel-news/politics-and-diplomacy/article-917848</link>
+      <description> &lt;img align='right' src='https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_5464,w_8192/750276' alt='Prime Minister Gadi Eisenkot at the Knesset, December 10, 2026. (photo credit: MARC ISRAEL SELLEM)' title='Prime Minister Gadi Eisenkot at the Knesset, December 10, 2026. (photo credit: MARC ISRAEL SELLEM)' /&gt;&lt;br /&gt;From a 10-day Haredi deal and a 14-day October 7 inquiry deadline to a high-stakes budget battle, Gadi Eisenkot’s new minority government is already walking a tightrope.&lt;br /&gt; </description>
+      <Photographer>MARC ISRAEL SELLEM</Photographer>
+      <pubDate>Fri, 11 Dec 2026 07:46:39 GMT</pubDate>
+      <UpdateDate>Fri, 11 Dec 2026 08:28:59 GMT</UpdateDate>
+      <itemID>917848</itemID>
+      <isPremium>N</isPremium>
+      <isVideo>False</isVideo>
+      <RelatedItemID1 />
+      <RelatedItemID2 />
+      <RelatedItemID3 />
+      <Author>BY ANNA BARSKY</Author>
+      <Sponsored>False</Sponsored>
+      <Tags>Hamas,Knesset,United Torah Judaism,government,haredim,israeli knesset,Gadi Eisenkot,prime minister,Knesset members</Tags>
+      <CategoryID>69</CategoryID>
+      <SubCategoryID>128</SubCategoryID>
+      <SocialTitle>Coalition deadlines that could topple Eisenkot’s new government in first weeks</SocialTitle>
+    </item>
+    <item>
+      <title>Israelis divided over Eisenkot's incoming government, with opposition outweighing support - poll</title>
+      <link>https://www.jpost.com/israel-news/politics-and-diplomacy/article-917854</link>
+      <description> &lt;img align='right' src='https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_3392,w_5088/750292' alt='Prime Minister Gadi Eisenkot at Knesset, December 11, 2026. (photo credit: MARC ISRAEL SELLEM)' title='Prime Minister Gadi Eisenkot at Knesset, December 11, 2026. (photo credit: MARC ISRAEL SELLEM)' /&gt;&lt;br /&gt;A Maariv poll finds that 47% of Israelis oppose Gadi Eisenkot's incoming government, while only 19% believe the coalition will survive a full term.&lt;br /&gt; </description>
+      <Photographer>MARC ISRAEL SELLEM</Photographer>
+      <pubDate>Fri, 11 Dec 2026 09:13:32 GMT</pubDate>
+      <UpdateDate>Fri, 11 Dec 2026 09:13:32 GMT</UpdateDate>
+      <itemID>917854</itemID>
+      <isPremium>N</isPremium>
+      <isVideo>False</isVideo>
+      <RelatedItemID1 />
+      <RelatedItemID2 />
+      <RelatedItemID3 />
+      <Author>BY MOSHE COHEN</Author>
+      <Sponsored>False</Sponsored>
+      <Tags>Knesset,government,Gadi Eisenkot,coalition,prime minister,Yashar Party</Tags>
+      <CategoryID>69</CategoryID>
+      <SubCategoryID>128</SubCategoryID>
+      <SocialTitle>Poll: Eisenkot's new government faces strong public opposition</SocialTitle>
+    </item>
+    <item>
+      <title>Eisenkot's secret weapon: How Israel's new prime minister outplayed Netanyahu - opinion</title>
+      <link>https://www.jpost.com/opinion/article-917861</link>
+      <description> &lt;img align='right' src='https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_400,w_711/750263' alt='Prime Minister Gadi Eisenkot attends the first cabinet meeting of Israel’s 38th government. (photo credit: MA'AYAN TOAF/GPO)' title='Prime Minister Gadi Eisenkot attends the first cabinet meeting of Israel’s 38th government. (photo credit: MA'AYAN TOAF/GPO)' /&gt;&lt;br /&gt;Gadi Eisenkot overcame political setbacks, outmaneuvered Benjamin Netanyahu, and secured the premiership by beating his rival at his own game.&lt;br /&gt; </description>
+      <Photographer>MA'AYAN TOAF/GPO</Photographer>
+      <pubDate>Fri, 11 Dec 2026 10:03:39 GMT</pubDate>
+      <UpdateDate>Fri, 11 Dec 2026 10:03:39 GMT</UpdateDate>
+      <itemID>917861</itemID>
+      <isPremium>N</isPremium>
+      <isVideo>False</isVideo>
+      <RelatedItemID1 />
+      <RelatedItemID2 />
+      <RelatedItemID3 />
+      <Author>BY BEN CASPIT</Author>
+      <Sponsored>False</Sponsored>
+      <Tags>Benjamin Netanyahu,Knesset,Gadi Eisenkot,coalition,prime minister</Tags>
+      <CategoryID>5</CategoryID>
+      <SocialTitle>How Gadi Eisenkot outplayed Netanyahu and took power</SocialTitle>
+    </item>
+    <item>
+      <title>Defense Minister Liberman holds first meeting with IDF chief Zamir following swearing-in</title>
+      <link>https://www.jpost.com/israel-news/defense-news/article-917850</link>
+      <description> &lt;img align='right' src='https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_1066,w_1600/750274' alt='Defense Minister Avigdor Liberman holds his first working meeting with IDF Chief of Staff Lt.-Gen. Eyal Zamir, December 11, 2026. (photo credit: Ariel Hermoni, Defense Ministry)' title='Defense Minister Avigdor Liberman holds his first working meeting with IDF Chief of Staff Lt.-Gen. Eyal Zamir, December 11, 2026. (photo credit: Ariel Hermoni, Defense Ministry)' /&gt;&lt;br /&gt;Newly sworn-in Defense Minister Avigdor Liberman holds first working meeting with IDF Chief of Staff Lt.-Gen. Eyal Zamir Friday morning. &lt;br /&gt; </description>
+      <Photographer>Ariel Hermoni, Defense Ministry</Photographer>
+      <pubDate>Fri, 11
