@@ -1,4 +1,4 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-11T11:01:03+00:00
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-11T11:01:41+00:00
 fast items logged: 101 (with a publish time: 101); main and feed B headlines compared: 19079
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
@@ -7,26 +7,22 @@ Most fast items are about things the mainstream feed never covers, so a low matc
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                     26 |            1    -44.3   -44.3   -44.3         0% |             6       47      66.7%
 jpost_front                 11 |            0        -       -       -         -% |             0        -         -%
-mehr_en                     24 |            3     -1.8    -1.8   335.5      33.3% |            13        0         0%
+mehr_en                     24 |            3     -1.8    -1.8   335.5      33.3% |             2   1941.8       100%
 trump_truth_archive         33 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           3 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         4 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 5 of 101, median lead -1.8 min, fast source first in 40.0%; feed B matched 20 of 101, median lead 0.0 min, first in 25.0%
+ALL SOURCES: main feed matched 5 of 101, median lead -1.8 min, fast source first in 40.0%; feed B matched 9 of 101, median lead 65.9 min, first in 77.8%
 
 Examples (newest 15 matched):
+  irna_en              2026-12-09T12:16 main=None feedB=65.9 | Iran slams US economic terrorism as crime against humanity || Iran slams US 'Economic Outcast' as economic terrorism
+  mehr_en              2026-12-09T15:45 main=-52.1 feedB=1941.8 | Sea mine explosion set tanker aflame in east of Hormuz || Shafaq News..Mine ignited oil tanker near Hormuz
+  irna_en              2026-12-09T16:46 main=-44.3 feedB=-48.3 | Two tankers explode during crude oil transfer east of Hormuz Strait || Iran says 2 oil tankers catch fire after explosions east of 
+  trump_truth_archive  2026-12-09T23:58 main=202.8 feedB=203.1 | We’re in the process of winning the war with Iran and the Democrats ar || U.S. cannot bring troops back home as Iran must not have a n
+  mehr_en              2026-12-10T05:44 main=335.5 feedB=None | Araghchi, Barzani discuss Iran-Kurdistan ties || Iran’s Araghchi Meets Kurdistan President Barzani to Discuss
   irna_en              2026-12-10T06:35 main=None feedB=47.0 | Araghchi reaffirms Iran’s support for a unified Iraq, urges dialogue t || Iran backs a unified Iraq: FM Araghchi
-  mehr_en              2026-12-10T07:22 main=None feedB=0.0 | Iran backs a unified Iraq: FM Araghchi || Iran backs a unified Iraq: FM Araghchi
-  mehr_en              2026-12-10T07:52 main=None feedB=0.0 | Grossi discusses Iran with top US energy official || Grossi discusses Iran with top US energy official
   irna_en              2026-12-10T09:56 main=None feedB=27.9 | Iran’s industry minister arrives in Moscow for Eurasian Economic Union || Iran's industry minister visits Moscow for EAEU meeting
-  mehr_en              2026-12-10T10:24 main=None feedB=0.0 | Iran’s industry minister visits Moscow for EAEU meeting || Iran's industry minister visits Moscow for EAEU meeting
   mehr_en              2026-12-10T11:50 main=-1.8 feedB=None | Hezbollah calls for protest amid Lebanese cabinet meeting || Iran-backed Hezbollah supporters block roads to prevent Leba
-  mehr_en              2026-12-10T13:11 main=None feedB=0.0 | Russia, Iran discuss protecting critical infrastructure || Russia, Iran discuss protecting critical infrastructure
   irna_en              2026-12-10T13:35 main=None feedB=72.0 | Insecurity, instability along borders a red line for Iran: Araghchi || Insecurity on borders Iran's red line: Araghchi
-  mehr_en              2026-12-10T14:47 main=None feedB=0.0 | Insecurity on borders Iran's red line: Araghchi || Insecurity on borders Iran's red line: Araghchi
-  mehr_en              2026-12-10T16:43 main=None feedB=0.0 | Iran, Tajikistan FMs discuss West Asia developments || Iran, Tajikistan FMs discuss West Asia developments
   irna_en              2026-12-10T16:55 main=None feedB=-12.2 | Iran, Tajikistan FMs discuss West Asia developments via phone || Iran, Tajikistan FMs discuss West Asia developments
-  mehr_en              2026-12-10T18:29 main=None feedB=0.0 | Iran seizes second U.S. REMUS 600 UUV || Iran seizes second U.S. REMUS 600 UUV
-  mehr_en              2026-12-11T07:01 main=None feedB=0.0 | Iran Army captures yet another MQM-170 drone over Hormuz || Iran Army captures yet another MQM-170 drone over Hormuz
-  mehr_en              2026-12-11T08:04 main=None feedB=0.0 | US economic war against Iran comes at a cost for Washington || US economic war against Iran comes at a cost for Washington
-  mehr_en              2026-12-11T08:30 main=None feedB=0.0 | Yet another tanker hits naval mine, catches fire in Hormuz || Yet another tanker hits naval mine, catches fire in Hormuz
+  mehr_en              2026-12-11T07:01 main=None feedB=114.7 | Iran Army captures yet another MQM-170 drone over Hormuz || Iran Shoots Down New US MQM-170 Drone over Strait of Hormuz 

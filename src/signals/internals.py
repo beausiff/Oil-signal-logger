@@ -169,16 +169,17 @@ def fetch_ice_cot(year: int, get: Callable = http_get) -> List[dict]:
 def collect(now: datetime, get: Callable = http_get) -> List[dict]:
     """Latest known value of each internal. Rows carry as_of (the time the value pertains to)."""
     rows: List[dict] = []
-    # Daily FRED: the newest observation that would already be published.
+    # Daily FRED: the newest observation that would already be published. Each series is fetched once.
+    start = (now - timedelta(days=20)).strftime("%Y-%m-%d")
+    fred: Dict[str, List[Tuple[datetime, float]]] = {}
     for series in FRED_SERIES:
-        pts = fetch_fred(series, (now - timedelta(days=20)).strftime("%Y-%m-%d"), get)
-        known = [(d, v) for d, v in pts if fred_known_at(d) <= now]
+        fred[series] = fetch_fred(series, start, get)
+        known = [(d, v) for d, v in fred[series] if fred_known_at(d) <= now]
         if known:
             d, v = known[-1]
             rows.append(common.row(now, f"fred:{series}", v, d, "fred", "daily, published next day"))
     # Spread from FRED: WTI minus Brent (spot), both published with the same lag.
-    wti = {d: v for d, v in fetch_fred("DCOILWTICO", (now - timedelta(days=10)).strftime("%Y-%m-%d"), get)}
-    brt = {d: v for d, v in fetch_fred("DCOILBRENTEU", (now - timedelta(days=10)).strftime("%Y-%m-%d"), get)}
+    wti, brt = dict(fred.get("DCOILWTICO", [])), dict(fred.get("DCOILBRENTEU", []))
     both = sorted(d for d in wti if d in brt and fred_known_at(d) <= now)
     if both:
         d = both[-1]

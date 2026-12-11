@@ -255,5 +255,6 @@ BASELINES (reference, not inputs)
     (exploratory surprise variant)
 
 NOT TESTABLE FOR NOVEMBER (no history exists; logging live from now): military aviation counts (ADS-B feeds serve the present only),
-EASA airspace bulletins, UKMTO and JWC advisories, fast primary source lead times. Their evidence has to be gathered live.
+EASA airspace bulletins, UKMTO and JWC advisories, fast primary source lead times (live measurement in backtest/edge_leadtime.txt, rewritten by each collector run).
+Their evidence has to be gathered live; the hourly collector (workflow edge_hourly) is doing that now.
 

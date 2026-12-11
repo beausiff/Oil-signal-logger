@@ -251,6 +251,9 @@ def test_lead_time_matching():
               "tokens": fastfeeds.significant_tokens("Araghchi reaffirms Iran support for Iraq")}]
     rec = fastfeeds.match_lead_times(items, heads)
     assert rec[0]["lead_min_main"] == 40.0 and rec[1]["lead_min_main"] is None and rec[0]["lead_min_feedB"] is None
+    # the same outlet republishing the story is not an independent confirmation
+    heads[0]["source"] = "IRNA English"
+    assert fastfeeds.match_lead_times(items, heads)[0]["lead_min_main"] is None
     s = fastfeeds.summarise_lead(rec, "lead_min_main")
     assert s["matched"] == 1 and s["median_min"] == 40.0 and s["fast_first_pct"] == 100.0
 

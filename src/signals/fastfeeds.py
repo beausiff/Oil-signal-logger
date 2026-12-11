@@ -1,7 +1,7 @@
 """Input 5: fast primary sources, and the measured lead time against the main news feed.
 
 Feeds (measured from GitHub Actions 2026-12-11), all public RSS, no key:
-  reachable   Jerusalem Post (breaking + front page), IRNA English, Mehr English, White House
+  reachable   Jerusalem Post front page (the breaking feed is stale since 2025), IRNA English, Mehr English, White House
               briefings and presidential actions, a public Truth Social archive of Trump's posts
               (trumpstruth.org/feed, third party, not official)
   blocked     Times of Israel (Cloudflare 403 captcha), CENTCOM (Akamai 403), Press TV (TLS
@@ -26,7 +26,7 @@ from . import common
 from .common import http_get, iso, parse_utc
 
 FEEDS = [
-    ("jpost_breaking", "https://www.jpost.com/rss/rssfeedsheadlines.aspx", True),
+    # jpost breaking-news feed (rssfeedsheadlines.aspx) is stale: its newest item was from June 2025, so it is not polled.
     ("jpost_front", "https://www.jpost.com/rss/rssfeedsfrontpage.aspx", True),
     ("irna_en", "https://en.irna.ir/rss", True),
     ("mehr_en", "https://en.mehrnews.com/rss", True),
@@ -140,10 +140,16 @@ def load_main_headlines(root: Path = common.ROOT) -> List[dict]:
             pub = parse_utc(r.get("published_utc"))
             if pub is None:
                 continue
-            out.append({"feed": label, "published": pub, "first_logged": parse_utc(r.get("run_utc")), "title": r.get("title", ""),
+            out.append({"feed": label, "published": pub, "first_logged": parse_utc(r.get("run_utc")), "title": r.get("title", ""), "source": r.get("source", ""),
                         "tokens": significant_tokens(r.get("title", ""))})
     out.sort(key=lambda h: h["published"])
     return out
+
+
+# Words that identify the same outlet inside a headline's `source`: a story carried by an aggregator that
+# simply republishes the fast source (feed B carries Mehr, IRNA and others) is not an independent confirmation.
+OWN_OUTLET = {"irna_en": ("irna", "islamic republic news"), "mehr_en": ("mehr",), "jpost_front": ("jerusalem post", "jpost"),
+              "whitehouse_briefings": ("white house",), "whitehouse_actions": ("white house",), "trump_truth_archive": ("truth social", "trump")}
 
 
 def match_lead_times(items: Sequence[dict], headlines: Sequence[dict], window_hours: float = 36.0) -> List[dict]:
@@ -162,6 +168,9 @@ def match_lead_times(items: Sequence[dict], headlines: Sequence[dict], window_ho
         best: Dict[str, dict] = {}
         for h in headlines[lo:hi]:
             if h["feed"] in best:
+                continue
+            own = OWN_OUTLET.get(it["source"], ())
+            if any(w in (h.get("source") or "").lower() for w in own):
                 continue
             if similar(toks, h["tokens"]):
                 best[h["feed"]] = h

@@ -41,7 +41,7 @@ SCHEMA_VERSION = 1
 
 # Allowed age (hours, measured from the value's as-of time) before an input counts as missing.
 MAX_AGE_HOURS = [("pm:", 3.0), ("mil:", 3.0), ("fast:", 3.0), ("oilprice:", 3.0), ("yf:", 96.0), ("fred:", 96.0),
-                 ("spread:", 96.0), ("cot:", 240.0), ("airspace:", 72.0), ("ship:", 72.0)]
+                 ("spread:", 96.0), ("cot:", 336.0), ("airspace:", 72.0), ("ship:", 72.0)]
 DEFAULT_MAX_AGE_HOURS = 24.0
 
 # Inputs that should always exist once the collector is running; absent = reported missing.
