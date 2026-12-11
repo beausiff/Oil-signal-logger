@@ -1,0 +1,40 @@
+name: usni_probe
+
+# One off: can GitHub Actions reach news.usni.org (the weekly Fleet and Marine Tracker)?
+# Manual only, in the one off queue (oil-pilot), at most 40 requests, no keys.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oil-pilot
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Probe
+        run: python -m scripts.usni_probe
+      - name: Commit the findings
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -e backtest/usni_probe.txt ] && git add backtest/usni_probe.txt
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "USNI reachability probe"
+            git pull --rebase -q origin main || true
+            git push
+          fi
