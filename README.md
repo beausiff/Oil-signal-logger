@@ -489,13 +489,13 @@ Brent over the next 24 hours, naming the event that drives the forecast.
 * **Columns** (appended at the END of `signals`): `score_b17`, `confidence_b17`, `direction_b17`,
   `horizon_b17`, `driver_event_b17`, `expected_timing_b17`, `reasoning_b17`, `scorer_b17_version`,
   `b17_notes` (counts, tokens and cost of the two calls, where the carrier data came from).
-* **Cost and failure**: two calls a run, about 2.6 cents an hour. Strictly fail soft (`anticipation.live_fields`
+* **Cost and failure**: two calls a run, about 2 to 3 cents an hour (the first live rows cost $0.0199 and $0.0185; the log grows, and the backtest, which showed the model every open event, cost 4.6 cents an hour once the log was full, so live shows only the nearest 10 events in the next 72 hours and 20 open events to the extraction call, `BOT17_NEAR_EVENTS_MAX` and `BOT17_OPEN_EVENTS_FOR_EXTRACTION`). Strictly fail soft (`anticipation.live_fields`
   never raises): any failure leaves the columns blank, which means Bot 17 sees no signal that hour, and
   the hourly run, Bot 1, the other bots and the OANDA mirror are untouched. Whole step budget
   `BOT17_BUDGET_SECONDS`; off switch `BOT17_ENABLED` in `src/config.py`.
 * **Rules** (`scripts/bot17.py`): enter at |score| of the bar with medium or high confidence; leave 2 hours
   after the catalyst time the forecast names, or at its horizon (24h default, 72h cap); the 3% trailing stop
-  and Friday close; no reversal exit; costs through `rules.trade_pnl`, roll layer on. The bar was chosen on
+  and Friday close; no reversal exit; costs through `rules.trade_pnl`, roll layer on. The bar (2) was chosen on
   the first half of the banked month only.
 * **Not part of the race.** Cohort 3 starts at its first logged forecast. It is shown on the leaderboard,
   its json, its tab and the race page, labelled as starting late, and compared only with "Bot 1 over the same
@@ -503,4 +503,4 @@ Brent over the next 24 hours, naming the event that drives the forecast.
   `BOTS`, `NEW_BOTS` or `ALL_BOTS`, never ranks against Bots 1 to 16, and has no luck p.
 * **Backtest** on the banked month: `backtest/bot17_30d_report.txt` (workflow `backtest_bot17`, one off queue
   `oil-pilot`, at most 2,200 model calls and USD 24, 200 USNI requests, zero new NewsAPI.ai requests).
-  One month is far too little to prove anything either way.
+  It stopped at the USD 24 spend cap after 505 of 712 hours (2 to 23 Nov). One month is far too little to prove anything either way.
