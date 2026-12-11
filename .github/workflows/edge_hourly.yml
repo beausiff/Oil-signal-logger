@@ -43,11 +43,15 @@ jobs:
           EDGE_MIN_GAP_MINUTES: ${{ github.event_name == 'workflow_dispatch' && '0' || '25' }}
         run: python -m src.signals.collect
 
+      - name: Lead time report (reads committed files, no network)
+        run: python -m scripts.edge_leadtime || true
+
       - name: Commit the log
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/edge
+          [ -e backtest/edge_leadtime.txt ] && git add backtest/edge_leadtime.txt
           if git diff --staged --quiet; then
             echo "no change"
           else

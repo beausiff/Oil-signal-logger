@@ -66,8 +66,10 @@ def build_features(grid: ev.Grid, rows: List[dict]):
     # prediction markets
     meta = {m["id"]: m for m in read_csv(common.EDGE_DIR / "markets.csv")}
     pts = {}
-    for fname in ("polymarket_hourly.csv", "kalshi_hourly.csv"):
-        pts.update(points_by_market(HIST / fname))
+    # Polymarket bucket timestamps may mark the start of the bucket: treat a point as known one bucket later (conservative).
+    for k, v in points_by_market(HIST / "polymarket_hourly.csv").items():
+        pts[k] = [(t + timedelta(hours=1), p) for t, p in v]
+    pts.update(points_by_market(HIST / "kalshi_hourly.csv"))
     pf, pn, skipped = ev.pm_features(pts, meta, grid)
     feats.update(pf)
     notes.update(pn)
