@@ -175,10 +175,10 @@ LIVE_DECISION_SCORER = "B"
 # carrier positions). Strictly fail soft: any failure leaves its columns blank, which means
 # Bot 17 sees no signal that hour. It never reads or changes scorer A, scorer B, Bot 1's
 # decision or the OANDA mirror, and it is never mirrored to OANDA.
-BOT17_ENABLED = False      # switched on after the smoke run of the prompts (see git log)
+BOT17_ENABLED = True
 # Same model and effort as the other scorers. The output cap is higher because the event
 # extraction can list several events and the low effort thinking tokens count against it.
 BOT17_MAX_TOKENS = 3000
-BOT17_CLIENT_TIMEOUT_SECONDS = 45.0
+BOT17_CLIENT_TIMEOUT_SECONDS = 30.0
 # The whole Bot 17 step is skipped after this long, so it cannot slow the hourly run.
 BOT17_BUDGET_SECONDS = 110

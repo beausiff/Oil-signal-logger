@@ -233,3 +233,9 @@ def test_open_events_for_the_extraction_prompt_carry_their_ids():
     log, _ = merged([], clean())
     assert "id=%s" % log[0].id in events.render_open_for_extraction(log, NOW)
     assert events.render_open_for_extraction([], NOW) == "(the log is empty)"
+
+
+def test_the_sheet_schema_matches_the_event_columns():
+    from src import sheets
+    assert sheets.SCHEMAS[sheets.BOT17_EVENTS] == events.COLUMNS
+    assert [c for c in events.COLUMNS if c.endswith("_utc")] == ["start_utc", "end_utc", "first_seen_utc", "last_seen_utc", "source_published_utc"]
