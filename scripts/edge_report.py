@@ -30,6 +30,7 @@ PRIMARY = {
     "Spreads (WTI-Brent, Brent curve)": ["wti_brent_fred_step", "brent_front_second_4h", "wti_brent_yahoo_4h"],
     "Surprise (room to run vs already priced)": ["room_4h", "priced_4h"],
     "Self grading (topic track record x score)": ["selfgrade_skill_x_score"],
+    "Shipping stress news counts (UKMTO, war risk, Hormuz attacks)": ["ship_news_total_d24"],
 }
 BASELINES = ["score_b_feed", "score_a_live", "momentum_prior4h", "momentum_prior24h"]
 
@@ -133,6 +134,29 @@ def build_features(grid: ev.Grid, rows: List[dict]):
     feats["brent_front_second_24h"] = ev.series_change_feature(s3, grid, 24, "diff", 30)
     notes["brent_front_second_24h"] = "exploratory: same over 24h"
 
+    # shipping stress news counts (Google News RSS, by day, from the history pull)
+    import bisect
+    ship = read_csv(HIST / "gnews_ship_items.csv")
+    by_q: Dict[str, List] = defaultdict(list)
+    for r in ship:
+        t = parse_utc(r["published_utc"])
+        if t is not None:
+            by_q[r["query"]].append(t)
+    for q in by_q:
+        by_q[q].sort()
+
+    def count(q, t, a, b):
+        ts = by_q[q]
+        return bisect.bisect_right(ts, t - timedelta(hours=a)) - bisect.bisect_right(ts, t - timedelta(hours=b))
+    total = []
+    for t in grid.times:
+        total.append(sum(count(q, t, 0, 24) - count(q, t, 24, 48) for q in by_q) if by_q else None)
+    feats["ship_news_total_d24"] = total
+    notes["ship_news_total_d24"] = "stories in the last 24h minus the 24h before, summed over 4 Google News searches (UKMTO, war risk, JWC, Hormuz attack); each day's search returns at most about 100 stories"
+    for q in by_q:
+        feats[f"ship_news_{q}_d24"] = [count(q, t, 0, 24) - count(q, t, 24, 48) for t in grid.times]
+        notes[f"ship_news_{q}_d24"] = f"exploratory: {q} searches only"
+
     # surprise
     tab = surprise.surprise_table(rows, grid.brent)
     by_t = {r["run_utc"]: r for r in tab}
@@ -155,6 +179,20 @@ def build_features(grid: ev.Grid, rows: List[dict]):
     feats["selfgrade_skill_x_score"] = sk
     notes["selfgrade_skill_x_score"] = "feed B score times the shrunk mean 24h edge of earlier graded calls on the same story types (graded before t only)"
     return feats, notes, extra
+
+
+SOURCE_NOTES = [
+    "SOURCES (measured from GitHub Actions on 2026-12-11; cost is free unless stated; full probe in backtest/edge_probe*.txt)",
+    "* Polymarket: gamma-api (current probability) and data-api v2 prices-history (hourly, 14 day windows). Public, no key. History obtained for the month.",
+    "* Kalshi: public trade-api v2 events, markets, hourly candlesticks. Public, no key. History obtained for the month where the market had trades.",
+    "* OVX: FRED OVXCLS daily (known next day) and Yahoo ^OVX hourly bars (about 4 bars a day). No key. Yahoo is unofficial and may break without notice.",
+    "* CFTC COT: publicreporting.cftc.gov disaggregated futures only (NYMEX Brent last day 06765T, WTI 067651) and ICE Futures Europe Brent (COTHist2026.csv). No key. Weekly, so about 5 reports in the month.",
+    "* WTI-Brent spread: FRED DCOILWTICO minus DCOILBRENTEU daily; Yahoo CL=F minus BZ=F hourly. Brent front vs second: Yahoo BZ=F minus BZG27.NYM (history), OilPriceAPI contract codes BRENT_FUTURES_2027_02/03 (live only, same key, 2 calls an hour, protected below 3,000 remaining).",
+    "* Tanker equities FRO DHT STNG TNK: Yahoo hourly bars, no key. No free tanker rate (BDTI/BCTI) was found; OilPriceAPI only has Baltic dry indices.",
+    "* ADS-B: adsb.lol /v2/mil free, no key, present only (no November history), thin Gulf coverage. airplanes.live needs a key (403). FAA NOTAM API needs a client id/secret (401): owner item.",
+    "* EASA CZIB listing: public HTML, scraped, present only. Safe Airspace has no usable open API. UKMTO and JWC are not machine readable without the site's own GraphQL key or a login; JMIC and CENTCOM answer 403.",
+    "* Fast sources reachable: JPost front page, IRNA English, Mehr English, White House (briefings, actions), trumpstruth.org archive of Trump posts (third party). Blocked: Times of Israel (Cloudflare), Tasnim (DNS), Press TV (TLS error), CENTCOM (403). JPost breaking feed is stale (items from 2025).",
+]
 
 
 def fmt(v, nd=3):
@@ -214,6 +252,7 @@ def render(grid, feats, notes, results, extra, rows) -> str:
           "  circular shift p again. A feature that only repeats the news or momentum loses its correlation here.",
           "* Self grading and surprise are built on the same score B series that is also the control, so they are tested on what they add.",
           ""]
+    L += SOURCE_NOTES + [""]
     L += ["EXTRA NOTES FROM THE DATA LOAD"] + ["* " + e for e in extra] + [""]
 
     # evidence ranking
@@ -289,6 +328,17 @@ def individual_section(results, notes):
     tested = [(k, r) for k in names for r in results[k] if r["p"] is not None]
     sig = [(k, r) for k, r in tested if r["p"] < 0.05]
     L.append(f"  {len(names)} market/horizon features, {len(tested)} tests; {len(sig)} with raw shift p below 0.05 (chance alone would give about {0.05 * len(tested):.1f}).")
+    bytheme: Dict[str, List] = defaultdict(list)
+    for k, r in tested:
+        th = notes.get(k, "").split("]")[0].lstrip("[") or "?"
+        bytheme[th].append(r)
+    L.append("  by theme (tests, raw p<0.05 count, of those with positive rho / negative rho):")
+    for th, rs in sorted(bytheme.items()):
+        sg = [r for r in rs if r["p"] < 0.05]
+        L.append(f"    {th:<18} tests={len(rs):>3} significant={len(sg):>2} (+{sum(1 for r in sg if r['rho'] > 0)} / -{sum(1 for r in sg if r['rho'] < 0)})")
+    L.append("  Caution: markets inside one theme (nine Israeli PM candidates, a ladder of ceasefire end dates) move together, so these tests are")
+    L.append("  far from independent, and a single event can drive many of them. Same signed hits inside a theme (see the counts) is what correlated")
+    L.append("  markets produce, so it does not make 8 hits into 8 confirmations. Roughly 8 independent clusters (themes) are in play, not 142 features.")
     for k, r in sorted(tested, key=lambda kr: kr[1]["p"])[:15]:
         L.append(f"  p={pfmt(r['p'])} rho={fmt(r['rho'])} next {r['horizon']}h partial p={pfmt(r['partial_p'])} n={r['n']}  {k}  {notes.get(k, '')}")
     L.append("")
