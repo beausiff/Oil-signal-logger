@@ -43,7 +43,7 @@ CACHE_PATH = os.path.join(BACKTEST, "bot17_30d_calls.jsonl")
 ROWS_OUT = os.path.join(BACKTEST, "bot17_30d_rows.csv")
 EVENTS_OUT = os.path.join(BACKTEST, "bot17_30d_events.csv")
 USNI_REQUESTS_PATH = os.path.join(BACKTEST, "usni_requests_used.txt")
-USNI_STATES_PATH = os.path.join(BACKTEST, "usni_weekly_states.json")
+USNI_STATES_PATH = os.path.join(BACKTEST, "usni_weekly_states.jsonl")
 REPORT_PATH = os.path.join(BACKTEST, "bot17_30d_report.txt")
 SCORER_B_CACHE = os.path.join(BACKTEST, "scorer_b_30d_scores_b1.jsonl")
 SCORER_B_REPORT = os.path.join(BACKTEST, "scorer_b_30d_report.txt")
@@ -109,20 +109,21 @@ def run_usni() -> int:
             page.published_utc[:16], len(state["carriers"]), ", ".join(state["centcom_carriers"]) or "none",
             ("; changes: " + "; ".join(state["changes"])) if state["changes"] else ""))
     with open(USNI_STATES_PATH, "w", encoding="utf-8") as fh:
-        json.dump({"fetched_utc": datetime.now(timezone.utc).isoformat(), "requests_used": counter.used,
-                   "states": states}, fh, indent=1, sort_keys=True, ensure_ascii=False)
-        fh.write("\n")
+        for state in states:
+            fh.write(json.dumps(state, sort_keys=True, ensure_ascii=False) + "\n")
     say("USNI: %d weekly pages saved, requests used %d of %d" % (len(states), counter.used, counter.cap))
     return 0
 
 
 def load_usni_states() -> Tuple[List[dict], int]:
+    """(weekly states, USNI requests used so far)."""
+    states = []
     try:
         with open(USNI_STATES_PATH, encoding="utf-8") as fh:
-            data = json.load(fh)
-        return list(data.get("states", [])), int(data.get("requests_used", 0))
+            states = [json.loads(line) for line in fh if line.strip()]
     except (OSError, ValueError):
-        return [], 0
+        states = []
+    return states, bf.RequestCounter(USNI_REQUESTS_PATH, MAX_USNI_REQUESTS, "USNI request").used
 
 
 # -------------------------------------------------------------- call cache ----

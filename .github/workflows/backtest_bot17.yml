@@ -71,7 +71,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in backtest/bot17_calls_used.txt backtest/bot17_30d_calls.jsonl backtest/bot17_30d_rows.csv \
                    backtest/bot17_30d_events.csv backtest/bot17_30d_report.txt backtest/usni_requests_used.txt \
-                   backtest/usni_weekly_states.json; do
+                   backtest/usni_weekly_states.jsonl; do
             [ -e "$f" ] && git add "$f"
           done
           if git diff --staged --quiet; then
