@@ -108,7 +108,12 @@ def parse_tracker(lines: Sequence[str]) -> dict:
         if m and "USS" not in line and not line.endswith("."):
             heading = m.group(1).strip()
             continue
-        caption = bool(_CAPTION.search(line))
+        # A sentence glued to the composition note ("... Arabian Sea. Strike Group 9 is composed of ...") keeps its first part.
+        line = re.split(r"\s+Strike Group \d+ is composed", line)[0].strip()
+        if not line:
+            continue
+        # Photo captions and the homeport line are only a fallback for a ship with no status sentence.
+        caption = bool(_CAPTION.search(line)) or "homeported" in line
         if _SKIP.search(line) and not _CVN.search(line) and not _CSG.search(line):
             continue
         found = []
@@ -123,8 +128,6 @@ def parse_tracker(lines: Sequence[str]) -> dict:
                 if hull:
                     found.append(hull)
                     break
-        if re.search(r"Strike Group \d+ is composed", line):
-            continue
         for hull in dict.fromkeys(found):
             toward = bool(_TOWARD.search(line)) and not _LEFT.search(line)
             # A ship that is heading somewhere is where the heading says it is now, not where it is going.

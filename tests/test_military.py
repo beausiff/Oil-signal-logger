@@ -23,6 +23,8 @@ PAGE = [
     "In the Indian Ocean",
     "Aircraft carrier USS Theodore Roosevelt (CVN-71) arrived Friday and departed Monday from Singapore and was operating in the Andaman Sea, according to ship spotters.",
     "Strike Group 9 is composed of Theodore Roosevelt, Carrier Air Wing (CVW) 11, Destroyer Squadron 23 and USS Chosin (CG-65).",
+    "Aircraft carrier USS Ronald Reagan (CVN-76) is operating in the Eastern Pacific. Strike Group 9 is composed of Ronald Reagan, CVW 2.",
+    "USS Ronald Reagan (CVN-76), homeported at Naval Base Kitsap, Wash.",
     "Amphibious assault ship USS Boxer (LHD-4) is operating in the Indian Ocean in the vicinity of the Laccadive Sea.",
     "In the Atlantic Ocean",
     "Aircraft carrier USS Nimitz (CVN-68) returned last Monday to Norfolk, Va., according to ship spotters.",
@@ -57,6 +59,11 @@ def test_photo_captions_and_composition_lines_are_not_status_sentences():
     gw = by_name(state)["George Washington"]
     assert "replenishment" not in gw["line"] and "operating in the Arabian Sea" in gw["line"]
     assert all("Strike Group 9 is composed" not in c["line"] for c in state["carriers"])
+
+
+def test_a_status_sentence_glued_to_the_composition_note_still_counts():
+    c = by_name(military.parse_tracker(PAGE))["Ronald Reagan"]
+    assert c["region"] == "Eastern Pacific" and "composed" not in c["line"] and "homeported" not in c["line"]
 
 
 def test_amphibious_ships_are_listed_with_their_region():
