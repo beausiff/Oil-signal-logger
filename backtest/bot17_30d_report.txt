@@ -2,14 +2,14 @@ BOT 17 ANTICIPATION ON THE BANKED MONTH
 ====================================================================================================
 
 WHAT THIS IS
-A rebuild of what Bot 17 would have forecast and done, hour by hour, over the 24 hours of the feed B backtest (2026-11-02T02:05 to 2026-11-03T01:05 UTC) (PARTIAL: 24 of 712 hours so far). It runs the live code (src/anticipation.run_step) with the banked NewsAPI.ai headlines (zero new NewsAPI.ai requests), the saved prices (roll layer applied, so the 30 Nov $4.82 contract jump is neither profit nor loss), scorer A's cached scores for the trend, and the weekly USNI Fleet and Marine Tracker pages published before each hour. At each hour the event log holds only items read from headlines indexed by then. Model claude-sonnet-5, effort low, the same as the other scorers (max tokens 3000 instead of 2000 because the event extraction lists several events and low effort thinking counts against the cap). It is not a record of anything that happened.
+A rebuild of what Bot 17 would have forecast and done, hour by hour, over the 505 hours of the feed B backtest (2026-11-02T02:05 to 2026-11-23T02:05 UTC) (PARTIAL: 505 of 712 hours so far). It runs the live code (src/anticipation.run_step) with the banked NewsAPI.ai headlines (zero new NewsAPI.ai requests), the saved prices (roll layer applied, so the 30 Nov $4.82 contract jump is neither profit nor loss), scorer A's cached scores for the trend, and the weekly USNI Fleet and Marine Tracker pages published before each hour. At each hour the event log holds only items read from headlines indexed by then. Model claude-sonnet-5, effort low, the same as the other scorers (max tokens 3000 instead of 2000 because the event extraction lists several events and low effort thinking counts against the cap). It is not a record of anything that happened.
 ONE MONTH, AND FEW TRADES, IS FAR TOO LITTLE TO PROVE ANYTHING. Nothing below is evidence that Bot 17 works or does not work.
 
 COST AND CAPS
-model calls (from the counter file): 96 of 2200; usage cost from the logged tokens: $1.23 of $24.00; USNI requests: 2 of 200; new NewsAPI.ai requests: 0
-answers cached (this prompt version): extraction 24 ok of 24, forecast 24 ok of 24; all versions together (two 24 hour smoke runs of earlier prompt wording are in the file): 96 answers.
-mean cost an hour for the two live calls, this prompt version: $0.0250 (the live target is under $0.03)
-hours with a forecast: 24 of 24
+model calls (from the counter file): 1085 of 2200; usage cost from the logged tokens: $24.02 of $24.00; USNI requests: 2 of 200; new NewsAPI.ai requests: 0
+answers cached (this prompt version): extraction 512 ok of 512, forecast 505 ok of 505; all versions together (two 24 hour smoke runs of earlier prompt wording are in the file): 1065 answers.
+mean cost an hour for the two live calls, this prompt version: $0.0457 (the live target is under $0.03)
+hours with a forecast: 505 of 505
 
 USNI POSITIONS (src/military.py, the weekly Fleet and Marine Tracker through news.usni.org's WordPress JSON API)
 weekly pages parsed: 7 (all published up to the end of the month; the hours before the first one see none). Every hour used only a page published before it.
@@ -22,57 +22,108 @@ weekly pages parsed: 7 (all published up to the end of the month; the hours befo
   2026-11-30T17:22  carriers listed 3, in CENTCOM: Theodore Roosevelt, George H.W. Bush
 
 1. SCORE DISTRIBUTION (Bot 17's -10 to +10 forecast)
-   mean -1.21  sd 0.82  min -3  max +1   hours with no forecast: 0
-   counts: -3:1  -2:7  -1:13  +0:2  +1:1
-   at or beyond +/-2:   8 hours (0 up, 8 down, 33.3% of hours)
-   at or beyond +/-3:   1 hours (0 up, 1 down, 4.2% of hours)
-   at or beyond +/-4:   0 hours (0 up, 0 down, 0.0% of hours)
-   at or beyond +/-5:   0 hours (0 up, 0 down, 0.0% of hours)
-   at or beyond +/-6:   0 hours (0 up, 0 down, 0.0% of hours)
-   symmetry: of the hours at +/-4 or beyond, 0 are positive and 0 negative; Brent fell over the month, so a long bias would show as almost all positive.
-   stated horizon: median 24h, 24h or less in 100% of forecasts
-   forecasts that name a dated driving event: 24 of 24 (100%); that name no driver: 0
+   mean +1.57  sd 2.01  min -3  max +6   hours with no forecast: 0
+   counts: -3:3  -2:44  -1:50  +0:35  +1:91  +2:123  +3:85  +4:38  +5:20  +6:16
+   at or beyond +/-2: 329 hours (282 up, 47 down, 65.1% of hours)
+   at or beyond +/-3: 162 hours (159 up, 3 down, 32.1% of hours)
+   at or beyond +/-4:  74 hours (74 up, 0 down, 14.7% of hours)
+   at or beyond +/-5:  36 hours (36 up, 0 down, 7.1% of hours)
+   at or beyond +/-6:  16 hours (16 up, 0 down, 3.2% of hours)
+   symmetry: of the hours at +/-4 or beyond, 74 are positive and 0 negative; Brent fell over the month, so a long bias would show as almost all positive.
+   stated horizon: median 24h, 24h or less in 99% of forecasts
+   forecasts that name a dated driving event: 442 of 505 (88%); that name no driver: 0
 
 2. THE RULES AND THE BAR (chosen on the FIRST half only, 2 to 16 Nov)
    Rules: enter at |score| of the bar or more with confidence medium or high (src.rules.decide); leave at the stated catalyst time plus 2 hours, or, if no future catalyst time is given, at the forecast's horizon (24h by default), never beyond 72h; the 3% trailing stop and Friday close of the locked rules; no reversal exit; costs through src.rules.trade_pnl; roll layer on. The +2 hour margin was fixed before any result was seen.
    Selection rule (fixed in advance): among bars 2, 3, 4, 5, 6 with at least 3 first half trades, the highest first half ending balance, ties to the higher bar; if none qualifies, bar 4.
    First half, every bar (start $100):
-     bar 2: $104.93, 0 trades, 0 winners
-     bar 3: $100.00, 0 trades, 0 winners
-     bar 4: $100.00, 0 trades, 0 winners
-     bar 5: $100.00, 0 trades, 0 winners
-     bar 6: $100.00, 0 trades, 0 winners
-   Chosen bar: 4 (no bar had 3 or more first half trades, so the default bar 4 is used).
+     bar 2: $102.88, 11 trades, 5 winners
+     bar 3: $97.91, 9 trades, 4 winners
+     bar 4: $98.26, 6 trades, 3 winners
+     bar 5: $97.99, 2 trades, 1 winners
+     bar 6: $100.25, 1 trades, 1 winners
+   Chosen bar: 2 (the highest first half ending balance among bars with 3 or more trades).
 
-3. IN SAMPLE (first half, 2 to 16 Nov, bar 4) AND OUT OF SAMPLE (second half, 17 Nov to 1 Dec, bar 4, started flat, never used for any choice)
-   FIRST HALF (in sample): 2026-11-02T02:05 to 2026-11-03T01:05, 24 hours
+3. IN SAMPLE (first half, 2 to 16 Nov, bar 2) AND OUT OF SAMPLE (second half, 17 Nov to 1 Dec, bar 2, started flat, never used for any choice)
+   FIRST HALF (in sample): 2026-11-02T02:05 to 2026-11-16T23:05, 358 hours
                                       $100 is now  trades winners
-   Bot 17 Anticipation (bar 4)           100.00       0       0
+   Bot 17 Anticipation (bar 2)           102.88      11       5
    Bot 1 rules on scorer A                99.74       1       0
    Bot 1 rules on scorer B (live)        100.68       1       1
-   Buy and hold (roll adjusted)           93.90       -       -
+   Buy and hold (roll adjusted)           82.47       -       -
 
-   WHOLE MONTH (for the record): 2026-11-02T02:05 to 2026-11-03T01:05, 24 hours
+   SECOND HALF (OUT OF SAMPLE): 2026-11-17T00:05 to 2026-11-23T02:05, 147 hours
                                       $100 is now  trades winners
-   Bot 17 Anticipation (bar 4)           100.00       0       0
+   Bot 17 Anticipation (bar 2)            98.99       4       2
+   Bot 1 rules on scorer A               100.00       0       0
+   Bot 1 rules on scorer B (live)        100.00       0       0
+   Buy and hold (roll adjusted)          100.20       -       -
+
+   WHOLE MONTH (for the record): 2026-11-02T02:05 to 2026-11-23T02:05, 505 hours
+                                      $100 is now  trades winners
+   Bot 17 Anticipation (bar 2)           101.84      15       7
    Bot 1 rules on scorer A                99.74       1       0
    Bot 1 rules on scorer B (live)        100.68       1       1
-   Buy and hold (roll adjusted)           93.90       -       -
+   Buy and hold (roll adjusted)           82.92       -       -
 
    Every bar on the second half, for transparency only (NOT used to choose anything; the bar above was fixed on the first half):
-     bar 2: $100.00, 0 trades, 0 winners
-     bar 3: $100.00, 0 trades, 0 winners
-     bar 4: $100.00, 0 trades, 0 winners
-     bar 5: $100.00, 0 trades, 0 winners
+     bar 2: $98.99, 4 trades, 2 winners
+     bar 3: $98.99, 4 trades, 2 winners
+     bar 4: $97.81, 3 trades, 0 winners
+     bar 5: $99.03, 1 trades, 0 winners
      bar 6: $100.00, 0 trades, 0 winners
 
 4. EVERY TRADE AT THE CHOSEN BAR, WITH THE DRIVER EVENT BOT 17 STATED AT ENTRY (whole month, one run from $100)
-   no trades
+   2026-11-02T15:05 SHORT in 110.05 (score -2) out 104.73 (2026-11-03T02:05, catalyst) +4.75% after costs, held 11.0h  [first half]
+      driver: Khamenei authorizes talks; diplomacy momentum already drove 6% drop, but Netanyahu strike risk offsets | stated time: 2026-11-03T00:00:00+00:00 | horizon 24h
+      reasoning: 6% drop already prices diplomacy progress; Khamenei authorization confirms trend but mostly priced. Netanyahu strike push and Hormuz 'ship incident' headline add residual uncertainty, limiting further downside.
+   2026-11-03T20:05 LONG  in 103.94 (score 4) out 103.83 (2026-11-04T08:05, catalyst) -0.17% after costs, held 12.0h  [first half]
+      driver: US sends more forces to Mideast; preparing possible post-midterm strike on Iran amid stalled talks | stated time: 2026-11-04T06:00:00+00:00 | horizon 24h
+      reasoning: Talks reportedly stalled, US reinforcing region, strike prep post-midterms; chemical weapons claim adds escalation risk premium not fully priced despite recent pullback.
+   2026-11-04T10:05 SHORT in 102.85 (score -3) out 100.96 (2026-11-04T14:05, catalyst) +1.79% after costs, held 4.0h  [first half]
+      driver: Trump downplays Iran strikes post-midterms; Iran grants Hormuz transit exemptions, de-escalation signals | stated time: 2026-11-04T12:00:00+00:00 | horizon 24h
+      reasoning: Price already fell sharply (-2.8% 24h) on de-escalation signals; new Hormuz exemptions and Trump downplaying strikes confirm trend but much is priced. Small continuation, not extension.
+   2026-11-06T08:05 LONG  in 99.35 (score 2) out 98.45 (2026-11-06T14:05, catalyst) -0.96% after costs, held 6.0h  [first half]
+      driver: Tanker mine strikes in Hormuz, Trump floats destroying Iran, satellite buildup near Iran bases | stated time: 2026-11-06T12:00:00+00:00 | horizon 24h
+      reasoning: Tanker mine incident is fresh Hormuz escalation risk, but price already up 24h; ongoing talks tracks (nuclear review, Abu Dhabi, Putin mediation) offset. Small upside bias only.
+   2026-11-09T06:05 SHORT in 97.13 (score -2) out 91.18 (2026-11-09T20:05, catalyst) +6.05% after costs, held 14.0h  [first half]
+      driver: Trump says new Iran strikes 'highly unlikely'; Qatar mediation meeting ongoing | stated time: 2026-11-09T18:00:00+00:00 | horizon 18h
+      reasoning: De-escalation rhetoric already pushed price down ~1.2% in past hour; move is largely priced. Qatar meeting outcome still pending but directionally consistent with drift lower, limited further downside without new catalyst.
+   2026-11-10T19:05 LONG  in 91.65 (score 4) out 92.38 (2026-11-11T07:05, horizon) +0.72% after costs, held 12.0h  [first half]
+      driver: Multiple tankers hit mines/fire in Strait of Hormuz, Houthi missile assault on Riyadh/pipeline | stated time: 2026-11-10T19:00:00+00:00 | horizon 12h
+      reasoning: Multiple tanker fires/mines in Hormuz plus Houthi pipeline attack are fresh physical escalation not yet priced after steep 3-day decline; overrides prior deal optimism short-term.
+   2026-11-11T14:05 LONG  in 92.75 (score 3) out 91.24 (2026-11-12T05:05, stop) -1.73% after costs, held 15.0h  [first half]
+      driver: Hormuz tanker attack plus Saudi output surge and Iran's hard nuclear stance ahead of Friday Swiss talks | stated time: 2026-11-13T00:00:00+00:00 | horizon 24h
+      reasoning: Fresh Hormuz tanker attack headline is new bullish risk, but offset by Saudi output surge (bearish) and already-priced +3.6% 24h rally. Deal track Friday still a ceiling on upside.
+   2026-11-12T06:05 SHORT in 91.74 (score -2) out 95.36 (2026-11-12T19:05, stop) -4.03% after costs, held 13.0h  [first half]
+      driver: Friday Vance-Ghalibaf Swiss deal signing anticipation vs Israeli war-prep rhetoric | stated time: 2026-11-13T00:00:00+00:00 | horizon 18h
+      reasoning: Price already down 7% in 3 days pricing peace-deal hopes; Iran rhetoric and Israeli prep are counterbalance but not new surprises. Mild continuation lower into Friday deal signing, limited further downside priced.
+   2026-11-12T21:05 LONG  in 96.11 (score 6) out 96.43 (2026-11-13T09:05, horizon) +0.25% after costs, held 12.0h  [first half]
+      driver: US strikes southern Iran near Hormuz, Iran missile attack on US ships, talks suspended | stated time: 2026-11-12T21:00:00+00:00 | horizon 12h
+      reasoning: Confirmed kinetic exchange near Hormuz plus Iran missile attack on US ships marks major escalation beyond prior rhetoric; this is a fresh shock, not yet fully priced despite recent rally.
+   2026-11-13T15:05 LONG  in 96.99 (score 4) out 96.02 (2026-11-13T21:05, friday) -1.14% after costs, held 6.0h  [first half]
+      driver: Iran strike on Bahrain radar, drones downed; Mossad pushes to resume war; Sunday Israeli cabinet | stated time: 2026-11-15T00:00:00+00:00 | horizon 24h
+      reasoning: Direct Iran-US military contact (radar strike claim, drones downed) is a fresh escalation beyond prior rhetoric, pushing toward Sunday's cabinet decision. IEA surplus caps upside but near-term risk skews higher.
+   2026-11-15T23:05 LONG  in 96.29 (score 5) out 94.19 (2026-11-16T14:05, catalyst) -2.26% after costs, held 15.0h  [first half]
+      driver: Fresh Hormuz mine/tanker incident, Houthi seizure of Red Sea strait, third carrier deployment, UBS $110 call | stated time: 2026-11-16T12:00:00+00:00 | horizon 24h
+      reasoning: New tanker mine strike and Houthi strait seizure add fresh physical escalation beyond prior rhetoric; price still flat despite carrier deploy, suggesting underpricing of tail risk.
+   2026-11-17T14:05 LONG  in 93.80 (score 3) out 92.63 (2026-11-18T14:05, horizon) -1.32% after costs, held 24.0h  [second half]
+      driver: Ongoing Hormuz tanker attacks, Iran drone intercept, Bahrain strike claims, dirty bomb threat escalation | stated time: 2026-11-17T14:05:00+00:00 | horizon 24h
+      reasoning: Price already rallied 2% off lows on escalation; fresh Hormuz tanker attack and drone intercept confirm real risk but much is priced after rebound. Modest further upside bias, not extending further strongly.
+   2026-11-19T00:05 LONG  in 91.62 (score 3) out 92.71 (2026-11-19T14:05, catalyst) +1.11% after costs, held 14.0h  [second half]
+      driver: Trump weighs new Iran strikes; fresh Hormuz tanker/mine attacks, Kuwait/Bahrain base strikes | stated time: 2026-11-19T12:00:00+00:00 | horizon 24h
+      reasoning: Fresh confirmed Hormuz mine attacks and base strikes plus Trump weighing retaliation outpace oversupply narrative, but price already fell hard 3d pricing much escalation; modest upside bias only.
+   2026-11-19T15:05 LONG  in 93.38 (score 4) out 92.40 (2026-11-20T02:05, catalyst) -1.15% after costs, held 11.0h  [second half]
+      driver: Houthi strike on Riyadh skyscraper; US weighs days-long Iran strike campaign over WMD claims | stated time: 2026-11-20T00:00:00+00:00 | horizon 24h
+      reasoning: Direct Houthi strike on Saudi capital plus US embassy threat warnings and escalating strike-campaign rhetoric add fresh escalation risk beyond already-priced Iran tension; price still below week highs, room to extend up.
+   2026-11-20T13:05 LONG  in 91.88 (score 3) out 92.27 (2026-11-20T20:05, catalyst) +0.37% after costs, held 7.0h  [second half]
+      driver: Houthi threats on Saudi ports, Hodeida evacuation call, Senate rejecting war-powers limits | stated time: 2026-11-20T18:00:00+00:00 | horizon 24h
+      reasoning: Fresh Houthi/Saudi escalation and confirmed Senate vote keeping strike option open add incremental risk; price already bounced off lows, limiting further upside, but new concrete threats not fully priced.
 
 5. DOES THE SCORE PREDICT THE NEXT MOVE? (market open rows with a fresh quote; circular shift test as in the live analysis and the scorer B report)
-  Bot 17    next 1h  move: n=12, too few to test
-  Bot 17    next 4h  move: n=9, too few to test
-  Bot 17    next 24h move: n=14, too few to test
+  Bot 17    next 1h  move: n=321  r=+0.008  circular shift p=0.906  indistinguishable from chance
+  Bot 17    next 4h  move: n=309  r=+0.125  circular shift p=0.093  indistinguishable from chance
+  Bot 17    next 24h move: n=268  r=+0.083  circular shift p=0.683  indistinguishable from chance
    Scorer A and scorer B on the same month, from backtest/scorer_b_30d_report.txt:
    A         next 1h  move: n=466  r=+0.018  circular shift p=0.795  indistinguishable from chance
    A         next 4h  move: n=448  r=+0.103  circular shift p=0.149  indistinguishable from chance
@@ -80,11 +131,11 @@ weekly pages parsed: 7 (all published up to the end of the month; the hours befo
    B         next 1h  move: n=466  r=+0.034  circular shift p=0.618  indistinguishable from chance
    B         next 4h  move: n=448  r=+0.120  circular shift p=0.098  indistinguishable from chance
    B         next 24h move: n=374  r=+0.063  circular shift p=0.729  indistinguishable from chance
-   Bot 17 after +4 or more: n=0 mean next 24h move n/a; after -4 or less: n=0 mean n/a
+   Bot 17 after +4 or more: n=19 mean next 24h move -2.17%; after -4 or less: n=0 mean n/a
    Several tests are run here; a lone p below 0.05 would not be a finding.
 
 6. NO LOOKAHEAD CHECK
-   events ever logged: 18
+   events ever logged: 390
    events whose source headline was published AFTER the hour the event was logged: 0
    events whose source headline was first indexed AFTER the hour the event was logged: 0
    events whose source title could not be found in the banked headlines: 0
@@ -96,40 +147,95 @@ weekly pages parsed: 7 (all published up to the end of the month; the hours befo
    Not controlled: data/opec_meetings.csv and data/recurring_events.csv are static files as committed today, applied at every hour (a weekly report and a meeting date are normally known in advance).
 
 7. THE EVENT LOG
-   events logged over the month: 18 (by status: occurred 11, open 7)
-   by category: talks 10, ultimatum 3, military 3, election 1, deadline 1
-   dated events: 18; median lead time from logging to the event window start: 0.0 hours; logged 24h or more ahead: 2
-   dated events (3 to 72 hours ahead when logged) with a stated direction and 4 hours of price after them: 4
-     Brent moved the stated way between logging and the event time in 2 of 4 (50%)
-     Brent moved the stated way in the 4 hours after the event time in 2 of 4 (50%)
+   events logged over the month: 390 (by status: cancelled 13, expired 27, occurred 136, open 214)
+   by category: ultimatum 151, talks 82, military 55, other 30, sanctions 28, summit 18, vote 11, deadline 9, opec 3, election 2, leadership 1
+   dated events: 379; median lead time from logging to the event window start: 0.0 hours; logged 24h or more ahead: 68
+   dated events (3 to 72 hours ahead when logged) with a stated direction and 4 hours of price after them: 31
+     Brent moved the stated way between logging and the event time in 14 of 31 (45%)
+     Brent moved the stated way in the 4 hours after the event time in 20 of 31 (65%)
      A coin flip would be about 50%. These counts are small and the events overlap, so this is a description, not a test.
 
    A sample of real extracted events (the first 12 logged, then every 6th, up to 36), with first seen time, window, direction, probability and source headline:
-   [ultimatum] first seen 2026-11-02T02:05Z | window 2026-11-02T20:05Z to 2026-11-10T23:59Z | occurred | Brent up | p=0.30 | Netanyahu pushes Trump for fresh Iran strikes after US midterm elections | source: Netanyahu pushes Donald Trump for fresh Iran strikes after US midterms: Report
-   [election] first seen 2026-11-02T02:05Z | window 2026-11-03T00:00Z to 2026-11-03T23:59Z | open | Brent unclear | p=0.90 | US midterm elections expected to influence oil market and policy decisions | source: Oil falls as Trump favours Iran diplomacy before midterm elections By Investing.com
-   [ultimatum] first seen 2026-11-02T02:05Z | window 2026-11-02T17:05Z to 2026-11-10T23:59Z | occurred | Brent up | p=0.40 | Trump warns of further US action against Iran if no nuclear/ceasefire deal reached | source: Trump warns of further action against Iran if no deal is reached
-   [talks] first seen 2026-11-02T03:05Z | window 2026-11-02T12:05Z to 2026-11-04T23:59Z | occurred | Brent down | p=0.30 | Qatar-mediated US-Iran talks continue aiming to end war and reopen Strait of Hormuz | source: UAE 'braced for worst' as Qatar mediates US-Iran talks to reopen Strait of Hormuz- Moneycontrol.com
-   [deadline] first seen 2026-11-02T04:05Z | window 2026-11-02T04:05Z to 2026-11-03T23:59Z | occurred | Brent up | p=0.50 | Kherson ceasefire expiry leaves residents bracing for renewed attacks | source: As Kherson's ceasefire ends, residents prepare for attacks and hold on to hope
-   [military] first seen 2026-11-02T06:05Z | window 2026-11-07T00:00Z to 2026-11-07T23:59Z | open | Brent down | p=0.50 | Unverified claim that US could carry out nuclear strike on Iran around November 7 | source: Claim! The US will carry out a nuclear attack on Iran on November 7
-   [talks] first seen 2026-11-02T06:05Z | window 2026-11-02T06:05Z to 2026-11-03T23:59Z | occurred | Brent unclear | p=0.50 | Iran's FM Araghchi holds high-profile talks in Ashgabat | source: Iran FM Araghchi arrives in Ashgabat for high-profile talks
-   [talks] first seen 2026-11-02T10:05Z | window 2026-11-02T10:05Z to 2026-11-09T23:59Z | open | Brent unclear | p=0.60 | China envoy to visit Iran, Saudi Arabia and Oman for regional diplomacy | source: China envoy to visit Iran, Saudi Arabia and Oman
-   [talks] first seen 2026-11-02T12:05Z | window 2026-11-02T12:05Z to 2026-11-09T23:59Z | open | Brent down | p=0.30 | Zelensky offers to halt strikes on Russian oil refineries for one month in exchange for Patriot missiles | source: Ukrainian President offers to halt strikes on Russian oil refineries for one month in exchange for Patriot mis
-   [ultimatum] first seen 2026-11-02T13:05Z | window 2026-11-02T13:05Z to 2026-11-04T23:59Z | occurred | Brent down | p=0.35 | Iran offers to reopen Strait of Hormuz within two days if US meets its demands | source: Iran Offers To Reopen Strait Of Hormuz In 2 Days If US Meets Its Demands: 'Everything Depends On Washington'
-   [talks] first seen 2026-11-02T13:05Z | window 2026-11-02T20:05Z to 2026-11-09T23:59Z | occurred | Brent down | p=0.60 | Draft proposal to end US-Iran war circulated after talks in Doha | source: Draft proposal to end U.S.-Iran war being circulated after talks in Doha, official says
-   [talks] first seen 2026-11-02T15:05Z | window 2026-11-02T15:05Z to 2026-11-09T23:59Z | occurred | Brent down | p=0.55 | Khamenei grants Iranian government authority to hold talks with US on ending the war | source: Iran's Khamenei Gives Government Powers to Hold Talks on War
-   [military] first seen 2026-11-02T18:05Z | window 2026-11-02T18:05Z to 2026-11-02T23:59Z | occurred | Brent up | p=0.60 | Ceasefire fighting resumes in Kherson region after longest truce of Ukraine war | source: Fighting returns to Kherson region after longest Ukraine war ceasefire
+   [ultimatum] first seen 2026-11-02T02:05:00+00:00 | window 2026-11-02T02:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up | p=0.30 | Trump warns of further US action against Iran if no nuclear/ceasefire deal reached | source: Trump warns of further action against Iran if no deal is reached
+   [election] first seen 2026-11-02T02:05:00+00:00 | window 2026-11-03T00:00:00+00:00 to 2026-11-03T23:59:00+00:00 | occurred | Brent unclear | p=0.90 | US midterm elections expected to influence oil market and policy decisions | source: Oil falls as Trump favours Iran diplomacy before midterm elections By Investing.com
+   [ultimatum] first seen 2026-11-02T02:05:00+00:00 | window 2026-11-03T00:00:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up | p=0.35 | Netanyahu pushes Trump for fresh Iran strikes after US midterm elections | source: Netanyahu pushes Donald Trump for fresh Iran strikes after US midterms: Report
+   [talks] first seen 2026-11-02T03:05:00+00:00 | window 2026-11-02T03:05:00+00:00 to 2026-11-09T23:59:00+00:00 | open | Brent down | p=0.60 | Qatar-mediated US-Iran talks continue aiming to end war and reopen Strait of Hormuz | source: UAE 'braced for worst' as Qatar mediates US-Iran talks to reopen Strait of Hormuz- Moneycontrol.com
+   [ultimatum] first seen 2026-11-02T04:05:00+00:00 | window 2026-11-02T04:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up | p=0.40 | Trump says US could strike Iran's remaining nuclear sites within 10 minutes if deal fails | source: Trump: US Can Hit Iran's Remaining Nuclear Sites Within 10 Minutes
+   [deadline] first seen 2026-11-02T04:05:00+00:00 | window 2026-11-02T04:05:00+00:00 to 2026-11-03T23:59:00+00:00 | expired | Brent up | p=0.50 | Kherson ceasefire expiry leaves residents bracing for renewed attacks | source: As Kherson's ceasefire ends, residents prepare for attacks and hold on to hope
+   [talks] first seen 2026-11-02T06:05:00+00:00 | window 2026-11-02T06:05:00+00:00 to 2026-11-03T23:59:00+00:00 | expired | Brent unclear | p=0.50 | Iran's FM Araghchi holds high-profile talks in Ashgabat | source: Iran FM Araghchi arrives in Ashgabat for high-profile talks
+   [military] first seen 2026-11-02T06:05:00+00:00 | window 2026-11-07T00:00:00+00:00 to 2026-11-07T23:59:00+00:00 | occurred | Brent up | p=0.10 | Unverified claim that US could carry out nuclear strike on Iran around November 7 | source: Claim! The US will carry out a nuclear attack on Iran on November 7
+   [talks] first seen 2026-11-02T07:05:00+00:00 | window 2026-11-02T07:05:00+00:00 to 2026-11-09T23:59:00+00:00 | open | Brent down | p=0.50 | Qatar-mediated US-Iran talks reported making progress toward deal | source: Iran says Qatar-mediated talks are making progress; European bourses set for a firmer open
+   [ultimatum] first seen 2026-11-02T07:05:00+00:00 | window 2026-11-02T17:05:00+00:00 to 2026-11-09T23:59:00+00:00 | occurred | Brent up | p=0.25 | Tucker Carlson claims Trump administration may launch nuclear strike on Iran in coming days | source: Tucker Carlson: Trump administration may launch nuclear strike on Iran in coming days
+   [ultimatum] first seen 2026-11-02T07:05:00+00:00 | window 2026-11-02T07:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up | p=0.40 | Trump vows quick end to Iran conflict 'one way or the other' soon | source: Trump vows quick end to Iran conflict 'one way or the other'; 'we'll put it away very soon'
+   [military] first seen 2026-11-02T08:05:00+00:00 | window 2026-11-02T08:05:00+00:00 to 2026-11-09T23:59:00+00:00 | occurred | Brent up | p=0.10 | Commentator claims Trump could launch nuclear strike on Iran within days | source: Trump could launch nuclear strike on Iran within days, commentator claims
+   [talks] first seen 2026-11-02T10:05:00+00:00 | window 2026-11-02T10:05:00+00:00 to 2026-11-04T23:59:00+00:00 | occurred | Brent down | p=0.40 | Iran offers two-day plan to reopen Strait of Hormuz amid ongoing talks | source: Iran offers to reopen Strait of Hormuz in 48 hours amid Trump's fresh strike threats: What are Tehran's four d
+   [talks] first seen 2026-11-02T17:05:00+00:00 | window 2026-11-03T18:05:00+00:00 to 2026-11-09T23:59:00+00:00 | occurred | Brent down | p=0.40 | US and Iran continue 'very intensive' indirect peace talks via mediators to avert war | source: US and Iran resume 'very intensive' peace talks on ending war -- as Trump threatens new strikes
+   [talks] first seen 2026-11-02T20:05:00+00:00 | window 2026-11-02T20:05:00+00:00 to 2026-11-09T23:59:00+00:00 | occurred | Brent down | p=0.60 | Iran confirms intensive talks with US amid war threat | source: Iran confirms intensive talks with US
+   [talks] first seen 2026-11-03T01:05:00+00:00 | window 2026-11-03T01:05:00+00:00 to 2026-11-09T23:59:00+00:00 | occurred | Brent down | p=0.50 | Iran's Khamenei authorizes government to hold talks on potential war with US | source: Iran's Khamenei gives government powers to hold talks on war
+   [talks] first seen 2026-11-03T14:05:00+00:00 | window 2026-11-03T14:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent down | p=0.40 | Melania Trump to host Russia-Ukraine ceasefire meeting amid new peace talks | source: Russia confirms new Ukraine peace talks as Melania Trump prepares to host ceasefire meeting
+   [ultimatum] first seen 2026-11-04T07:05:00+00:00 | window 2026-11-04T07:05:00+00:00 to 2026-11-10T23:59:00+00:00 | open | Brent up | p=0.30 | Iran declares 'total war' on US and Israel, threatening global oil, energy and military targets | source: Iran Declares 'Total War' On US & Israel; Tehran Threatens Global Oil, Energy And Military Targets
+   [ultimatum] first seen 2026-11-04T17:05:00+00:00 | window 2026-11-04T21:05:00+00:00 to 2026-11-11T23:59:00+00:00 | open | Brent up | p=0.30 | Iran warns it will respond beyond its own territory to any new attack on it | source: Iran to respond to any new attack beyond its origin
+   [military] first seen 2026-11-05T09:05:00+00:00 | window 2026-11-05T13:05:00+00:00 to 2026-11-12T23:59:00+00:00 | open | Brent up | p=0.50 | South Korea's Cheonghae Unit anti-piracy naval force operating area expanded toward Strait of Hormuz, per opposition criticism | source: Progressive opposition parties call expansion of the Cheonghae Unit area of operations "detour deployment to H
+   [ultimatum] first seen 2026-11-05T16:05:00+00:00 | window 2026-11-05T16:05:00+00:00 to 2026-11-12T23:59:00+00:00 | open | Brent up | p=0.20 | Iran threatens missile strikes on Italy and Germany | source: 'Europe Won't Be Spared': Iran Threatens Missile Strikes on Italy, Germany | Firstpost America
+   [ultimatum] first seen 2026-11-06T00:05:00+00:00 | window 2026-11-06T02:05:00+00:00 to 2026-11-12T23:59:00+00:00 | occurred | Brent up | p=0.40 | Trump threatens further destruction in Iran after midterm losses | source: Trump Threatens More Destruction In Iran After Midterm Rout: 'Maybe I'll Have To Destroy The Rest'
+   [talks] first seen 2026-11-06T10:05:00+00:00 | window 2026-11-09T04:05:00+00:00 to 2026-11-12T23:59:00+00:00 | occurred | Brent down | p=0.60 | Trump and Qatari Emir hold phone call discussing efforts to ease US-Iran tensions | source: Qatari Emir, Trump Discuss Efforts to Ease US-Iran Tensions in Phone Call - Al-Manar TV Lebanon
+   [military] first seen 2026-11-06T18:05:00+00:00 | window 2026-11-06T18:05:00+00:00 to 2026-11-13T23:59:00+00:00 | open | Brent up | p=0.50 | Syria deploys military personnel to Saudi Arabia as Houthi attacks intensify | source: Syria sends military personnel to Saudi Arabia as Houthi attacks intensify
+   [sanctions] first seen 2026-11-06T22:05:00+00:00 | window 2026-11-06T22:05:00+00:00 to 2026-11-06T23:59:00+00:00 | expired | Brent up | p=0.60 | US Treasury expands Iran sanctions, cutting off Canadian money firms over illicit transactions | source: US Treasury tightens Iran sanctions net, cuts off Canadian money firms over illicit transactions
+   [sanctions] first seen 2026-11-07T09:05:00+00:00 | window 2026-11-07T09:05:00+00:00 to 2026-11-14T23:59:00+00:00 | open | Brent up | p=0.30 | US offers up to $20 million reward for information on Iran's nuclear program, escalating pressure | source: US offers reward of up to $20 million, possible relocation for information on Iran nuclear program
+   [ultimatum] first seen 2026-11-07T15:05:00+00:00 | window 2026-11-07T15:05:00+00:00 to 2026-11-14T23:59:00+00:00 | open | Brent up | p=0.50 | Iran threatens wider missile response after US strikes on Qeshm Island amid Qatar peace push | source: US strikes Iran's Qeshm Island, Tehran threatens wider missile response amid Qatar peace push- Moneycontrol.co
+   [military] first seen 2026-11-07T19:05:00+00:00 | window 2026-11-07T19:05:00+00:00 to 2026-11-14T23:59:00+00:00 | open | Brent up | p=0.60 | US launches 'Iron Gate' operation expanding CENTCOM pressure to block Iran's land and Caspian supply routes | source: US Launches 'IRON GATE' To Block Iran's Land, Caspian Supply Routes; CENTCOM Expands Pressure
+   [ultimatum] first seen 2026-11-08T12:05:00+00:00 | window 2026-11-08T12:05:00+00:00 to 2026-11-15T23:59:00+00:00 | open | Brent up | p=0.30 | Israel's defence minister warns Hezbollah against joining any Iran-related attack, implying military response if it does | source: Israel Defence Minister says 'mission not complete' on Iran, warns Hezbollah against joining any attack- Money
+   [ultimatum] first seen 2026-11-08T20:05:00+00:00 | window 2026-11-08T20:05:00+00:00 to 2026-11-15T23:59:00+00:00 | occurred | Brent unclear | p=0.40 | Trump says fresh Iran strikes 'highly unlikely' only if Tehran signs a 'strong agreement' | source: 'They're a failing nation': Trump says fresh Iran strikes 'highly unlikely' if Tehran signs 'strong agreement'
+   [ultimatum] first seen 2026-11-09T01:05:00+00:00 | window 2026-11-09T01:05:00+00:00 to 2026-11-11T01:05:00+00:00 | occurred | Brent unclear | p=0.50 | Iran's FM Araghchi states a 2-day ultimatum proposal stands for ending the war with the US | source: Iran's FM Abbas Araghchi gives ultimatum to US on ending war: 'Our 2-day proposal stands'
+   [summit] first seen 2026-11-09T04:05:00+00:00 | window 2026-11-11T13:05:00+00:00 to 2026-11-16T23:59:00+00:00 | cancelled | Brent unclear | p=0.50 | Trump plans to meet China's Xi and Russia's Putin at China summit to discuss Iran war and denuclearisation | source: Trump seeks to meet Xi, Putin at China summit, discuss Iran war, denuclearisation
+   [talks] first seen 2026-11-09T10:05:00+00:00 | window 2026-11-09T10:05:00+00:00 to 2026-11-12T23:59:00+00:00 | occurred | Brent unclear | p=0.60 | Qatar's PM to meet Trump to discuss US-Iran negotiations | source: Qatar PM to meet Trump: What's the latest on US-Iran negotiations?
+   [talks] first seen 2026-11-09T18:05:00+00:00 | window 2026-11-13T00:00:00+00:00 to 2026-11-13T23:59:00+00:00 | expired | Brent down | p=0.40 | US VP Vance and Iran's Ghalibaf set to sign a US-Iran deal Friday at a Swiss resort | source: Vance, Ghalibaf to sign US-Iran deal Friday at Swiss mountaintop resort
+   [other] first seen 2026-11-09T23:05:00+00:00 | window 2026-11-09T23:05:00+00:00 to 2026-11-23T23:59:00+00:00 | open | Brent down | p=0.20 | Canada's Carney government considers lifting ban on offshore oil and gas exploration in Western Arctic | source: Althia Raj: Carney government considers lifting ban on offshore oil and gas exploration in the Western Arctic
+   [ultimatum] first seen 2026-11-10T05:05:00+00:00 | window 2026-11-10T05:05:00+00:00 to 2026-11-17T23:59:00+00:00 | open | Brent up | p=0.30 | Iran's Rezaei rejects US talks unless Tehran's seven conditions are accepted, implying no negotiations otherwise | source: "Fold Your Hand!" Iran's Rezaei Rejects US Talks, Demands Acceptance Of Tehran's Seven Conditions
 
    Setups of the 11 December kind (a vote or a leadership change visible in headlines before it): events in categories vote, election, leadership, ultimatum or deadline:
-   [ultimatum] first seen 2026-11-02T02:05Z | window 2026-11-02T20:05Z to 2026-11-10T23:59Z | occurred | Brent up p=0.30 | Netanyahu pushes Trump for fresh Iran strikes after US midterm elections
-   [election] first seen 2026-11-02T02:05Z | window 2026-11-03T00:00Z to 2026-11-03T23:59Z | open | Brent unclear p=0.90 | US midterm elections expected to influence oil market and policy decisions
-   [ultimatum] first seen 2026-11-02T02:05Z | window 2026-11-02T17:05Z to 2026-11-10T23:59Z | occurred | Brent up p=0.40 | Trump warns of further US action against Iran if no nuclear/ceasefire deal reached
-   [deadline] first seen 2026-11-02T04:05Z | window 2026-11-02T04:05Z to 2026-11-03T23:59Z | occurred | Brent up p=0.50 | Kherson ceasefire expiry leaves residents bracing for renewed attacks
-   [ultimatum] first seen 2026-11-02T13:05Z | window 2026-11-02T13:05Z to 2026-11-04T23:59Z | occurred | Brent down p=0.35 | Iran offers to reopen Strait of Hormuz within two days if US meets its demands
+   [ultimatum] first seen 2026-11-02T02:05:00+00:00 | window 2026-11-02T02:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up p=0.30 | Trump warns of further US action against Iran if no nuclear/ceasefire deal reached
+   [election] first seen 2026-11-02T02:05:00+00:00 | window 2026-11-03T00:00:00+00:00 to 2026-11-03T23:59:00+00:00 | occurred | Brent unclear p=0.90 | US midterm elections expected to influence oil market and policy decisions
+   [ultimatum] first seen 2026-11-02T02:05:00+00:00 | window 2026-11-03T00:00:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up p=0.35 | Netanyahu pushes Trump for fresh Iran strikes after US midterm elections
+   [ultimatum] first seen 2026-11-02T04:05:00+00:00 | window 2026-11-02T04:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up p=0.40 | Trump says US could strike Iran's remaining nuclear sites within 10 minutes if deal fails
+   [deadline] first seen 2026-11-02T04:05:00+00:00 | window 2026-11-02T04:05:00+00:00 to 2026-11-03T23:59:00+00:00 | expired | Brent up p=0.50 | Kherson ceasefire expiry leaves residents bracing for renewed attacks
+   [ultimatum] first seen 2026-11-02T07:05:00+00:00 | window 2026-11-02T17:05:00+00:00 to 2026-11-09T23:59:00+00:00 | occurred | Brent up p=0.25 | Tucker Carlson claims Trump administration may launch nuclear strike on Iran in coming days
+   [ultimatum] first seen 2026-11-02T07:05:00+00:00 | window 2026-11-02T07:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up p=0.40 | Trump vows quick end to Iran conflict 'one way or the other' soon
+   [ultimatum] first seen 2026-11-02T11:05:00+00:00 | window 2026-11-02T13:05:00+00:00 to 2026-11-04T23:59:00+00:00 | occurred | Brent up p=0.60 | Iran states Strait of Hormuz could reopen within two days if US lifts blockade and meets demands
+   [ultimatum] first seen 2026-11-02T17:05:00+00:00 | window 2026-11-02T17:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up p=0.40 | Trump threatens new strikes on Iran even as peace talks continue
+   [ultimatum] first seen 2026-11-02T20:05:00+00:00 | window 2026-11-03T09:05:00+00:00 to 2026-11-10T23:59:00+00:00 | open | Brent up p=0.40 | Iran threatens to strike US bases in Europe if Trump orders new strikes on Iran
+   [ultimatum] first seen 2026-11-02T22:05:00+00:00 | window 2026-11-03T00:00:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent down p=0.50 | Trump says decision on striking Iran will come after US midterm elections
+   [ultimatum] first seen 2026-11-03T02:05:00+00:00 | window 2026-11-03T02:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up p=0.35 | US Embassy warns of potential Houthi attacks and airport disruptions in Saudi Arabia
+   [ultimatum] first seen 2026-11-03T05:05:00+00:00 | window 2026-11-03T05:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up p=0.30 | Iran warns its response to any renewed US/Israeli strikes could extend beyond the region
+   [ultimatum] first seen 2026-11-03T10:05:00+00:00 | window 2026-11-03T18:05:00+00:00 to 2026-11-10T23:59:00+00:00 | occurred | Brent up p=0.50 | Iran vows military response 'without geographical limits' and outlines five conditions for regional security
+   [ultimatum] first seen 2026-11-03T21:05:00+00:00 | window 2026-11-04T04:05:00+00:00 to 2026-11-10T23:59:00+00:00 | open | Brent up p=0.30 | Israel warns US and Gulf allies Iran may use chemical weapons against adversaries
+   [election] first seen 2026-11-04T03:05:00+00:00 | window 2026-11-04T03:05:00+00:00 to 2026-11-04T23:59:00+00:00 | occurred | Brent unclear p=0.90 | US midterm election results awaited, could shift oil market sentiment
+   [ultimatum] first seen 2026-11-04T07:05:00+00:00 | window 2026-11-04T07:05:00+00:00 to 2026-11-10T23:59:00+00:00 | open | Brent up p=0.30 | Iran declares 'total war' on US and Israel, threatening global oil, energy and military targets
+   [ultimatum] first seen 2026-11-04T11:05:00+00:00 | window 2026-11-04T11:05:00+00:00 to 2026-11-11T23:59:00+00:00 | occurred | Brent up p=0.30 | Trump threatens Iran with a 'heavy hit' after Democrats win Congress control
+   [ultimatum] first seen 2026-11-04T11:05:00+00:00 | window 2026-11-04T11:05:00+00:00 to 2026-11-11T23:59:00+00:00 | open | Brent up p=0.30 | Iran's IRGC adviser threatens to target enemy leaders if Iranian commanders are attacked
+   [vote] first seen 2026-11-04T15:05:00+00:00 | window 2026-11-04T15:05:00+00:00 to 2026-11-07T23:59:00+00:00 | occurred | Brent unclear p=0.60 | Turkey's parliament set to vote on ratifying defense pact with Saudi Arabia and Pakistan amid Houthi attacks
+   [ultimatum] first seen 2026-11-04T17:05:00+00:00 | window 2026-11-04T21:05:00+00:00 to 2026-11-11T23:59:00+00:00 | open | Brent up p=0.30 | Iran warns it will respond beyond its own territory to any new attack on it
+   [ultimatum] first seen 2026-11-05T09:05:00+00:00 | window 2026-11-06T19:05:00+00:00 to 2026-11-13T23:59:00+00:00 | occurred | Brent unclear p=0.20 | Rep. Thomas Massie issues ultimatum to Defense Secretary Hegseth amid Republican blame over Iran war losses
+   [ultimatum] first seen 2026-11-05T10:05:00+00:00 | window 2026-11-05T10:05:00+00:00 to 2026-11-12T23:59:00+00:00 | open | Brent up p=0.30 | Houthis demand $51 billion from Saudi Arabia to halt attacks, implying continued attacks if unpaid
+   [vote] first seen 2026-11-05T15:05:00+00:00 | window 2026-11-09T13:05:00+00:00 to 2026-11-12T23:59:00+00:00 | expired | Brent up p=0.50 | South Korea National Assembly to vote on consent motion for deploying Cheonghae Unit toward Strait of Hormuz
+   [ultimatum] first seen 2026-11-05T16:05:00+00:00 | window 2026-11-05T16:05:00+00:00 to 2026-11-12T23:59:00+00:00 | open | Brent up p=0.20 | Iran threatens missile strikes on Italy and Germany
+   [ultimatum] first seen 2026-11-06T00:05:00+00:00 | window 2026-11-06T02:05:00+00:00 to 2026-11-12T23:59:00+00:00 | occurred | Brent up p=0.40 | Trump threatens further destruction in Iran after midterm losses
+   [vote] first seen 2026-11-06T04:05:00+00:00 | window 2026-11-09T00:00:00+00:00 to 2026-11-15T23:59:00+00:00 | occurred | Brent up p=0.40 | US House to hold impeachment vote on Defense Secretary Hegseth over Iran war
+   [ultimatum] first seen 2026-11-06T08:05:00+00:00 | window 2026-11-06T08:05:00+00:00 to 2026-11-13T23:59:00+00:00 | occurred | Brent up p=0.30 | Trump floats possibility of 300% tariffs and destroying 'rest of' Iran after midterms
+   [ultimatum] first seen 2026-11-06T14:05:00+00:00 | window 2026-11-06T14:05:00+00:00 to 2026-11-13T23:59:00+00:00 | cancelled | Brent up p=0.30 | Iran says US must take concrete steps before any new diplomatic talks resume
+   [ultimatum] first seen 2026-11-06T14:05:00+00:00 | window 2026-11-06T14:05:00+00:00 to 2026-11-13T23:59:00+00:00 | occurred | Brent up p=0.50 | Trump says US is 'locked and loaded' for renewed strikes against Iran
 
-   Carrier and deployment items read from headlines (the fallback source, always on): 3
-   first seen 2026-11-02T06:05Z | 2026-11-07T00:00Z | Brent down | Unverified claim that US could carry out nuclear strike on Iran around November 7
-   first seen 2026-11-02T18:05Z | 2026-11-02T18:05Z | Brent up | Ceasefire fighting resumes in Kherson region after longest truce of Ukraine war
-   first seen 2026-11-02T23:05Z | 2026-11-04T00:00Z | Brent up | Netanyahu reportedly pressing Trump to attack Iran after US midterm elections conclude
+   Carrier and deployment items read from headlines (the fallback source, always on): 55
+   first seen 2026-11-02T06:05:00+00:00 | 2026-11-07T00:00:00+00:00 | Brent up | Unverified claim that US could carry out nuclear strike on Iran around November 7
+   first seen 2026-11-02T08:05:00+00:00 | 2026-11-02T08:05:00+00:00 | Brent up | Commentator claims Trump could launch nuclear strike on Iran within days
+   first seen 2026-11-02T18:05:00+00:00 | 2026-11-02T18:05:00+00:00 | Brent up | Ceasefire fighting resumes in Kherson region after longest truce of Ukraine war
+   first seen 2026-11-02T23:05:00+00:00 | 2026-11-04T00:00:00+00:00 | Brent up | Netanyahu reportedly pressing Trump to attack Iran after US midterm elections conclude
+   first seen 2026-11-03T20:05:00+00:00 | 2026-11-04T00:00:00+00:00 | Brent up | US reportedly preparing for possible strike on Iran shortly after midterm elections conclude
+   first seen 2026-11-03T20:05:00+00:00 | 2026-11-03T20:05:00+00:00 | Brent up | US sends additional military forces to the Middle East as US-Iran talks reportedly stall
+   first seen 2026-11-03T21:05:00+00:00 | ? | Brent up | Projectile attack reported on tanker off Oman via UKMTO
+   first seen 2026-11-05T01:05:00+00:00 | 2026-11-05T01:05:00+00:00 | Brent up | South Korea to expand anti-piracy naval mission closer to Strait of Hormuz, sending more assets
+   first seen 2026-11-05T03:05:00+00:00 | 2026-11-05T03:05:00+00:00 | Brent down | South Korea to deploy a military mission and expand anti-piracy naval operations near the Strait of Hormuz
+   first seen 2026-11-05T05:05:00+00:00 | 2026-11-05T05:05:00+00:00 | Brent down | South Korea to expand naval operations closer to the Strait of Hormuz to help keep it open
 
 PROMPTS AS RUN (sha256 label b17v1:0435f2a8c0d1)
 
