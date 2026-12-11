@@ -1,10 +1,10 @@
 {
  "benchmark": {
-  "balance_now": 99.3392,
+  "balance_now": 98.6442,
   "first_price": 87.77,
-  "last_price": 87.19,
-  "pct": -0.6608,
-  "usd": -0.58
+  "last_price": 86.58,
+  "pct": -1.3558,
+  "usd": -1.19
  },
  "bots": [
   {
@@ -73,7 +73,7 @@
   },
   {
    "balance": 102.0817,
-   "balance_now": 95.633,
+   "balance_now": 94.9627,
    "cohort": 1,
    "key": "calendar",
    "label": "Bot 5: Calendar only",
@@ -83,7 +83,7 @@
     "entry_price": 92.91,
     "entry_utc": "2026-12-07T06:05:36.174814+00:00",
     "side": "long",
-    "unrealised_usd": -5.8693
+    "unrealised_usd": -6.4793
    },
    "scorer": "A",
    "total_pct": 2.0872,
@@ -111,11 +111,11 @@
  ],
  "cohort2": {
   "benchmark": {
-   "balance_now": 99.0008,
+   "balance_now": 98.3082,
    "first_price": 88.07,
-   "last_price": 87.19,
-   "pct": -0.9992,
-   "usd": -0.88
+   "last_price": 86.58,
+   "pct": -1.6918,
+   "usd": -1.49
   },
   "bots": [
    {
@@ -304,7 +304,7 @@
    },
    {
     "balance": 95.7876,
-    "balance_now": 99.5009,
+    "balance_now": 100.1441,
     "blocked_entries": {},
     "cohort": 2,
     "key": "trend_only",
@@ -317,7 +317,7 @@
      "entry_price": 90.86,
      "entry_utc": "2026-12-06T23:05:34.473720+00:00",
      "side": "short",
-     "unrealised_usd": 3.5223
+     "unrealised_usd": 4.1323
     },
     "scorer": "A",
     "state": "running",
@@ -350,13 +350,13 @@
    "winners": 0,
    "worst_usd": -2.9334
   },
-  "rows": 376,
+  "rows": 377,
   "start_utc": "2026-11-25T14:05:36.903684+00:00",
   "started": true,
   "state": "running"
  },
- "generated_utc": "2026-12-11T07:05:38.516220+00:00",
- "race_rows": 451,
+ "generated_utc": "2026-12-11T08:05:37.273591+00:00",
+ "race_rows": 452,
  "race_start": "2026-11-22T10:17:37.658952+00:00",
  "scorer_b_switch_utc": "2026-12-02T15:05:38.107302+00:00",
  "started": true
