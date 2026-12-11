@@ -8,7 +8,7 @@ import csv
 import sys
 import time
 import traceback
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
@@ -33,9 +33,21 @@ def steps(now: datetime, get: Callable) -> List[tuple]:
             ("fastfeeds", lambda: fastfeeds.collect(now, get))]
 
 
+def last_run_time(root: Optional[Path] = None) -> Optional[datetime]:
+    path = (Path(root) if root else common.EDGE_DIR) / "collector_status.csv"
+    stamps = [common.parse_utc(r.get("ts_utc")) for r in common.read_csv(path)]
+    stamps = [t for t in stamps if t]
+    return max(stamps) if stamps else None
+
+
 def run(now: Optional[datetime] = None, root: Optional[Path] = None, get: Callable = http_get,
-        only: Optional[List[str]] = None) -> Dict[str, dict]:
+        only: Optional[List[str]] = None, min_gap_minutes: float = 0.0) -> Dict[str, dict]:
+    """One collection pass. `min_gap_minutes` skips the whole pass when the previous one was more recent
+    (the workflow runs after `hourly` and on its own cron; two triggers close together log once)."""
     now = now or datetime.now(timezone.utc)
+    last = last_run_time(root)
+    if min_gap_minutes and last is not None and (now - last) < timedelta(minutes=min_gap_minutes):
+        return {"skipped": {"rows": 0, "error": f"previous pass at {common.iso(last)} is under {min_gap_minutes:g} minutes old"}}
     started = time.monotonic()
     summary: Dict[str, dict] = {}
     status_rows = []
@@ -84,7 +96,12 @@ def update_selfgrade() -> int:
 
 
 def main() -> int:
-    summary = run()
+    import os
+    try:
+        gap = float(os.environ.get("EDGE_MIN_GAP_MINUTES", "25"))
+    except ValueError:
+        gap = 25.0
+    summary = run(min_gap_minutes=gap)
     for name, s in summary.items():
         print(f"{name}: rows={s['rows']} {s['error']}")
     return 0

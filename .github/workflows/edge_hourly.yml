@@ -1,0 +1,59 @@
+name: edge_hourly
+
+# Bot 18 "Edge" collector: appends the leading indicator inputs (prediction markets, OVX, tanker stocks,
+# COT, ADS-B military counts, EASA airspace bulletins, shipping news counts, fast primary source RSS) to
+# data/edge/live_YYYY-MM.csv. Fully isolated from the hourly run: it starts AFTER an hourly run has finished
+# (and on its own cron as a backstop), has its own concurrency group, never fails (src/signals/collect.py
+# always exits 0), reads the OilPriceAPI key only to make two light calls and stops using it when fewer than
+# 3,000 monthly calls remain. It writes only under data/edge/.
+on:
+  workflow_run:
+    workflows: ["hourly"]
+    types: [completed]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oil-edge
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect
+        env:
+          OILPRICE_API_KEY: ${{ secrets.OILTRACKER }}
+          EDGE_MIN_GAP_MINUTES: ${{ github.event_name == 'workflow_dispatch' && '0' || '25' }}
+        run: python -m src.signals.collect
+
+      - name: Commit the log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/edge
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "Edge hourly log $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3 4; do
+              git pull --rebase -q origin main && git push && break
+              sleep 4
+            done
+          fi
