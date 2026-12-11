@@ -46,7 +46,7 @@ def test_a_good_item_is_cleaned():
     c = clean()
     assert c["kind"] == "event" and c["category"] == "vote" and c["direction"] == "down"
     assert c["start"] == datetime(2026, 12, 10, 15, tzinfo=UTC) and c["probability"] == 0.8
-    assert c["source_published_utc"] == "2026-12-09T11:50Z"
+    assert c["source_published_utc"] == "2026-12-09T11:50:00+00:00"
 
 
 def test_an_item_without_a_matching_source_headline_is_dropped():
@@ -94,7 +94,7 @@ def test_a_new_event_is_added_with_a_stable_id_and_first_seen():
     log, counts = merged([], clean())
     assert counts["added"] == 1 and len(log) == 1
     ev = log[0]
-    assert ev.id.startswith("E") and ev.status == "open" and ev.first_seen_utc == "2026-12-09T12:05Z"
+    assert ev.id.startswith("E") and ev.status == "open" and ev.first_seen_utc == "2026-12-09T12:05:00+00:00"
     assert ev.source_headline == "House to vote on war powers Thursday"
 
 
@@ -104,7 +104,7 @@ def test_a_repeat_is_merged_not_duplicated_and_keeps_first_seen():
     again = clean(event="House war powers resolution vote set for Thursday", probability=0.9)
     log2, counts = events.merge(log, [again], [], later)
     assert len(log2) == 1 and counts["merged"] == 1
-    assert log2[0].first_seen_utc == "2026-12-09T12:05Z" and log2[0].last_seen_utc == "2026-12-09T15:05Z"
+    assert log2[0].first_seen_utc == "2026-12-09T12:05:00+00:00" and log2[0].last_seen_utc == "2026-12-09T15:05:00+00:00"
     assert log2[0].mentions == 2 and log2[0].probability == 0.9
 
 
@@ -125,7 +125,7 @@ def test_existing_id_is_trusted_even_when_the_words_differ():
 def test_a_narrower_window_replaces_a_wider_one():
     log, _ = merged([], clean(start_utc="2026-12-10T00:00:00Z", end_utc="2026-12-10T23:59:00Z"))
     log2, _ = merged(log, clean(start_utc="2026-12-10T15:00:00Z", end_utc="2026-12-10T16:00:00Z"))
-    assert log2[0].start_utc == "2026-12-10T15:00Z" and log2[0].end_utc == "2026-12-10T16:00Z"
+    assert log2[0].start_utc == "2026-12-10T15:00:00+00:00" and log2[0].end_utc == "2026-12-10T16:00:00+00:00"
 
 
 def test_updates_close_postpone_and_ignore_unknown_ids():
@@ -133,7 +133,7 @@ def test_updates_close_postpone_and_ignore_unknown_ids():
     eid = log[0].id
     postponed = events.check_update({"id": eid, "status": "postponed", "new_start_utc": "2026-12-12T15:00:00Z"}, NOW)
     log2, c = events.merge(log, [], [postponed], NOW)
-    assert log2[0].start_utc == "2026-12-12T15:00Z" and log2[0].status == "open" and c["updated"] == 1
+    assert log2[0].start_utc == "2026-12-12T15:00:00+00:00" and log2[0].status == "open" and c["updated"] == 1
     done = events.check_update({"id": eid, "status": "occurred"}, NOW)
     log3, _ = events.merge(log2, [], [done], NOW)
     assert log3[0].status == "occurred"
@@ -160,8 +160,8 @@ def test_an_undated_event_lives_a_week():
 def test_the_log_is_capped():
     big = []
     for i in range(events.MAX_OPEN_EVENTS + 10):
-        big.append(Event(id="E%04d" % i, kind="event", category="other", text="event %d" % i, start_utc="2026-12-20T00:00Z",
-                         end_utc="2026-12-20T23:00Z", timing_text="", direction="up", probability=0.5, status="open",
+        big.append(Event(id="E%04d" % i, kind="event", category="other", text="event %d" % i, start_utc="2026-12-20T00:00:00+00:00",
+                         end_utc="2026-12-20T23:00:00+00:00", timing_text="", direction="up", probability=0.5, status="open",
                          first_seen_utc="2026-12-09T12:%02dZ" % (i % 60), last_seen_utc="2026-12-09T12:%02dZ" % (i % 60),
                          source_headline="h", source_published_utc=""))
     assert sum(1 for e in events.expire(big, NOW) if e.status == "open") == events.MAX_OPEN_EVENTS
@@ -188,15 +188,15 @@ def test_garbage_rows_are_skipped_on_load():
 def test_the_weekly_eia_time_follows_new_york_daylight_saving():
     winter = events.calendar_events(datetime(2026, 12, 9, 8, 0, tzinfo=UTC), days_ahead=1, days_back=0)
     eia = [e for e in winter if e.text.startswith("EIA")]
-    assert eia[0].start_utc == "2026-12-09T15:30Z"                 # 10:30 EST
+    assert eia[0].start_utc == "2026-12-09T15:30:00+00:00"                 # 10:30 EST
     summer = events.calendar_events(datetime(2026, 7, 8, 8, 0, tzinfo=UTC), days_ahead=1, days_back=0)
-    assert [e for e in summer if e.text.startswith("EIA")][0].start_utc == "2026-07-08T14:30Z"   # 10:30 EDT
+    assert [e for e in summer if e.text.startswith("EIA")][0].start_utc == "2026-07-08T14:30:00+00:00"   # 10:30 EDT
 
 
 def test_opec_dates_come_from_the_committed_file():
     from datetime import date
     got = events.calendar_events(datetime(2026, 11, 27, tzinfo=UTC), days_ahead=5, recurring=[], opec=[(date(2026, 11, 29), "OPEC+ ministerial")])
-    assert [e.start_utc for e in got] == ["2026-11-29T00:00Z"] and got[0].category == "opec"
+    assert [e.start_utc for e in got] == ["2026-11-29T00:00:00+00:00"] and got[0].category == "opec"
     assert events.calendar_events(datetime(2026, 11, 1, tzinfo=UTC), days_ahead=5, recurring=[], opec=[(date(2026, 11, 29), "x")]) == []
 
 

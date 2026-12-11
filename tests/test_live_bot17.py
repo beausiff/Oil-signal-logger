@@ -57,7 +57,7 @@ def test_a_live_run_logs_the_forecast_the_events_and_the_usni_state(wired, monke
     client, get = b17_on
     row = run_hour(wired, monkeypatch)
     assert row["score_b17"] == 5 and row["driver_event_b17"] == "UN Security Council vote" and row["horizon_b17"] == 24
-    assert row["expected_timing_b17"] == "2026-09-17T15:00Z" and row["scorer_b17_version"] == anticipation.prompt_label()
+    assert row["expected_timing_b17"] == "2026-09-17T15:00:00+00:00" and row["scorer_b17_version"] == anticipation.prompt_label()
     assert "cost_usd=" in row["b17_notes"] and "usni:2026-09-14" in row["b17_notes"] and "events_open=1" in row["b17_notes"]
     assert client.calls == 2 and get.calls == 1
     table = wired.tables[BOT17_EVENTS]

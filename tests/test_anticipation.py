@@ -75,7 +75,7 @@ def test_the_version_label_changes_with_either_prompt():
 
 def test_a_valid_forecast_parses_and_the_timing_is_normalised():
     f = anticipation.parse_forecast("noise " + json.dumps(FORECAST))
-    assert f.score == -4 and f.horizon_hours == 30 and f.expected_timing == "2026-12-10T15:00Z"
+    assert f.score == -4 and f.horizon_hours == 30 and f.expected_timing == "2026-12-10T15:00:00+00:00"
     assert anticipation.parse_forecast(json.dumps(dict(FORECAST, expected_timing="none"))).expected_timing == ""
     assert anticipation.parse_forecast(json.dumps(dict(FORECAST, expected_timing="sometime"))).expected_timing == ""
     assert anticipation.parse_forecast(json.dumps(dict(FORECAST, driver_event=""))).driver_event == "none"
@@ -170,14 +170,14 @@ def test_forecast_columns_carry_the_new_fields_and_the_cost():
     res = anticipation.run_step(NOW, HEADLINES, [], rows(), "", 93.0, [], scripted())
     cols = anticipation.forecast_columns(res, "usni:2026-12-07")
     assert cols["score_b17"] == -4 and cols["horizon_b17"] == 30 and cols["driver_event_b17"] == "House war powers vote"
-    assert cols["expected_timing_b17"] == "2026-12-10T15:00Z" and cols["scorer_b17_version"] == anticipation.prompt_label()
+    assert cols["expected_timing_b17"] == "2026-12-10T15:00:00+00:00" and cols["scorer_b17_version"] == anticipation.prompt_label()
     assert "cost_usd=0.0" in cols["b17_notes"] and "military=usni:2026-12-07" in cols["b17_notes"]
     assert set(cols) == set(anticipation.BLANK)
 
 
 def test_carry_forward_reuses_the_last_forecast_and_says_so():
     prior = [{"run_utc": "2026-12-09T11:05:00+00:00", "score_b17": "-4", "confidence_b17": "medium", "direction_b17": "de_escalation",
-              "horizon_b17": "30", "driver_event_b17": "vote", "expected_timing_b17": "2026-12-10T15:00Z", "scorer_b17_version": "v"}]
+              "horizon_b17": "30", "driver_event_b17": "vote", "expected_timing_b17": "2026-12-10T15:00:00+00:00", "scorer_b17_version": "v"}]
     cols = anticipation.carry_forward(prior)
     assert cols["score_b17"] == -4 and cols["reasoning_b17"].startswith("carried from") and cols["b17_notes"] == "carried"
     assert anticipation.carry_forward([]) == anticipation.BLANK

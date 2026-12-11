@@ -87,6 +87,9 @@ def parse_time(value) -> Optional[datetime]:
     if not text or text.lower() in ("none", "null", "n/a", "unknown", "unscheduled"):
         return None
     try:
+        if re.fullmatch(r"\d{5}(\.\d+)?", text):
+            # A sheet that turned the time into a date serial (days since 1899-12-30).
+            return datetime(1899, 12, 30, tzinfo=timezone.utc) + timedelta(days=float(text))
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
             return datetime.combine(date.fromisoformat(text), dtime(0, 0), tzinfo=timezone.utc)
         return outcomes.parse_utc(text)
@@ -95,7 +98,9 @@ def parse_time(value) -> Optional[datetime]:
 
 
 def iso(when: Optional[datetime]) -> str:
-    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ") if when else ""
+    """UTC with seconds and +00:00, the same shape as run_utc, which is known to stay plain text when
+    the sheet takes it (a bare ...Z could be turned into a date serial)."""
+    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00") if when else ""
 
 
 def tokens(text: str) -> frozenset:

@@ -436,6 +436,16 @@ def live_fields(client, now_utc: datetime, fresh: Sequence, all_signals: Sequenc
             log = events.from_records(client.records(BOT17_EVENTS))
         except Exception:  # noqa: BLE001 - tab not there yet on the first run
             log = []
+        if not dry_run:
+            # Both tabs are created (header and size) on first use. Fail soft, like the main tabs.
+            from .sheets import BOT17_MILITARY
+            for tab in (BOT17_EVENTS, BOT17_MILITARY):
+                ensure = getattr(client, "ensure_columns", None)
+                if ensure is not None:
+                    try:
+                        ensure(tab)
+                    except Exception as exc:  # noqa: BLE001
+                        print("bot17 tab check skipped for %s: %s" % (tab, type(exc).__name__))
         mil_state, mil_pub, mil_source = load_military_live(client, now_utc, dry_run, get)
         mil_text = military.render(mil_state, now_utc, mil_pub, "" if mil_state else mil_source)
         mclient = ask_client if ask_client is not None else make_client()
