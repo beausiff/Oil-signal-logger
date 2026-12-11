@@ -1,0 +1,23 @@
+GET https://news.usni.org/category/fleet-tracker -> 403 text/html; charset=UTF-8 bytes=5378
+body start: '<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal'
+GET https://news.usni.org/wp-json/wp/v2/posts -> 200 application/json; charset=UTF-8 bytes=4408
+wp-json posts: 15
+  2026-12-08T14:54:27 https://news.usni.org/2026/12/08/carrier-uss-george-washington-drills-near-japan-following-middle-east-deployment
+  2026-12-07T13:20:03 https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026
+  2026-11-30T12:22:45 https://news.usni.org/2026/11/30/usni-news-fleet-and-marine-tracker-nov-30-2026
+  2026-11-30T11:48:12 https://news.usni.org/2026/11/30/george-washington-carrier-strike-group-now-in-the-south-china-sea
+  2026-11-24T12:36:27 https://news.usni.org/2026/11/24/amphibs-uss-makin-island-uss-john-p-murtha-depart-singapore
+  2026-11-23T14:39:32 https://news.usni.org/2026/11/23/usni-news-fleet-and-marine-tracker-nov-23-2026
+  2026-11-18T16:31:01 https://news.usni.org/2026/11/18/carrier-uss-george-washington-leaves-middle-east-after-three-months
+  2026-11-16T14:55:16 https://news.usni.org/2026/11/16/usni-news-fleet-and-marine-tracker-nov-16-2026
+  2026-11-09T14:18:38 https://news.usni.org/2026/11/09/usni-news-fleet-and-marine-tracker-nov-9-2026
+  2026-11-06T09:04:35 https://news.usni.org/2026/11/06/theodore-roosevelt-carrier-strike-group-pulls-into-singapore
+  2026-11-05T11:06:54 https://news.usni.org/2026/11/05/uss-stout-loses-power-during-port-visit-due-to-engineering-casualty
+  2026-11-02T16:46:18 https://news.usni.org/2026/11/02/usni-news-fleet-and-marine-tracker-nov-2-2026
+  2026-10-26T13:13:04 https://news.usni.org/2026/10/26/usni-news-fleet-and-marine-tracker-oct-26-2026
+  2026-10-23T17:34:16 https://news.usni.org/2026/10/23/uss-mcfaul-returns-to-norfolk-after-332-day-deployment
+  2026-10-22T17:23:38 https://news.usni.org/2026/10/22/october-marks-highest-number-of-strait-of-hormuz-attacks
+GET https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026 -> 403 text/html; charset=UTF-8 bytes=5525
+GET https://news.usni.org/2026/11/30/usni-news-fleet-and-marine-tracker-nov-30-2026 -> 403 text/html; charset=UTF-8 bytes=5532
+GET https://news.usni.org/2026/11/23/usni-news-fleet-and-marine-tracker-nov-23-2026 -> 403 text/html; charset=UTF-8 bytes=5528
+requests used: 5
