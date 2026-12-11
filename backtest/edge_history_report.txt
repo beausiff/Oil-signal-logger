@@ -1,13 +1,17 @@
-edge history pull at 2026-12-11T10:45:26+00:00 (GitHub Actions)
+edge history pull at 2026-12-11T10:51:15+00:00 (GitHub Actions)
 
-[prediction markets] polymarket candidates=4502 kalshi candidates=573 (series listed=17836); tracked=141
+[prediction markets] polymarket candidates=4502 kalshi candidates=187 (series listed=17836); tracked=141
     by source and theme: kalshi/hormuz=14, kalshi/iran_regime=1, kalshi/iran_war_end=10, kalshi/israel_leadership=10, kalshi/oil_price=14, kalshi/other_mideast=8, polymarket/hormuz=14, polymarket/iran_regime=6, polymarket/iran_war_end=14, polymarket/israel_leadership=10, polymarket/oil_price=14, polymarket/opec=2, polymarket/other_mideast=8, polymarket/us_strikes_iran=14, polymarket/war_powers=2
-[polymarket history] markets asked=84 with data=41 rows=22303 working request variant=1
-    variant 0 status=400 bytes=143 '{"error":"\'start\' to \'end\' must span at most 15 days","code":"invalid_request","retryable":false,"trace_id":"baa056e1277'
-    variant 1 status=200 bytes=47046
-    variant 1 status=200 bytes=46629
-    variant 1 status=200 bytes=47496
-[kalshi history] markets asked=57 with data=35 rows=19819
+[polymarket history] markets asked=84 with data=64 rows=49624 working request variant=None
+    10-20..11-03 status=200 bytes=21896
+    11-03..11-17 status=200 bytes=21919
+    11-17..12-01 status=200 bytes=21932
+    12-01..12-06 status=200 bytes=8030
+    10-20..11-03 status=200 bytes=21948
+    11-03..11-17 status=200 bytes=22136
+    11-17..12-01 status=200 bytes=22146
+    12-01..12-06 status=200 bytes=8009
+[kalshi history] markets asked=57 with data=27 rows=16438
     KXISRAELPM-26OCT27-BNET status=200 bytes=498995
     KXISRAELPM-26OCT27-GEIZ status=200 bytes=497426
     KXWTIMAX-26DEC31-T115 status=200 bytes=466690
@@ -34,6 +38,6 @@ edge history pull at 2026-12-11T10:45:26+00:00 (GitHub Actions)
 [cftc brent_nymex] weekly rows=27 span=('2026-06-02T00:00:00+00:00', '2026-12-01T00:00:00+00:00')
 [cftc wti_nymex] weekly rows=27 span=('2026-06-02T00:00:00+00:00', '2026-12-01T00:00:00+00:00')
 [ice cot] rows with BRENT in the name=88; markets: ICE Brent Crude Futures - ICE Futures Europe; ICE Brent Crude Futures and Options - ICE Futures Europe
-[shipping news counts] items per query (unique): ukmto=381, war_risk=190, jwc=39, hormuz_attack=1205 over 33 days; a feed returns at most about 100 items per request
+[shipping news counts] kept from the earlier pull (data/edge/history/gnews_ship_items.csv)
 
-requests used per host (cumulative, file data/edge/requests_used.csv): api.elections.kalshi.com=170, data-api.polymarket.com=85, fred.stlouisfed.org=4, gamma-api.polymarket.com=32, news.google.com=132, publicreporting.cftc.gov=2, query1.finance.yahoo.com=15, www.ice.com=1
+requests used per host (cumulative, file data/edge/requests_used.csv): api.elections.kalshi.com=348, data-api.polymarket.com=421, fred.stlouisfed.org=8, gamma-api.polymarket.com=64, news.google.com=132, publicreporting.cftc.gov=4, query1.finance.yahoo.com=30, www.ice.com=2
