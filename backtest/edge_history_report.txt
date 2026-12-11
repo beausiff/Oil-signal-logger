@@ -1,25 +1,17 @@
-edge history pull at 2026-12-11T10:34:43+00:00 (GitHub Actions)
+edge history pull at 2026-12-11T10:45:26+00:00 (GitHub Actions)
 
-[prediction markets] polymarket candidates=5017 kalshi candidates=471 (events scanned=10000); tracked=1271
-    by source and theme: kalshi/hormuz=20, kalshi/iran_regime=1, kalshi/iran_war_end=3, kalshi/israel_leadership=100, kalshi/oil_price=28, kalshi/other_mideast=190, polymarket/hormuz=137, polymarket/iran_regime=8, polymarket/iran_war_end=90, polymarket/israel_leadership=53, polymarket/oil_price=117, polymarket/other_mideast=469, polymarket/us_strikes_iran=54, polymarket/war_powers=1
-[polymarket history] markets asked=90 with data=0 rows=0 working request variant=None
-    variant 0 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
-    variant 1 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
-    variant 2 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
-    variant 3 status=400 bytes=168 '{"error":"required query param \'token_id\' not provided","code":"invalid_request","parameter":"token_id","retryable":fals'
-    variant 0 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
-    variant 1 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
-    variant 2 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
-    variant 3 status=400 bytes=168 '{"error":"required query param \'token_id\' not provided","code":"invalid_request","parameter":"token_id","retryable":fals'
-    variant 0 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
-    variant 1 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
-    variant 2 status=400 bytes=332 '{"error":"\'market\' is not a query param on this API, and this endpoint has no condition filter to move it to; it accepts'
-    variant 3 status=400 bytes=168 '{"error":"required query param \'token_id\' not provided","code":"invalid_request","parameter":"token_id","retryable":fals'
-[kalshi history] markets asked=60 with data=26 rows=15659
+[prediction markets] polymarket candidates=4502 kalshi candidates=573 (series listed=17836); tracked=141
+    by source and theme: kalshi/hormuz=14, kalshi/iran_regime=1, kalshi/iran_war_end=10, kalshi/israel_leadership=10, kalshi/oil_price=14, kalshi/other_mideast=8, polymarket/hormuz=14, polymarket/iran_regime=6, polymarket/iran_war_end=14, polymarket/israel_leadership=10, polymarket/oil_price=14, polymarket/opec=2, polymarket/other_mideast=8, polymarket/us_strikes_iran=14, polymarket/war_powers=2
+[polymarket history] markets asked=84 with data=41 rows=22303 working request variant=1
+    variant 0 status=400 bytes=143 '{"error":"\'start\' to \'end\' must span at most 15 days","code":"invalid_request","retryable":false,"trace_id":"baa056e1277'
+    variant 1 status=200 bytes=47046
+    variant 1 status=200 bytes=46629
+    variant 1 status=200 bytes=47496
+[kalshi history] markets asked=57 with data=35 rows=19819
     KXISRAELPM-26OCT27-BNET status=200 bytes=498995
     KXISRAELPM-26OCT27-GEIZ status=200 bytes=497426
     KXWTIMAX-26DEC31-T115 status=200 bytes=466690
-    KXTIME-26-BEN status=200 bytes=337259
+    KXPAHLAVIHEAD-27JAN-RPAH status=200 bytes=259416
 [fred OVXCLS] rows=91 span=('2026-08-03T00:00:00+00:00', '2026-12-09T00:00:00+00:00')
 [fred DCOILBRENTEU] rows=91 span=('2026-08-03T00:00:00+00:00', '2026-12-08T00:00:00+00:00')
 [fred DCOILWTICO] rows=90 span=('2026-08-03T00:00:00+00:00', '2026-12-08T00:00:00+00:00')
@@ -42,5 +34,6 @@ edge history pull at 2026-12-11T10:34:43+00:00 (GitHub Actions)
 [cftc brent_nymex] weekly rows=27 span=('2026-06-02T00:00:00+00:00', '2026-12-01T00:00:00+00:00')
 [cftc wti_nymex] weekly rows=27 span=('2026-06-02T00:00:00+00:00', '2026-12-01T00:00:00+00:00')
 [ice cot] rows with BRENT in the name=88; markets: ICE Brent Crude Futures - ICE Futures Europe; ICE Brent Crude Futures and Options - ICE Futures Europe
+[shipping news counts] items per query (unique): ukmto=381, war_risk=190, jwc=39, hormuz_attack=1205 over 33 days; a feed returns at most about 100 items per request
 
-requests used per host (cumulative, file data/edge/requests_used.json): api.elections.kalshi.com=144, data-api.polymarket.com=360, fred.stlouisfed.org=4, gamma-api.polymarket.com=32, publicreporting.cftc.gov=2, query1.finance.yahoo.com=15, www.ice.com=1
+requests used per host (cumulative, file data/edge/requests_used.csv): api.elections.kalshi.com=170, data-api.polymarket.com=85, fred.stlouisfed.org=4, gamma-api.polymarket.com=32, news.google.com=132, publicreporting.cftc.gov=2, query1.finance.yahoo.com=15, www.ice.com=1
