@@ -98,6 +98,15 @@ REFERENCE_BOT = {"key": "original_same_window", "label": "Bot 1 over the same wi
                  "variant": {}, "cohort": 2, "reference": True}
 
 
+# Bot 17 "Anticipation" (registered 2026-12-11, cohort 3). NOT in BOTS, NEW_BOTS or ALL_BOTS:
+# it starts late, at the first live row that has its score, so it is not part of the race result
+# and is only ever compared with Bot 1 and buy and hold over its own window. Rules: scripts/bot17.py.
+BOT17 = {"key": "anticipation", "label": "Bot 17: Anticipation", "cohort": 3, "anticipation": True}
+# Bot 1 exactly as it trades (scorer B from the switch), over Bot 17's rows. Same key as Bot 1 so
+# it reads scorer B; it lives only in the cohort 3 section.
+BOT1_SAME_WINDOW = dict(BOTS[0], label="Bot 1 over the same window", cohort=3)
+
+
 # ---------------------------------------------------------------- scorer B --
 # The owner's decision on 2026-12-02, in the middle of the race: the bots that had not
 # traded at all (Bots 1, 2, 6 and 7 to 15) read scorer B instead of scorer A from the
@@ -198,6 +207,16 @@ def cohort2_rows(rows: List[dict]) -> List[dict]:
     return []
 
 
+def cohort3_rows(rows: List[dict]) -> List[dict]:
+    """The race rows from the first one that has a Bot 17 score onward. Empty until the logger
+    has written one. Once started it stays started."""
+    race = race_rows(rows)
+    for i, row in enumerate(race):
+        if str(row.get("score_b17", "")).strip() != "":
+            return race[i:]
+    return []
+
+
 def run_bot_full(bot: dict, rows: List[dict], use_scorer_b: bool = True):
     """(closed trades, open position, info) for one bot. info carries the
     missing input counter and the open trade's size and stop width. A bot on
@@ -208,6 +227,11 @@ def run_bot_full(bot: dict, rows: List[dict], use_scorer_b: bool = True):
 
 def _run_core(bot: dict, rows: List[dict]):
     """run_bot_full on rows whose score columns are already what the bot reads."""
+    if bot.get("anticipation"):
+        from scripts import bot17
+        info = {}
+        trades, position, _ = bot17.replay(rows, info=info)
+        return trades, position, info
     if bot.get("calendar"):
         info = {}
         trades, position = replay.calendar_only(rows, use_stop=False, with_position=True, info=info)
@@ -397,6 +421,27 @@ def _cohort2_section(rows: List[dict], with_luck: bool, use_scorer_b: bool = Tru
             "benchmark": _benchmark(race, now_price)}
 
 
+def _cohort3_section(rows: List[dict], use_scorer_b: bool = True) -> dict:
+    """Bot 17, Bot 1 and buy and hold over Bot 17's own rows. Not part of the race result."""
+    race = cohort3_rows(rows)
+    note = ("Bot 17 starts late, at its first logged forecast, so it is compared only with Bot 1 and buy and hold "
+            "over the same hours. It is not part of the race result. A few weeks of rows cannot show whether it works.")
+    if not race:
+        entry = _not_started_entry(BOT17)
+        entry["cohort"] = 3
+        return {"started": False, "state": "not started", "note": note, "rows": 0, "start_utc": "",
+                "bot": entry, "bot1": None, "benchmark": None}
+    now_price = last_price(race)
+    bot17_entry = _bot_entry(BOT17, race, now_price, False, use_scorer_b)
+    bot17_entry["luck_note"] = "not computed for Bot 17"
+    bot17_entry["state"] = "running"
+    bot1 = _bot_entry(BOT1_SAME_WINDOW, race, now_price, False, use_scorer_b)
+    bot1["state"] = "running"
+    return {"started": True, "state": "running", "note": note, "rows": len(race),
+            "start_utc": str(race[0].get("run_utc", "")), "bot": bot17_entry, "bot1": bot1,
+            "benchmark": _benchmark(race, now_price)}
+
+
 def standings(rows: List[dict], with_luck: bool = True, use_scorer_b: bool = True) -> dict:
     """The table. with_luck=False skips the shifted null, which costs seconds.
 
@@ -408,7 +453,8 @@ def standings(rows: List[dict], with_luck: bool = True, use_scorer_b: bool = Tru
     if not race:
         return {"started": False, "bots": [], "benchmark": None,
                 "race_rows": 0, "race_start": "", "scorer_b_switch_utc": switch,
-                "cohort2": _cohort2_section(rows, with_luck, use_scorer_b)}
+                "cohort2": _cohort2_section(rows, with_luck, use_scorer_b),
+                "cohort3": _cohort3_section(rows, use_scorer_b)}
 
     now_price = last_price(race)
     bots = [_bot_entry(bot, race, now_price, with_luck, use_scorer_b) for bot in BOTS]
@@ -417,7 +463,8 @@ def standings(rows: List[dict], with_luck: bool = True, use_scorer_b: bool = Tru
             "race_rows": len(race), "race_start": str(race[0].get("run_utc", "")),
             "generated_utc": str(race[-1].get("run_utc", "")),
             "scorer_b_switch_utc": switch,
-            "cohort2": _cohort2_section(rows, with_luck, use_scorer_b)}
+            "cohort2": _cohort2_section(rows, with_luck, use_scorer_b),
+            "cohort3": _cohort3_section(rows, use_scorer_b)}
 
 
 def ranked(table: dict) -> List[dict]:
@@ -483,6 +530,20 @@ def write_tab(client, table: dict, updated_utc: Optional[str] = None) -> None:
         ref = c2["reference"]
         row = _tab_row("reference", dict(ref, label="%s (reference, not a bot)" % ref["label"]))
         rows.append(row)
+    c3 = table.get("cohort3")
+    if c3:
+        rows.append([])
+        rows.append(["cohort 3", "Bot 17: Anticipation. Starts late and is NOT part of the race result",
+                     c3["state"], "", "", "", "", "", "", "", "", "",
+                     "started %s, %d rows" % (c3["start_utc"], c3["rows"]) if c3["started"] else c3["note"], 3])
+        rows.append(list(TAB_HEADER))
+        rows.append(_tab_row("", c3["bot"]))
+        if c3["started"]:
+            rows.append(_tab_row("same window", dict(c3["bot1"], label="Bot 1 over the same window")))
+            b3 = c3["benchmark"] or {}
+            rows.append(["benchmark", "Buy and hold over the same window", b3.get("balance_now") or "", "", "",
+                         b3.get("usd", ""), b3.get("pct", ""), "", "", b3.get("first_price", ""),
+                         b3.get("last_price", ""), "", "first and last price", 3])
     rows.append(["scorer", "Bots 1, 2, 6 and 7 to 15 read scorer B from the switch time (owner's decision, 2026-12-02), "
                            "the others and the reference read scorer A",
                  "switch_utc", table.get("scorer_b_switch_utc", "")])
@@ -498,7 +559,9 @@ BOT_TRADE_COLUMNS = ["bot", "cohort", "status", "side", "entry_utc", "entry_pric
                      "hours_held", "stop_pct", "ma200", "vol20_pct", "event_flags", "mfe_pct", "mae_pct",
                      # Appended: the contract roll gap taken off this trade's entry price
                      # (src/rolls.py). entry_price is as logged, pnl_pct is after the rebase.
-                     "roll_gap_applied"]
+                     "roll_gap_applied",
+                     # Appended: Bot 17's stated driver event for the trade (blank for every other bot).
+                     "driver_event"]
 
 
 def _context_by_row(rows: List[dict]) -> List[tuple]:
@@ -565,6 +628,7 @@ def bot_trade_records(bot: dict, rows: List[dict]) -> List[dict]:
             "ma200": "" if ma200 is None else ma200, "vol20_pct": "" if vol is None else vol,
             "event_flags": flags, "mfe_pct": mfe, "mae_pct": mae,
             "roll_gap_applied": t.get("roll_gap", 0),
+            "driver_event": t.get("driver", ""),
         })
 
     for t in trades:
@@ -599,9 +663,13 @@ def bot_trades_report(rows: List[dict]) -> dict:
         records.extend(bot_trade_records(bot, race))
     for bot in NEW_BOTS + [REFERENCE_BOT]:
         records.extend(bot_trade_records(bot, c2) if c2 else [])
+    c3 = cohort3_rows(rows)
+    if c3:
+        records.extend(bot_trade_records(BOT17, c3))
     return {"generated_utc": str(race[-1].get("run_utc", "")) if race else "",
             "race_rows": len(race), "cohort2_rows": len(c2),
             "cohort2_state": "running" if c2 else "not started",
+            "cohort3_rows": len(c3), "cohort3_state": "running" if c3 else "not started",
             "columns": BOT_TRADE_COLUMNS, "trades": records}
 
 
@@ -665,6 +733,20 @@ def print_table(table: dict) -> None:
             print("  ref  %-32s %-6s %11.2f %6d %8d %12.2f %8.2f%% %10.2f  %-26s %s  (reference, not a bot)"
                   % (ref["label"], ref.get("scorer", "A"), ref["balance_now"], ref["trades"], ref["winners"], ref["total_usd"],
                      ref["total_pct"], ref["worst_usd"], _open_text(ref), _luck_text(ref)))
+    c3 = table.get("cohort3")
+    if c3:
+        if not c3["started"]:
+            print("\n  cohort 3 (Bot 17, starts late, not part of the race result): not started")
+        else:
+            print("\n  cohort 3 (Bot 17: starts late, NOT part of the race result), %d rows from %s" % (c3["rows"], c3["start_utc"]))
+            for label, b in (("Bot 17", c3["bot"]), ("Bot 1 ", c3["bot1"])):
+                print("  %s %-30s %-6s %11.2f %6d %8d %12.2f %8.2f%% %10.2f  %-26s"
+                      % (label, b["label"], b.get("scorer", "A"), b["balance_now"], b["trades"], b["winners"], b["total_usd"],
+                         b["total_pct"], b["worst_usd"], _open_text(b)))
+            bm = c3["benchmark"]
+            if bm and bm["usd"] is not None:
+                print("  buy and hold over the same hours: %.2f to %.2f (%+.2f%%), $100 is now %.2f"
+                      % (bm["first_price"], bm["last_price"], bm["pct"], bm["balance_now"]))
     print("\n  With 16 bots, one will lead by luck, and Bot 1 will often be it. "
           "A winner has to repeat in a second period.")
 

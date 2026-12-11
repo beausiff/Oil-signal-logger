@@ -21,6 +21,9 @@ HEADLINES = "headlines"
 STATE = "state"
 WEEKEND_GAPS = "weekend_gaps"
 CONTEXT = "context"
+# Bot 17 (src/anticipation.py): the log of coming events and the US carrier positions.
+BOT17_EVENTS = "bot17_events"
+BOT17_MILITARY = "bot17_military"
 
 SCHEMAS: Dict[str, List[str]] = {
     SIGNALS: [
@@ -41,6 +44,10 @@ SCHEMAS: Dict[str, List[str]] = {
         # from the switch time on (scripts/leaderboard.py). Blank when the extra call
         # failed. Not feed B, which is a different news source (src/feed_b.py).
         "score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version",
+        # Appended after scorer_b2_version, same rule. Bot 17 "Anticipation" (src/anticipation.py):
+        # a 24 hour forecast that names the event driving it. Blank when the step failed or was off.
+        "score_b17", "confidence_b17", "direction_b17", "horizon_b17", "driver_event_b17",
+        "expected_timing_b17", "reasoning_b17", "scorer_b17_version", "b17_notes",
     ],
     TRADES: [
         "trade_id", "side", "entry_utc", "entry_price", "entry_score", "exit_utc",
@@ -94,6 +101,17 @@ SCHEMAS: Dict[str, List[str]] = {
         "context_errors",
     ],
 }
+
+# Bot 17 tabs. The events tab is rewritten whole each run (it is a small rolling log, see
+# src/events.py); the military tab only gains a row when a new weekly USNI page appears.
+SCHEMAS[BOT17_EVENTS] = [
+    "id", "kind", "category", "event", "start_utc", "end_utc", "timing_text", "direction",
+    "probability", "status", "first_seen_utc", "last_seen_utc", "source_headline",
+    "source_published_utc", "mentions",
+]
+SCHEMAS[BOT17_MILITARY] = [
+    "fetched_utc", "published_utc", "page_url", "source", "state_json",
+]
 
 EMPTY_STATE = {
     "position": "flat",

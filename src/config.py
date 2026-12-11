@@ -167,3 +167,18 @@ WEEKEND_GIVE_UP_DAYS = 7
 # Which scorer the live position (Bot 1, mirrored to the OANDA demo) trades on.
 # "B" since 2026-12-07 so the demo follows Bot 1 exactly as the leaderboard scores it.
 LIVE_DECISION_SCORER = "B"
+
+# ---------------------------------------------------------------- bot 17 ----
+# Bot 17 "Anticipation" (src/anticipation.py): a paper only bot that tries to get ahead of the
+# price. Each run it may make two extra model calls (one reads the headlines into a log of
+# coming events, one forecasts the next 24 hours from that log, a multi day trend and the US
+# carrier positions). Strictly fail soft: any failure leaves its columns blank, which means
+# Bot 17 sees no signal that hour. It never reads or changes scorer A, scorer B, Bot 1's
+# decision or the OANDA mirror, and it is never mirrored to OANDA.
+BOT17_ENABLED = False      # switched on after the smoke run of the prompts (see git log)
+# Same model and effort as the other scorers. The output cap is higher because the event
+# extraction can list several events and the low effort thinking tokens count against it.
+BOT17_MAX_TOKENS = 3000
+BOT17_CLIENT_TIMEOUT_SECONDS = 45.0
+# The whole Bot 17 step is skipped after this long, so it cannot slow the hourly run.
+BOT17_BUDGET_SECONDS = 110

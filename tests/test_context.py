@@ -43,7 +43,10 @@ def test_signals_columns_are_appended_in_the_agreed_order():
     assert columns[:25] == ORIGINAL_SIGNALS
     assert columns[25:29] == ["context_version", "vol20_pct", "ma200", "event_flags"]
     # then the scorer B columns, appended last (src/scorer.py)
-    assert columns[29:] == ["score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version"]
+    assert columns[29:33] == ["score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version"]
+    # then the Bot 17 columns, appended at the very end (src/anticipation.py)
+    assert columns[33:] == ["score_b17", "confidence_b17", "direction_b17", "horizon_b17", "driver_event_b17",
+                            "expected_timing_b17", "reasoning_b17", "scorer_b17_version", "b17_notes"]
 
 
 def test_the_context_tab_exists_is_keyed_by_run_utc_and_is_backed_up():

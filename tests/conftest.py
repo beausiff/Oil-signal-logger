@@ -36,3 +36,12 @@ def offline_scorer_b(monkeypatch):
 
     unavailable.real = scorer.score_news_b      # for the test of the real thing
     monkeypatch.setattr(scorer, "score_news_b", unavailable)
+
+
+@pytest.fixture(autouse=True)
+def offline_bot17(monkeypatch):
+    """Bot 17 (src/anticipation.py) makes model calls and one USNI request. Off in every test
+    that runs main.run; tests/test_live_bot17.py switches it on with fakes."""
+    from src import config
+
+    monkeypatch.setattr(config, "BOT17_ENABLED", False)

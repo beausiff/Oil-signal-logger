@@ -1,0 +1,8 @@
+# Weekly scheduled releases that move oil, read by src/events.py (calendar_events). Known in
+# advance, so they are added to what Bot 17 reads at the time and need no headline.
+# weekday 0 = Monday. Times are local to tz, so daylight saving follows the zone.
+# Not modelled: US holidays that push a release a day later (the EIA report then moves to Thursday).
+rule,name,weekday,local_time,tz,category
+weekly,EIA weekly petroleum status report (US crude stocks),2,10:30,America/New_York,inventory
+weekly,API weekly crude inventory estimate (private survey),1,16:30,America/New_York,inventory
+weekly,CFTC Commitments of Traders (fund positioning),4,15:30,America/New_York,other

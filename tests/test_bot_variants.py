@@ -82,7 +82,7 @@ def position_dict(position):
 def cohort1_view(table):
     """The table as it was before cohorts: no cohort field, no cohort2 section."""
     # "scorer" and "scorer_b_switch_utc" were added with scorer B (2026-12-02) and are additive.
-    out = {k: v for k, v in table.items() if k not in ("cohort2", "scorer_b_switch_utc")}
+    out = {k: v for k, v in table.items() if k not in ("cohort2", "cohort3", "scorer_b_switch_utc")}
     out["bots"] = [{k: v for k, v in b.items() if k not in ("cohort", "scorer")} for b in table["bots"]]
     return out
 
@@ -472,7 +472,7 @@ def test_no_v2_rows_at_all_still_has_a_not_started_cohort_2():
 def test_the_cohort_1_table_shape_is_additive_only():
     table = leaderboard.standings(cohort_rows(), with_luck=False)
     assert set(table) == {"started", "bots", "benchmark", "race_rows", "race_start", "generated_utc", "cohort2",
-                          "scorer_b_switch_utc"}
+                          "scorer_b_switch_utc", "cohort3"}
     keys = {"key", "label", "trades", "winners", "total_usd", "total_pct", "balance", "balance_now",
             "worst_usd", "open", "luck_p", "luck_note", "cohort", "scorer"}
     assert all(set(b) == keys for b in table["bots"])

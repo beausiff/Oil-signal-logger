@@ -16,7 +16,7 @@ import time
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from . import broker, config, context, news, outcomes, price as price_client, rolls, rules, scorer, sheets, weekend
+from . import anticipation, broker, config, context, news, outcomes, price as price_client, rolls, rules, scorer, sheets, weekend
 from .rules import FLAT, Position
 from .sheets import CONTEXT, HEADLINES, SIGNALS, STATE, TRADES
 
@@ -310,6 +310,15 @@ def run(dry_run: bool = False, force: bool = False) -> int:
     # (scripts/leaderboard.py), and it cannot change what this run decides.
     b_fields = scorer.b_fields(fresh, recent_signals, window, notes)
 
+    # 5c. Bot 17 "Anticipation" (src/anticipation.py): up to two more model calls that read the
+    # coming events, a seven day trend and the carrier positions, logged in its own columns and
+    # tabs and read only by Bot 17 (scripts/bot17.py). Paper only, never mirrored. Fail soft by
+    # construction (live_fields never raises): nothing below reads it, so it cannot change a
+    # score, a rule, a trade or the OANDA mirror.
+    b17_price = rule_price if rule_price is not None else quote_price
+    b17_fields = anticipation.live_fields(client, now_utc, fresh, all_signals, b17_price, window, dry_run,
+                                          started=started)
+
     # 6. Rules. The live position (and the OANDA demo mirror of it) is Bot 1, so it
     # reads the same scorer Bot 1 reads on the leaderboard. Owner's decision on
     # 2026-12-07: Bot 1 switched to scorer B on 2026-12-02, so the live decision
@@ -436,6 +445,7 @@ def run(dry_run: bool = False, force: bool = False) -> int:
     signal_row.update(score_fields)
     signal_row.update(context.signal_fields(now_utc, gathered))
     signal_row.update(b_fields)
+    signal_row.update(b17_fields)
     if not dry_run:
         _ensure_columns(client, SIGNALS)
     client.append(SIGNALS, [signal_row])

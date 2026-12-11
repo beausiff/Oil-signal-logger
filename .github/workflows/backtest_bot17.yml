@@ -1,0 +1,83 @@
+name: backtest_bot17
+
+# Bot 17 "Anticipation" on the banked feed B month (scripts/backtest_bot17.py).
+# Manual only, and only ever in the one off queue (oil-pilot), never the hourly bot's group.
+# Hard caps, counted in files BEFORE each call and enforced in code: 2,200 model calls and
+# USD 24 of usage for all runs together, 200 USNI requests, zero new NewsAPI.ai requests (it
+# reads the banked headlines in the repository).
+#
+# mode usni    fetch and parse the weekly USNI Fleet and Marine Tracker pages (one request)
+# mode run     ask the model for the hours it has no cached answer for (resumable); hours limits
+#              the run to the first N hours (a smoke run); 0 means the whole month
+# mode report  rebuild backtest/bot17_30d_report.txt from the caches, no network
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "usni | run | report"
+        type: choice
+        options: [usni, run, report]
+        default: run
+      hours:
+        description: "run only the first N hours (0 = all 712)"
+        type: string
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oil-pilot
+  cancel-in-progress: false
+
+jobs:
+  bot17:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run
+        timeout-minutes: 140
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          MODE: ${{ inputs.mode }}
+          HOURS: ${{ inputs.hours }}
+        run: |
+          case "$MODE" in
+            usni)   python -m scripts.backtest_bot17 --usni ;;
+            run)    if [ "${HOURS:-0}" != "0" ]; then
+                      python -m scripts.backtest_bot17 --run --hours "$HOURS"
+                    else
+                      python -m scripts.backtest_bot17 --run
+                    fi
+                    python -m scripts.backtest_bot17 --report ;;
+            report) python -m scripts.backtest_bot17 --report ;;
+          esac
+      # Runs even if the job failed part way, so the counters and the cached answers are never lost.
+      - name: Commit the results
+        if: always()
+        env:
+          MODE: ${{ inputs.mode }}
+          HOURS: ${{ inputs.hours }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in backtest/bot17_calls_used.txt backtest/bot17_30d_calls.jsonl backtest/bot17_30d_rows.csv \
+                   backtest/bot17_30d_events.csv backtest/bot17_30d_report.txt backtest/usni_requests_used.txt \
+                   backtest/usni_weekly_states.json; do
+            [ -e "$f" ] && git add "$f"
+          done
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "Bot 17 backtest: ${MODE:-run} hours ${HOURS:-0}"
+            git pull --rebase -q origin main || true
+            git push
+          fi

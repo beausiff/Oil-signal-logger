@@ -23,7 +23,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
-from scripts import backfill_context, cohort2_page, feed_b_page, leaderboard, replay
+from scripts import backfill_context, cohort2_page, cohort3_page, feed_b_page, leaderboard, replay
 from scripts.trade_story import trim
 from src import rules
 from src.outcomes import parse_utc, to_float
@@ -804,6 +804,7 @@ def build(rows: List[dict], simulate_race: int = 0, rows_b: Optional[List[dict]]
         race_chart_html(race),
         bot_cards_html(race, table, by_run),
         cohort2_page.section_html(rows),
+        cohort3_page.section_html(rows),
         feed_b_page.section_html(rows, sorted((dict(r) for r in (rows_b or [])), key=lambda r: str(r.get("run_utc", "")))),
         archive_html(archive, by_run),
         how_it_runs_html(),
