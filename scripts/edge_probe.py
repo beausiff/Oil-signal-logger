@@ -71,6 +71,77 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text)[:HEAD]
 
 
+def snippets(text: str, pattern: str, width: int = 400, limit: int = 4) -> list:
+    out = []
+    for m in re.finditer(pattern, text, flags=re.I):
+        a = max(0, m.start() - width // 4)
+        out.append(re.sub(r"\s+", " ", text[a:a + width]))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def round2(lines: list, now: datetime) -> None:
+    """Second look: what the pages and feeds look like inside, so the parsers can be written."""
+    import feedparser
+    from src.signals import aviation
+
+    lines += ["", "=== round 2 ==="]
+    for url in ("https://docs.polymarket.com/market-data/prices-order-books", "https://docs.polymarket.com/market-data/prices-order-books.md"):
+        r = common.http_get(url, max_bytes=200_000)
+        lines.append(f"[polymarket docs] {url}: status={r.status} bytes={len(r.text)}")
+        for sn in snippets(r.text, r"prices-history|startTs|fidelity", 700, 3):
+            lines.append("    " + sn)
+    key = os.environ.get("OILPRICE_API_KEY", "")
+    if key:
+        hdr = {"Authorization": f"Token {key}"}
+        r = common.http_get("https://api.oilpriceapi.com/v1/commodities", headers=hdr)
+        codes = sorted(set(re.findall(r'"code"\s*:\s*"([A-Z0-9_]+)"', r.text)))
+        (SAMPLES / "oilpriceapi_codes.txt").write_text("\n".join(codes))
+        lines.append("[oilpriceapi] codes matching tanker/freight/war/spread/curve: " + ", ".join(c for c in codes if re.search(r"TANKER|VLCC|FREIGHT|WAR|SPREAD|CURVE|M2|SECOND|BALTIC|BDTI|BCTI|HORMUZ|INSUR", c))[:1500])
+        for code in ("BRENT_FUTURES", "BRENT_FUTURES_CONTINUOUS", "WTI_FUTURES"):
+            r = common.http_get("https://api.oilpriceapi.com/v1/prices/latest", params={"by_code": code}, headers=hdr)
+            rl = {k: v for k, v in r.headers.items() if "limit" in k.lower() or "remaining" in k.lower() or "quota" in k.lower()}
+            lines.append(f"[oilpriceapi] latest {code}: status={r.status} {clean(r.text)[:350]} ratelimit_headers={rl}")
+    r = common.http_get("https://www.ice.com/publicdocs/futures/COTHist2026.csv", max_bytes=6_000_000)
+    names = sorted({m.group(1) for m in re.finditer(r"^[^\n,]*?([A-Za-z][^,\n]*(?:BRENT|WTI|CRUDE)[^,\n]*),", r.text, flags=re.I | re.M)})
+    lines.append(f"[ice cot] bytes={len(r.text)} brent/wti/crude market names: " + "; ".join(n.strip('"')[:70] for n in names[:25]))
+    for name, url, pat in (("easa_czib", "https://www.easa.europa.eu/en/domains/air-operations/czibs", r"CZIB[ -]*20"),
+                           ("safeairspace", "https://safeairspace.net/", r"iran|api|json|ajax"),
+                           ("ukmto", "https://www.ukmto.org/recent-incidents", r"__NEXT_DATA__|/api/|incidentId|\"incidents\""),
+                           ("jwc", "https://www.lmalloyds.com/LMA/Underwriting/Marine/Joint_War_Committee/LMA/Underwriting/Marine/Joint_War_Committee.aspx", r"JWLA|listed areas|circular")):
+        r = common.http_get(url, max_bytes=900_000)
+        lines.append(f"[{name}] status={r.status} bytes={len(r.text)}")
+        sn = snippets(r.text, pat, 600, 4)
+        (SAMPLES / f"round2_{name}.txt").write_text("\n\n".join(snippets(r.text, pat, 1500, 8)))
+        for x in sn:
+            lines.append("    " + x[:600])
+    # ADS-B: coverage over the Gulf from the military feed and a point query
+    r = common.http_get("https://api.adsb.lol/v2/mil", max_bytes=3_000_000)
+    ac = (r.json() or {}).get("ac", []) if r.ok else []
+    summary = aviation.summarize(ac)
+    lines.append(f"[adsb.lol /v2/mil] status={r.status} aircraft worldwide={len(ac)} regions={summary}")
+    types = {}
+    for a in ac:
+        types[a.get("t")] = types.get(a.get("t"), 0) + 1
+    lines.append("    type counts: " + ", ".join(f"{k}={v}" for k, v in sorted(types.items(), key=lambda kv: -kv[1])[:40]))
+    for lat, lon, name in ((26.0, 52.0, "gulf"), (32.0, 35.0, "levant"), (33.0, 44.0, "iraq")):
+        r = common.http_get(f"https://api.adsb.lol/v2/point/{lat}/{lon}/250")
+        d = r.json() or {} if r.ok else {}
+        lines.append(f"[adsb.lol point {name}] status={r.status} total={d.get('total')} mil_flagged={sum(1 for a in d.get('ac', []) if (a.get('dbFlags') or 0) & 1)}")
+    # Fast feeds: how fresh, how many items
+    for name, url in FAST_FEEDS + [("presstv_nowww", "https://presstv.ir/rss.xml"), ("aljazeera", "https://www.aljazeera.com/xml/rss/all.xml")]:
+        r = common.http_get(url, max_bytes=2_000_000)
+        if not r.ok:
+            lines.append(f"[feed {name}] status={r.status} error={r.error[:100]}")
+            continue
+        fp = feedparser.parse(r.text)
+        dates = [common.parse_utc(e.get("published") or e.get("updated")) for e in fp.entries]
+        dates = [d for d in dates if d]
+        newest = max(dates) if dates else None
+        lines.append(f"[feed {name}] items={len(fp.entries)} with dates={len(dates)} newest={common.iso(newest) if newest else '-'} age_h={((now - newest).total_seconds() / 3600 if newest else float('nan')):.1f} oldest={common.iso(min(dates)) if dates else '-'}")
+
+
 def main() -> int:
     now = datetime.now(timezone.utc)
     SAMPLES.mkdir(parents=True, exist_ok=True)
@@ -118,6 +189,10 @@ def main() -> int:
         lines.append("    all codes: " + ", ".join(codes)[:1500])
     else:
         lines.append("[oilpriceapi] OILPRICE_API_KEY not set in this run; skipped")
+    try:
+        round2(lines, now)
+    except Exception as exc:  # noqa: BLE001
+        lines.append(f"round2 failed: {type(exc).__name__}: {str(exc)[:200]}")
     OUT.write_text("\n".join(lines) + "\n")
     print("\n".join(l[:200] for l in lines))
     return 0
