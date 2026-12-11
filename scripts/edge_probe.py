@@ -71,6 +71,43 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text)[:HEAD]
 
 
+def round3(lines: list, now: datetime) -> None:
+    """Polymarket history request spelling and the Kalshi series listing."""
+    lines += ["", "=== round 3 ==="]
+    r = common.http_get("https://gamma-api.polymarket.com/public-search", params={"q": "iran", "limit_per_type": 5, "keep_closed_markets": 1})
+    tok = None
+    try:
+        for ev in r.json()["events"]:
+            for m in ev["markets"]:
+                if m.get("clobTokenIds"):
+                    tok = json.loads(m["clobTokenIds"])[0]
+                    break
+            if tok:
+                break
+    except Exception:  # noqa: BLE001
+        pass
+    base = "https://data-api.polymarket.com/v2/prices-history"
+    a, b = int((now - timedelta(days=40)).timestamp()), int(now.timestamp())
+    tries = [{}, {"market": tok}, {"token_id": tok}, {"token_id": tok, "startTs": a, "endTs": b, "fidelity": 60},
+             {"token_id": tok, "start_ts": a, "end_ts": b, "fidelity": 60}, {"token_id": tok, "interval": "max", "fidelity": 60},
+             {"token_id": tok, "interval": "1m", "fidelity": 60}, {"token_id": tok, "start": a, "end": b, "interval": "1h"}]
+    for params in tries:
+        r = common.http_get(base, params=params)
+        shown = {k: ("<token>" if v == tok else v) for k, v in params.items()}
+        lines.append(f"[poly data-api] {shown}: status={r.status} bytes={len(r.text)} {clean(r.text)[:500]}")
+    r = common.http_get("https://api.elections.kalshi.com/trade-api/v2/series", max_bytes=12_000_000, timeout=60)
+    lines.append(f"[kalshi series] status={r.status} bytes={len(r.text)} {clean(r.text)[:300]}")
+    try:
+        ser = r.json().get("series", [])
+        lines.append(f"    series count={len(ser)} keys={sorted(ser[0].keys()) if ser else '-'}")
+        hits = [x for x in ser if re.search(r"iran|hormuz|oil|brent|crude|opec|israel|netanyahu|war powers|ceasefire", json.dumps(x), re.I)]
+        lines.append(f"    matching series={len(hits)}: " + "; ".join(f"{x.get('ticker')}:{(x.get('title') or '')[:40]}" for x in hits[:60]))
+    except Exception as exc:  # noqa: BLE001
+        lines.append(f"    series parse failed {exc}")
+    r = common.http_get("https://api.elections.kalshi.com/trade-api/v2/events", params={"series_ticker": "KXWTIMAX", "with_nested_markets": "true", "limit": 5})
+    lines.append(f"[kalshi events by series, no status] status={r.status} bytes={len(r.text)} events={len((r.json() or {}).get('events', [])) if r.ok else '-'}")
+
+
 def snippets(text: str, pattern: str, width: int = 400, limit: int = 4) -> list:
     out = []
     for m in re.finditer(pattern, text, flags=re.I):
@@ -191,6 +228,7 @@ def main() -> int:
         lines.append("[oilpriceapi] OILPRICE_API_KEY not set in this run; skipped")
     try:
         round2(lines, now)
+        round3(lines, now)
     except Exception as exc:  # noqa: BLE001
         lines.append(f"round2 failed: {type(exc).__name__}: {str(exc)[:200]}")
     OUT.write_text("\n".join(lines) + "\n")
