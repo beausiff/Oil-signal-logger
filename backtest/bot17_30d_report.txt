@@ -7,7 +7,8 @@ ONE MONTH, AND FEW TRADES, IS FAR TOO LITTLE TO PROVE ANYTHING. Nothing below is
 
 COST AND CAPS
 model calls (from the counter file): 96 of 2200; usage cost from the logged tokens: $1.23 of $24.00; USNI requests: 2 of 200; new NewsAPI.ai requests: 0
-answers cached: extraction 48 ok of 48, forecast 48 ok of 48. Mean cost an hour (both calls): $0.0514
+answers cached (this prompt version): extraction 24 ok of 24, forecast 24 ok of 24; all versions together (two 24 hour smoke runs of earlier prompt wording are in the file): 96 answers.
+mean cost an hour for the two live calls, this prompt version: $0.0250 (the live target is under $0.03)
 hours with a forecast: 24 of 24
 
 USNI POSITIONS (src/military.py, the weekly Fleet and Marine Tracker through news.usni.org's WordPress JSON API)
@@ -34,8 +35,9 @@ weekly pages parsed: 7 (all published up to the end of the month; the hours befo
 
 2. THE RULES AND THE BAR (chosen on the FIRST half only, 2 to 16 Nov)
    Rules: enter at |score| of the bar or more with confidence medium or high (src.rules.decide); leave at the stated catalyst time plus 2 hours, or, if no future catalyst time is given, at the forecast's horizon (24h by default), never beyond 72h; the 3% trailing stop and Friday close of the locked rules; no reversal exit; costs through src.rules.trade_pnl; roll layer on. The +2 hour margin was fixed before any result was seen.
-   Selection rule (fixed in advance): among bars 3, 4, 5, 6 with at least 3 first half trades, the highest first half ending balance, ties to the higher bar; if none qualifies, bar 4.
+   Selection rule (fixed in advance): among bars 2, 3, 4, 5, 6 with at least 3 first half trades, the highest first half ending balance, ties to the higher bar; if none qualifies, bar 4.
    First half, every bar (start $100):
+     bar 2: $104.93, 0 trades, 0 winners
      bar 3: $100.00, 0 trades, 0 winners
      bar 4: $100.00, 0 trades, 0 winners
      bar 5: $100.00, 0 trades, 0 winners
@@ -58,6 +60,7 @@ weekly pages parsed: 7 (all published up to the end of the month; the hours befo
    Buy and hold (roll adjusted)           93.90       -       -
 
    Every bar on the second half, for transparency only (NOT used to choose anything; the bar above was fixed on the first half):
+     bar 2: $100.00, 0 trades, 0 winners
      bar 3: $100.00, 0 trades, 0 winners
      bar 4: $100.00, 0 trades, 0 winners
      bar 5: $100.00, 0 trades, 0 winners

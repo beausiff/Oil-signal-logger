@@ -55,7 +55,9 @@ MAX_USNI_REQUESTS = 200
 MAX_RUNTIME_MINUTES = 128
 MAX_FAILED_IN_A_ROW = 5
 SPLIT = "2026-11-17T00:00:00+00:00"          # first half: 2 to 16 Nov; second half: 17 Nov to 1 Dec
-BAR_CANDIDATES = (3, 4, 5, 6)
+# 2 was added to the candidates after the 24 hour smoke run showed forecasts rarely beyond +/-3; the list
+# was fixed before the full month was run.
+BAR_CANDIDATES = (2, 3, 4, 5, 6)
 MIN_TRADES_TO_CHOOSE = 3
 DEFAULT_BAR = 4
 USNI_AFTER = datetime(2026, 10, 14, tzinfo=timezone.utc)
@@ -638,8 +640,13 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
       % (calls_used, MAX_CALLS, spend, MAX_SPEND_USD, usni_used, MAX_USNI_REQUESTS))
     ext = [e for e in cache.entries if e["kind"] == "extract"]
     fc = [e for e in cache.entries if e["kind"] == "forecast"]
-    w("answers cached: extraction %d ok of %d, forecast %d ok of %d. Mean cost an hour (both calls): $%.4f"
-      % (sum(1 for e in ext if e["ok"]), len(ext), sum(1 for e in fc if e["ok"]), len(fc), spend / max(1, len({e["run_utc"] for e in cache.entries}))))
+    mine = [e for e in cache.entries if e.get("prompt") == anticipation.prompt_label()]
+    mine_cost = sum(scorer.Usage(input_tokens=e["usage"]["in"], output_tokens=e["usage"]["out"]).cost_usd for e in mine)
+    w("answers cached (this prompt version): extraction %d ok of %d, forecast %d ok of %d; all versions together (two 24 hour smoke runs of earlier prompt wording are in the file): %d answers."
+      % (sum(1 for e in ext if e["ok"] and e in mine), sum(1 for e in ext if e in mine), sum(1 for e in fc if e["ok"] and e in mine),
+         sum(1 for e in fc if e in mine), len(cache.entries)))
+    w("mean cost an hour for the two live calls, this prompt version: $%.4f (the live target is under $0.03)"
+      % (mine_cost / max(1, len({e["run_utc"] for e in mine}))))
     w("hours with a forecast: %d of %d" % (len(scored), n))
     w("")
 

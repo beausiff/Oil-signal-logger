@@ -458,3 +458,49 @@ de-escalation scores as far down as a building crisis scores up).
 * The feed B twins and the feed B pairs stay on scorer A.
 * Sanity check on the banked month: `backtest/scorer_b_30d_report.txt` (workflow `backtest_scorer_b`,
   one off queue, at most 750 model calls).
+
+
+## Bot 17: Anticipation (cohort 3, paper only, starts late)
+
+Bot 17 tries to get AHEAD of the price. The other bots read the news and react; Bot 17 keeps a log of
+what is coming (a vote, an election or a leadership change, a deadline, an OPEC+ meeting, talks, a
+carrier group on its way), reads the last week of the story and where the US carriers are, and forecasts
+Brent over the next 24 hours, naming the event that drives the forecast.
+
+* **Event log** (`src/events.py`, tab `bot17_events`, rewritten each run, backed up to `backup/`). Each
+  run a model call (`prompts/anticipation_extract_system.md`) reads the new headlines into structured
+  items: event, window, likely direction for Brent, probability, the exact source headline, first seen
+  time. Items whose source headline is not among the headlines it was given are dropped; repeats are
+  merged; events that are over expire. Static calendar (`data/recurring_events.csv`, `data/opec_meetings.csv`):
+  the weekly EIA report (Wednesday 10:30 New York), the API estimate and the CFTC report are added at read
+  time, not stored.
+* **Seven day trend** (`src/trend.py`): price change over 24h, 3d and 7d, mean news score by UTC day and
+  each day's lead headline, from rows already logged. No model call.
+* **Carrier positions** (`src/military.py`, tab `bot17_military`): the weekly USNI News Fleet and Marine
+  Tracker. The tracker pages sit behind a Cloudflare check that refuses GitHub Actions (HTTP 403), but
+  news.usni.org's WordPress JSON API serves the same post text, one request, and is parsed into carriers
+  by region (CENTCOM, Mediterranean, Indian Ocean, elsewhere), with what changed since the previous
+  week. Fetched at most every 6 hours. If it fails the prompt says so and Bot 17 has only the carrier and
+  deployment items its event extraction reads from headlines.
+* **Forecast** (`prompts/anticipation_system.md`): the same -10 to +10 scale, as an expected 24 hour move,
+  plus `horizon_b17`, `driver_event_b17` and `expected_timing_b17`. Written to be symmetric, to position
+  before a scheduled catalyst, and to fade a move that is already priced. Same model and effort as the other
+  scorers; max tokens 3000 instead of 2000.
+* **Columns** (appended at the END of `signals`): `score_b17`, `confidence_b17`, `direction_b17`,
+  `horizon_b17`, `driver_event_b17`, `expected_timing_b17`, `reasoning_b17`, `scorer_b17_version`,
+  `b17_notes` (counts, tokens and cost of the two calls, where the carrier data came from).
+* **Cost and failure**: two calls a run, about 2.6 cents an hour. Strictly fail soft (`anticipation.live_fields`
+  never raises): any failure leaves the columns blank, which means Bot 17 sees no signal that hour, and
+  the hourly run, Bot 1, the other bots and the OANDA mirror are untouched. Whole step budget
+  `BOT17_BUDGET_SECONDS`; off switch `BOT17_ENABLED` in `src/config.py`.
+* **Rules** (`scripts/bot17.py`): enter at |score| of the bar with medium or high confidence; leave 2 hours
+  after the catalyst time the forecast names, or at its horizon (24h default, 72h cap); the 3% trailing stop
+  and Friday close; no reversal exit; costs through `rules.trade_pnl`, roll layer on. The bar was chosen on
+  the first half of the banked month only.
+* **Not part of the race.** Cohort 3 starts at its first logged forecast. It is shown on the leaderboard,
+  its json, its tab and the race page, labelled as starting late, and compared only with "Bot 1 over the same
+  window" (Bot 1 as it trades, on scorer B) and buy and hold over those same hours. It is not in
+  `BOTS`, `NEW_BOTS` or `ALL_BOTS`, never ranks against Bots 1 to 16, and has no luck p.
+* **Backtest** on the banked month: `backtest/bot17_30d_report.txt` (workflow `backtest_bot17`, one off queue
+  `oil-pilot`, at most 2,200 model calls and USD 24, 200 USNI requests, zero new NewsAPI.ai requests).
+  One month is far too little to prove anything either way.
