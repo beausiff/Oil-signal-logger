@@ -1,10 +1,10 @@
 {
  "benchmark": {
-  "balance_now": 97.1612,
+  "balance_now": 97.3443,
   "first_price": 87.36,
-  "last_price": 84.88,
-  "pct": -2.8388,
-  "usd": -2.48
+  "last_price": 85.04,
+  "pct": -2.6557,
+  "usd": -2.32
  },
  "bots": [
   {
@@ -73,7 +73,7 @@
   },
   {
    "balance": 102.9249,
-   "balance_now": 93.8639,
+   "balance_now": 94.0412,
    "cohort": 1,
    "key": "calendar",
    "label": "Bot 5B: Calendar only",
@@ -83,7 +83,7 @@
     "entry_price": 92.91,
     "entry_utc": "2026-12-07T06:05:36.174814+00:00",
     "side": "long",
-    "unrealised_usd": -8.1793
+    "unrealised_usd": -8.0193
    },
    "scorer": "A",
    "total_pct": 2.9325,
@@ -370,10 +370,10 @@
   "state": "not started"
  },
  "feed_b_start": "2026-11-25T13:05:38.492742+00:00",
- "generated_utc": "2026-12-11T11:05:35.330232+00:00",
+ "generated_utc": "2026-12-11T12:05:37.556818+00:00",
  "paired": {
-  "common_end": "2026-12-11T11:05:35.330232+00:00",
-  "common_rows": 380,
+  "common_end": "2026-12-11T12:05:37.556818+00:00",
+  "common_rows": 381,
   "common_start": "2026-11-25T13:05:38.492742+00:00",
   "pairs": [
    {
@@ -402,9 +402,9 @@
     "b_balance": 94.7316,
     "b_label": "Bot 3B: Lower bar",
     "b_trades": 4,
-    "diff": -5.9302,
+    "diff": -5.7451,
     "key": "lower_bar",
-    "main_balance": 100.6618,
+    "main_balance": 100.4767,
     "main_label": "Bot 3: Lower bar",
     "main_trades": 4,
     "number": 3
@@ -413,20 +413,20 @@
     "b_balance": 94.7316,
     "b_label": "Bot 4B: Lower bar + hold longer",
     "b_trades": 4,
-    "diff": -5.9302,
+    "diff": -5.7451,
     "key": "lower_bar_hold",
-    "main_balance": 100.6618,
+    "main_balance": 100.4767,
     "main_label": "Bot 4: Lower bar + hold longer",
     "main_trades": 4,
     "number": 4
    },
    {
-    "b_balance": 93.8639,
+    "b_balance": 94.0412,
     "b_label": "Bot 5B: Calendar only",
     "b_trades": 2,
     "diff": 0.0,
     "key": "calendar",
-    "main_balance": 93.8639,
+    "main_balance": 94.0412,
     "main_label": "Bot 5: Calendar only",
     "main_trades": 2,
     "number": 5
@@ -444,7 +444,7 @@
    }
   ]
  },
- "race_rows": 380,
+ "race_rows": 381,
  "race_start": "2026-11-25T13:05:38.492742+00:00",
  "scorer_b_switch_utc": "",
  "started": true
