@@ -131,3 +131,70 @@ def test_an_answer_from_another_prompt_version_is_not_reused_but_still_counts_as
     open(path, "w").write("\n".join(json.dumps(l) for l in lines) + "\n")
     again = bb.CallCache(path)
     assert again.hits == {} and again.spend_usd() > 0
+
+
+def deterministic_ask():
+    """A scripted model whose answers depend only on the message, so the order of calls cannot matter."""
+    import hashlib
+
+    def ask(kind, system, user, parse):
+        key = int(hashlib.sha256((kind + user).encode()).hexdigest(), 16)
+        if kind == "extract":
+            line = [l for l in user.splitlines() if l.startswith("- [")]
+            title = line[0].split("] ", 1)[1] if line else ""
+            day = user.split("<now_utc>")[1][:10]
+            payload = {"events": [{"event": "Talks on %s" % title[:40], "category": "talks", "start_utc": "%sT23:00:00Z" % day,
+                                   "end_utc": "%sT23:30:00Z" % day, "timing_text": "tonight", "direction": "down", "probability": 0.5,
+                                   "source_headline": title, "existing_id": None}] if title and key % 3 else [], "updates": []}
+        else:
+            payload = {"score": (key % 11) - 5, "confidence": "medium", "direction": "neutral", "horizon_hours": 24,
+                       "driver_event": "d%d" % (key % 7), "expected_timing": "none", "key_headlines": [],
+                       "new_information": True, "reasoning": "scripted"}
+        text = json.dumps(payload)
+        return parse(text), scorer.Usage(input_tokens=1000, output_tokens=100, attempts=1), text
+    return ask
+
+
+def test_the_two_thread_replay_gives_exactly_the_sequential_answer():
+    rows, heads = bb.load_rows()[:70], bb.load_headlines()
+    seq = bb.replay(rows, heads, [], deterministic_ask(), bb.ThreadCurrent())
+    par = bb.replay_pipelined(rows, heads, [], deterministic_ask(), bb.ThreadCurrent(), lead=3)
+    assert par.done == seq.done == 70
+    keep = ["run_utc", "score_b17", "confidence_b17", "driver_event_b17", "b17_notes"]
+    assert [{k: r[k] for k in keep} for r in par.rows_out] == [{k: r[k] for k in keep} for r in seq.rows_out]
+    assert sorted(par.history) == sorted(seq.history)
+
+
+def test_the_two_thread_replay_stops_cleanly_on_a_cap_and_resumes(tmp_path):
+    rows, heads = bb.load_rows()[:30], bb.load_headlines()
+    cache = bb.CallCache(str(tmp_path / "c.jsonl"))
+    calls = bb.LockedCounter(str(tmp_path / "n.txt"), 20, "model call")
+    answers = deterministic_ask()
+
+    class Client:
+        """A model client that answers like deterministic_ask, for call_json."""
+        def __init__(self):
+            self.messages = self
+
+        def create(self, **kw):
+            user = kw["messages"][0]["content"]
+            kind = "extract" if "<open_events_in_the_log>" in user else "forecast"
+            parse = anticipation.parse_extraction if kind == "extract" else anticipation.parse_forecast
+            _, _, text = answers(kind, "", user, parse)
+
+            class R:
+                usage = type("U", (), {"input_tokens": 1000, "output_tokens": 100})()
+                content = [type("B", (), {"type": "text", "text": text})()]
+            return R()
+
+    client = bf.CountedClient(Client(), calls)
+    cur = bb.ThreadCurrent()
+    res = bb.replay_pipelined(rows, heads, [], bb.make_ask(cache, cur, client, calls, {}), cur, lead=2)
+    assert res.stopped and "cap" in res.stopped and 0 < res.done < 30 and calls.used <= 20
+    again = bb.CallCache(str(tmp_path / "c.jsonl"))
+    calls2 = bb.LockedCounter(str(tmp_path / "n2.txt"), 200, "model call")
+    cur2 = bb.ThreadCurrent()
+    res2 = bb.replay_pipelined(rows, heads, [], bb.make_ask(again, cur2, bf.CountedClient(Client(), calls2), calls2, {}), cur2, lead=2)
+    assert res2.done == 30 and not res2.stopped
+    ref = bb.replay(rows, heads, [], deterministic_ask(), bb.ThreadCurrent())
+    assert [r["score_b17"] for r in res2.rows_out] == [r["score_b17"] for r in ref.rows_out]

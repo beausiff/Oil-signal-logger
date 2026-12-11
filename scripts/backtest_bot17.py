@@ -27,6 +27,7 @@ import os
 import re
 import statistics
 import sys
+import threading
 import time
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -163,11 +164,37 @@ class CallCache:
                    for e in self.entries)
 
 
-def make_ask(cache: CallCache, current: Dict[str, str], client, calls: Optional[bf.RequestCounter],
+class ThreadCurrent:
+    """current["run_utc"] that each thread sets for itself: the extraction and forecast threads work on different hours."""
+
+    def __init__(self):
+        self._local = threading.local()
+
+    def __setitem__(self, key, value):
+        setattr(self._local, key, value)
+
+    def __getitem__(self, key):
+        return getattr(self._local, key)
+
+
+class LockedCounter(bf.RequestCounter):
+    """The same file counter, safe to share between the two threads."""
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self._lock = threading.Lock()
+
+    def consume(self) -> None:
+        with self._lock:
+            super().consume()
+
+
+def make_ask(cache: CallCache, current, client, calls: Optional[bf.RequestCounter],
              budget: Dict[str, object]):
     """The ask that run_step is given. A cached answer is parsed again and replayed; otherwise,
     when a client is allowed, the real model is called (every attempt counted in a file first)."""
     streak = {"failed": 0}
+    lock = threading.Lock()
 
     def ask(kind, system, user, parse):
         run_utc = current["run_utc"]
@@ -182,15 +209,17 @@ def make_ask(cache: CallCache, current: Dict[str, str], client, calls: Optional[
             if budget.get("strict"):
                 raise bf.StopSimulation("no cached answer for %s %s and scoring is off" % (run_utc, kind))
             return None, scorer.Usage(error="not_cached"), ""
-        if calls.remaining < 2:
-            raise bf.StopSimulation("model call cap reached: %d of %d calls used" % (calls.used, calls.cap))
-        if cache.spend_usd() >= MAX_SPEND_USD:
-            raise bf.StopSimulation("spend cap reached: $%.2f of $%.2f" % (cache.spend_usd(), MAX_SPEND_USD))
+        with lock:
+            if calls.remaining < 2:
+                raise bf.StopSimulation("model call cap reached: %d of %d calls used" % (calls.used, calls.cap))
+            if cache.spend_usd() >= MAX_SPEND_USD:
+                raise bf.StopSimulation("spend cap reached: $%.2f of $%.2f" % (cache.spend_usd(), MAX_SPEND_USD))
         parsed, usage, text = anticipation.call_json(client, system, user, parse)
-        cache.record(run_utc, kind, parsed is not None, text, usage)
-        streak["failed"] = 0 if parsed is not None else streak["failed"] + 1
-        if streak["failed"] >= MAX_FAILED_IN_A_ROW:
-            raise bf.StopSimulation("%d model calls failed in a row (%s)" % (streak["failed"], bf.redact(usage.error)[:100]))
+        with lock:
+            cache.record(run_utc, kind, parsed is not None, text, usage)
+            streak["failed"] = 0 if parsed is not None else streak["failed"] + 1
+            if streak["failed"] >= MAX_FAILED_IN_A_ROW:
+                raise bf.StopSimulation("%d model calls failed in a row (%s)" % (streak["failed"], bf.redact(usage.error)[:100]))
         return parsed, usage, text
     return ask
 
@@ -250,21 +279,114 @@ def replay(rows: List[dict], by_run: Dict[str, List[dict]], states: List[dict], 
     return out
 
 
+def replay_pipelined(rows: List[dict], by_run: Dict[str, List[dict]], states: List[dict], ask, current,
+                     limit: Optional[int] = None, deadline: Optional[float] = None, lead: int = 8) -> Replay:
+    """The same replay with two threads: one reads each hour's headlines into the event log (every hour
+    needs the log of the hour before), the other makes the forecast once its hour's log is ready (every
+    forecast needs the forecasts before it). Every prompt is exactly what the sequential replay builds,
+    so the answers are interchangeable and the cache is shared; this only halves the wall clock time.
+    The extraction thread stays at most `lead` hours ahead, so a stop wastes little."""
+    out = Replay()
+    adj = rolls.adjust_rows(rows)
+    n = len(rows) if limit is None else min(limit, len(rows))
+    ext: Dict[int, tuple] = {}
+    cond = threading.Condition()
+    halt = {"msg": "", "done": 0}
+
+    def extractor():
+        try:
+            log: List[events.Event] = []
+            for i in range(n):
+                with cond:
+                    while i - halt["done"] > lead and not halt["msg"]:
+                        cond.wait(0.5)
+                    if halt["msg"]:
+                        return
+                if deadline is not None and time.monotonic() > deadline:
+                    raise bf.StopSimulation("runtime budget reached, rerun to continue")
+                current["run_utc"] = rows[i]["run_utc"]
+                now = outcomes.parse_utc(rows[i]["run_utc"])
+                res = anticipation.extract_step(now, by_run.get(rows[i]["run_utc"], []), log, ask, window_minutes_of(rows[i]))
+                log = res[0]
+                with cond:
+                    ext[i] = res
+                    cond.notify_all()
+        except bf.StopSimulation as exc:
+            with cond:
+                halt["msg"] = halt["msg"] or str(exc)
+                cond.notify_all()
+        except Exception as exc:  # noqa: BLE001
+            with cond:
+                halt["msg"] = halt["msg"] or "extractor crashed: %s: %s" % (type(exc).__name__, str(exc)[:120])
+                cond.notify_all()
+
+    thread = threading.Thread(target=extractor, daemon=True)
+    thread.start()
+    last: List[dict] = []
+    try:
+        for i in range(n):
+            with cond:
+                while i not in ext and not halt["msg"]:
+                    cond.wait(0.5)
+                if i not in ext:
+                    break
+                log, counts, notes, usages, raw, messages = ext[i]
+            row, arow = rows[i], adj[i]
+            now = outcomes.parse_utc(row["run_utc"])
+            current["run_utc"] = row["run_utc"]
+            state = military.latest_before(states, now)
+            mil_text = military.render(state, now, state.get("published_utc", "") if state else "", "not fetched")
+            out.mil_by_run[row["run_utc"]] = state["published_utc"] if state else ""
+            fresh = by_run.get(row["run_utc"], [])
+            try:
+                forecast, f_usages, f_notes, f_raw, f_msgs = anticipation.forecast_step(
+                    now, fresh, log, adj[:i], mil_text, outcomes.to_float(row.get("brent_price")), last, ask,
+                    window_minutes_of(row))
+            except bf.StopSimulation as exc:
+                with cond:
+                    halt["msg"] = halt["msg"] or str(exc)
+                break
+            result = anticipation.StepResult(log, forecast, counts, dict(usages, **f_usages), notes + f_notes, {}, {})
+            for ev in log:
+                out.history[ev.id] = ev
+            cols = anticipation.forecast_columns(result, ("usni:%s" % state["published_utc"][:10]) if state else "none")
+            out.rows_out.append(dict(arow, **cols))
+            out.log = log
+            if cols["score_b17"] != "":
+                last.append({"run_utc": row["run_utc"], "score_b17": cols["score_b17"],
+                             "driver_event_b17": cols["driver_event_b17"], "expected_timing_b17": cols["expected_timing_b17"]})
+            out.done += 1
+            with cond:
+                halt["done"] = out.done
+                cond.notify_all()
+    finally:
+        with cond:
+            if out.done < n and not halt["msg"]:
+                halt["msg"] = "stopped"
+            cond.notify_all()
+        thread.join(timeout=30)
+    if limit is not None and out.done >= n and n < len(rows):
+        out.stopped = "hour limit %d" % limit
+    elif out.done < n:
+        out.stopped = halt["msg"]
+    return out
+
+
 def run_main(limit: Optional[int]) -> int:
     rows, by_run, (states, usni_used) = load_rows(), load_headlines(), load_usni_states()
     cache = CallCache()
-    calls = bf.RequestCounter(CALLS_PATH, MAX_CALLS, "model call")
+    calls = LockedCounter(CALLS_PATH, MAX_CALLS, "model call")
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
         say("NO KEY: only cached answers can be used")
         client = None
     else:
         client = bf.CountedClient(anticipation.make_client(timeout=60.0), calls)
-    current: Dict[str, str] = {}
+    current = ThreadCurrent()
     say("plan: %d hours (limit %s), %d USNI states, model calls used %d of %d, spend so far $%.2f of $%.2f, cached answers %d"
         % (len(rows), limit, len(states), calls.used, calls.cap, cache.spend_usd(), MAX_SPEND_USD, len(cache.hits)))
     ask = make_ask(cache, current, client, calls, {})
-    res = replay(rows, by_run, states, ask, current, limit=limit,
-                 deadline=time.monotonic() + MAX_RUNTIME_MINUTES * 60)
+    res = replay_pipelined(rows, by_run, states, ask, current, limit=limit,
+                           deadline=time.monotonic() + MAX_RUNTIME_MINUTES * 60)
     say("replay: %d of %d hours%s; model calls %d of %d; spend $%.2f" % (
         res.done, len(rows), ("; stopped: %s" % res.stopped) if res.stopped else "", calls.used, calls.cap, cache.spend_usd()))
     write_outputs(res)

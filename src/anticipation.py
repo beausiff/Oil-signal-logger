@@ -241,21 +241,16 @@ class StepResult:
         return round(sum(u.cost_usd for u in self.usages.values()), 6)
 
 
-def run_step(now: datetime, fresh: Sequence[dict], log: Sequence[Event], rows: Sequence[dict],
-             military_text: str, price_now: Optional[float], last_forecasts: Sequence[dict], ask: Ask,
-             window_minutes: Optional[int] = None, forecast_always: bool = False) -> StepResult:
-    """Extraction, merge, expiry, forecast. `rows` are logged signal rows (roll adjusted) from
-    before `now`; `ask(kind, system, user, parse)` makes or replays one model call.
-
-    The log passed back is the log AFTER this run's extraction, expired. A failed extraction
-    leaves the log as it was (plus expiry); a failed forecast leaves forecast None."""
+def extract_step(now: datetime, fresh: Sequence[dict], log: Sequence[Event], ask: Ask,
+                 window_minutes: Optional[int] = None):
+    """Step 1: expire, read this hour's headlines into the log. Returns
+    (log after, counts, notes, usages, raw, messages). A failed extraction leaves the log as it was."""
     notes: List[str] = []
     usages: dict = {}
     raw: dict = {}
     messages: dict = {}
     counts = {"added": 0, "merged": 0, "updated": 0, "dropped": 0}
     current = events.expire(list(log), now)
-
     if fresh:
         msg = build_extraction_message(now, fresh, current, window_minutes)
         messages["extract"] = msg
@@ -278,22 +273,44 @@ def run_step(now: datetime, fresh: Sequence[dict], log: Sequence[Event], rows: S
             current, merged = events.merge(current, items, updates, now)
             counts.update(merged)
             current = events.expire(current, now)
+    return current, counts, notes, usages, raw, messages
 
+
+def forecast_step(now: datetime, fresh: Sequence[dict], current: Sequence[Event], rows: Sequence[dict],
+                  military_text: str, price_now: Optional[float], last_forecasts: Sequence[dict], ask: Ask,
+                  window_minutes: Optional[int] = None, forecast_always: bool = False):
+    """Step 2: the forecast, from the log as it stands after step 1. Returns
+    (forecast or None, usages, notes, raw, messages)."""
+    notes: List[str] = []
     open_near = [e for e in current if e.status == events.OPEN and events.parse_time(e.start_utc)
                  and events.parse_time(e.start_utc) <= now + timedelta(hours=72)]
     if not (fresh or open_near or forecast_always):
         notes.append("no_news_no_events")
-        return StepResult(current, None, counts, usages, notes, raw, messages)
-
+        return None, {}, notes, {}, {}
     trend_text = trend.summarise(rows, now)
     price_text = trend.price_path(rows, now, price_now)
     fmsg = build_forecast_message(now, fresh, current, trend_text, military_text, price_text, last_forecasts, window_minutes)
-    messages["forecast"] = fmsg
     parsed, usage, text = ask("forecast", load_forecast_prompt(), fmsg, parse_forecast)
-    usages["forecast"], raw["forecast"] = usage, text
     if parsed is None:
         notes.append("forecast_failed:%s" % (usage.error or "unknown"))
-    return StepResult(current, parsed, counts, usages, notes, raw, messages)
+    return parsed, {"forecast": usage}, notes, {"forecast": text}, {"forecast": fmsg}
+
+
+def run_step(now: datetime, fresh: Sequence[dict], log: Sequence[Event], rows: Sequence[dict],
+             military_text: str, price_now: Optional[float], last_forecasts: Sequence[dict], ask: Ask,
+             window_minutes: Optional[int] = None, forecast_always: bool = False) -> StepResult:
+    """Extraction, merge, expiry, forecast. `rows` are logged signal rows (roll adjusted) from
+    before `now`; `ask(kind, system, user, parse)` makes or replays one model call.
+
+    The log passed back is the log AFTER this run's extraction, expired. A failed extraction
+    leaves the log as it was (plus expiry); a failed forecast leaves forecast None."""
+    current, counts, notes, usages, raw, messages = extract_step(now, fresh, log, ask, window_minutes)
+    forecast, f_usages, f_notes, f_raw, f_messages = forecast_step(
+        now, fresh, current, rows, military_text, price_now, last_forecasts, ask, window_minutes, forecast_always)
+    usages.update(f_usages)
+    raw.update(f_raw)
+    messages.update(f_messages)
+    return StepResult(current, forecast, counts, usages, notes + f_notes, raw, messages)
 
 
 def forecast_columns(result: StepResult, mil_source: str) -> dict:
