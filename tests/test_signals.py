@@ -106,20 +106,17 @@ def test_parse_poly_history_both_shapes():
     assert pm.parse_poly_history({"error": "x"}) == [] and pm.parse_poly_history(None) == []
 
 
-def test_poly_history_remembers_working_variant():
+def test_poly_history_windows_a_long_range():
     seen = []
 
     def get(url, params=None, **kw):
         seen.append(dict(params))
-        if "interval" in params:
-            return resp({"data": [{"timestamp": int(NOW.timestamp()) - 3600, "price": 0.5}]})
-        return common.Resp(status=400, text="{}", url=url)
-    variant = [None]
-    pts = pm.poly_history("tok", NOW - timedelta(days=1), NOW, get, variant=variant)
-    assert pts and variant == [1]
-    seen.clear()
-    pm.poly_history("tok", NOW - timedelta(days=1), NOW, get, variant=variant)
-    assert len(seen) == 1                                  # only the known good spelling is asked again
+        if params["end"] - params["start"] > 15 * 86400:
+            return common.Resp(status=400, text="{}", url=url)
+        return resp({"data": [{"timestamp": params["start"] + 3600, "price": 0.5}]})
+    pts = pm.poly_history("tok", NOW - timedelta(days=40), NOW, get)
+    assert len(seen) == 3 and all(s["end"] - s["start"] <= 14 * 86400 for s in seen)
+    assert len(pts) == 3 and pts == sorted(pts)
 
 
 def test_kalshi_prob_and_candles():

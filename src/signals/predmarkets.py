@@ -189,32 +189,31 @@ def parse_poly_history(payload) -> List[Tuple[datetime, float]]:
     return sorted(out)
 
 
-HISTORY_VARIANTS = [
-    # documented 2026-12 spelling: token_id, start, end (unix seconds), bucket_seconds; answer {"data":[{"timestamp","price"}]}
-    lambda tok, a, b, fid: (f"{DATA_API}/v2/prices-history", {"token_id": tok, "start": a, "end": b, "bucket_seconds": fid * 60}),
-    lambda tok, a, b, fid: (f"{DATA_API}/v2/prices-history", {"token_id": tok, "interval": "max", "bucket_seconds": fid * 60}),
-]
+MAX_SPAN_DAYS = 14        # the v2 endpoint refuses a start to end span over 15 days
 
 
 def poly_history(token: str, start: datetime, end: datetime, get: Callable = http_get, fidelity: int = 60,
                  variant: Optional[List[int]] = None, log: Optional[List[str]] = None) -> List[Tuple[datetime, float]]:
-    """Hourly points for one token. Tries the request spellings in order and remembers the one that worked
-    in `variant` (a one element list the caller keeps across markets)."""
-    order = list(range(len(HISTORY_VARIANTS)))
-    if variant and variant[0] is not None:
-        order = [variant[0]]
-    for i in order:
-        url, params = HISTORY_VARIANTS[i](token, int(start.timestamp()), int(end.timestamp()), fidelity)
-        r = get(url, params=params)
+    """Hourly points for one outcome token from data-api.polymarket.com/v2/prices-history
+    (token_id, start, end in unix seconds, bucket_seconds; answer {"data":[{"timestamp","price"}]}).
+    A long range is cut into windows of at most MAX_SPAN_DAYS. `variant` is unused (kept for callers)."""
+    out: List[Tuple[datetime, float]] = []
+    t = start
+    while t < end:
+        t2 = min(end, t + timedelta(days=MAX_SPAN_DAYS))
+        r = get(f"{DATA_API}/v2/prices-history",
+                params={"token_id": token, "start": int(t.timestamp()), "end": int(t2.timestamp()), "bucket_seconds": fidelity * 60})
         if log is not None:
-            log.append(f"variant {i} status={r.status} bytes={len(r.text)} {r.text[:120]!r}" if not r.ok else f"variant {i} status={r.status} bytes={len(r.text)}")
+            log.append(f"{t:%m-%d}..{t2:%m-%d} status={r.status} bytes={len(r.text)}" + ("" if r.ok else f" {r.text[:120]!r}"))
         data = r.json() if r.ok else None
-        pts = parse_poly_history(data) if data is not None else []
-        if pts:
-            if variant is not None:
-                variant[:] = [i]
-            return [(t, p) for t, p in pts if start <= t <= end]
-    return []
+        out += parse_poly_history(data) if data is not None else []
+        t = t2
+    seen, uniq = set(), []
+    for tt, p in sorted(out):
+        if tt not in seen and start <= tt <= end:
+            seen.add(tt)
+            uniq.append((tt, p))
+    return uniq
 
 
 # --------------------------------------------------------------- kalshi --

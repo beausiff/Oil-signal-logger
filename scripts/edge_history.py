@@ -64,7 +64,7 @@ def main() -> int:
     rows = []
     done = 0
     for m in sorted((x for x in tracked if x["src"] == "polymarket"), key=lambda x: -x.get("volume", 0))[:MAX_POLY]:
-        pts = pm.poly_history(m["token"], H_START, H_END, get, 60, variant, vlog if done < 3 else None)
+        pts = pm.poly_history(m["token"], H_START, H_END, get, 60, variant, vlog if done < 2 else None)
         done += 1
         for t, p in pts:
             rows.append({"ts_utc": common.iso(t), "market_id": m["id"], "prob": p})
@@ -116,7 +116,8 @@ def main() -> int:
 
     # ---- shipping stress news counts (Google News RSS, one request per query per day)
     rows = []
-    days = [datetime(2026, 10, 31, tzinfo=timezone.utc) + timedelta(days=i) for i in range(33)]
+    have_news = (HIST / "gnews_ship_items.csv").exists()
+    days = [] if have_news else [datetime(2026, 10, 31, tzinfo=timezone.utc) + timedelta(days=i) for i in range(33)]
     counts = {}
     for name, query in shipping.QUERIES.items():
         n_items = 0
@@ -136,8 +137,12 @@ def main() -> int:
         if k not in seen:
             seen.add(k)
             uniq.append(r)
-    common.write_csv(HIST / "gnews_ship_items.csv", ["query", "published_utc", "title"], uniq)
-    lines.append(f"[shipping news counts] items per query (unique): " + ", ".join(f"{q}={sum(1 for r in uniq if r['query'] == q)}" for q in shipping.QUERIES) + f" over {len(days)} days; a feed returns at most about 100 items per request")
+    if not have_news:
+        common.write_csv(HIST / "gnews_ship_items.csv", ["query", "published_utc", "title"], uniq)
+    if not have_news:
+        lines.append(f"[shipping news counts] items per query (unique): " + ", ".join(f"{q}={sum(1 for r in uniq if r['query'] == q)}" for q in shipping.QUERIES) + f" over {len(days)} days; a feed returns at most about 100 items per request")
+    else:
+        lines.append("[shipping news counts] kept from the earlier pull (data/edge/history/gnews_ship_items.csv)")
 
     lines += ["", "requests used per host (cumulative, file data/edge/requests_used.csv): " + ", ".join(f"{k}={v}" for k, v in sorted(counter.counts.items()))]
     REPORT.write_text("\n".join(lines) + "\n")
