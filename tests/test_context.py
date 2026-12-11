@@ -652,14 +652,17 @@ def test_ensure_columns_appends_only_the_missing_header_cells_and_grows_the_grid
     ws = FakeWorksheet(old, cols=25)
     client, _ = make_client(ws)
     changes = client.ensure_columns(SIGNALS)
-    assert ws.resized == len(SCHEMAS[SIGNALS]) == 33
-    assert ws.updates == [("Z1:AG1", [["context_version", "vol20_pct", "ma200", "event_flags",
-                                       "score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version"]])]
+    assert ws.resized == len(SCHEMAS[SIGNALS]) == 42
+    assert ws.updates == [("Z1:AP1", [["context_version", "vol20_pct", "ma200", "event_flags",
+                                       "score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version",
+                                       "score_b17", "confidence_b17", "direction_b17", "horizon_b17",
+                                       "driver_event_b17", "expected_timing_b17", "reasoning_b17",
+                                       "scorer_b17_version", "b17_notes"]])]
     assert changes and "context_version" in changes[0]
 
 
 def test_ensure_columns_is_a_no_op_on_a_current_or_foreign_header():
-    current = FakeWorksheet(SCHEMAS[SIGNALS], cols=33)
+    current = FakeWorksheet(SCHEMAS[SIGNALS], cols=42)
     client, _ = make_client(current)
     assert client.ensure_columns(SIGNALS) == []
     assert current.updates == []
