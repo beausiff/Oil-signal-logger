@@ -1,0 +1,127 @@
+"""Reachability probe for every Bot 18 "Edge" source, run from GitHub Actions (the sandbox
+cannot reach most hosts). Writes backtest/edge_probe.txt (status, bytes, seconds, first
+bytes) and a truncated copy of each answer under data/edge/probe/ so the parsers can be
+written against what the sources really return. Keyless GETs only, about 60 requests in all.
+The one keyed call (OilPriceAPI commodity list) sends the key in a header and never prints it.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from src.signals import common
+
+OUT = common.ROOT / "backtest" / "edge_probe.txt"
+SAMPLES = common.EDGE_DIR / "probe"
+HEAD = 700
+
+
+def targets(now: datetime):
+    t1 = int((now - timedelta(days=45)).timestamp())
+    t2 = int(now.timestamp())
+    yield "polymarket", "gamma_markets", "https://gamma-api.polymarket.com/markets", {"limit": 3, "active": "true", "closed": "false", "order": "volume24hr", "ascending": "false"}, None
+    yield "polymarket", "gamma_search_iran", "https://gamma-api.polymarket.com/public-search", {"q": "iran", "limit_per_type": 5, "keep_closed_markets": 1}, None
+    yield "polymarket", "gamma_closed_nov", "https://gamma-api.polymarket.com/markets", {"limit": 3, "closed": "true", "end_date_min": "2026-11-01T00:00:00Z", "order": "volume", "ascending": "false"}, None
+    yield "kalshi", "events_open", "https://api.elections.kalshi.com/trade-api/v2/events", {"status": "open", "with_nested_markets": "true", "limit": 3}, None
+    yield "kalshi", "markets_open", "https://api.elections.kalshi.com/trade-api/v2/markets", {"status": "open", "limit": 3}, None
+    yield "kalshi", "markets_settled_nov", "https://api.elections.kalshi.com/trade-api/v2/markets", {"status": "settled", "min_close_ts": 1793577600, "limit": 3}, None
+    yield "fred", "ovx", "https://fred.stlouisfed.org/graph/fredgraph.csv", {"id": "OVXCLS", "cosd": "2026-11-20"}, None
+    yield "cftc", "disagg_futures_brent", "https://publicreporting.cftc.gov/resource/72hh-3qpy.json", {"$limit": 3, "$where": "market_and_exchange_names like '%BRENT%'", "$order": "report_date_as_yyyy_mm_dd DESC"}, None
+    yield "cftc", "disagg_futures_crude", "https://publicreporting.cftc.gov/resource/72hh-3qpy.json", {"$limit": 5, "$where": "market_and_exchange_names like '%CRUDE%' AND report_date_as_yyyy_mm_dd > '2026-11-15'", "$select": "report_date_as_yyyy_mm_dd,market_and_exchange_names,cftc_contract_market_code,m_money_positions_long_all,m_money_positions_short_all,open_interest_all"}, None
+    yield "ice_cot", "ice_cot_hist_2026", "https://www.ice.com/publicdocs/futures/COTHist2026.csv", None, None
+    yield "yahoo", "BZ=F", "https://query1.finance.yahoo.com/v8/finance/chart/BZ=F", {"interval": "60m", "period1": t1, "period2": t2}, None
+    yield "yahoo", "FRO", "https://query1.finance.yahoo.com/v8/finance/chart/FRO", {"interval": "60m", "period1": t1, "period2": t2}, None
+    yield "yahoo", "OVX", "https://query1.finance.yahoo.com/v8/finance/chart/%5EOVX", {"interval": "60m", "period1": t1, "period2": t2}, None
+    yield "yahoo", "BZ_second_month", "https://query1.finance.yahoo.com/v8/finance/chart/BZF27.NYM", {"interval": "1d", "range": "5d"}, None
+    yield "stooq", "fro_daily", "https://stooq.com/q/d/l/", {"s": "fro.us", "i": "d"}, None
+    yield "adsb", "adsb.lol_mil", "https://api.adsb.lol/v2/mil", None, None
+    yield "adsb", "airplanes.live_mil", "https://api.airplanes.live/v2/mil", None, None
+    yield "adsb", "opensky_gulf", "https://opensky-network.org/api/states/all", {"lamin": 22, "lomin": 44, "lamax": 31, "lomax": 60}, None
+    yield "airspace", "easa_czib", "https://www.easa.europa.eu/en/domains/air-operations/czibs", None, None
+    yield "airspace", "safeairspace", "https://safeairspace.net/", None, None
+    yield "airspace", "faa_notam_api", "https://external-api.faa.gov/notamapi/v1/notams", {"icaoLocation": "OIIX"}, None
+    yield "shipping", "jwc", "https://www.lmalloyds.com/LMA/Underwriting/Marine/Joint_War_Committee/LMA/Underwriting/Marine/Joint_War_Committee.aspx", None, None
+    yield "shipping", "ukmto_incidents", "https://www.ukmto.org/recent-incidents", None, None
+    yield "shipping", "jmic", "https://www.cusnc.navy.mil/Maritime-Security/JMIC/", None, None
+    for name, url in FAST_FEEDS:
+        yield "fast", name, url, None, None
+
+
+FAST_FEEDS = [
+    ("timesofisrael", "https://www.timesofisrael.com/feed/"),
+    ("jpost_headlines", "https://www.jpost.com/rss/rssfeedsheadlines.aspx"),
+    ("jpost_front", "https://www.jpost.com/rss/rssfeedsfrontpage.aspx"),
+    ("presstv", "https://www.presstv.ir/rss.xml"),
+    ("irna_en", "https://en.irna.ir/rss"),
+    ("tasnim_en", "https://www.tasnimnews.com/en/rss/feed/0/7/0/all-stories"),
+    ("mehr_en", "https://en.mehrnews.com/rss"),
+    ("whitehouse_briefings", "https://www.whitehouse.gov/briefings-statements/feed/"),
+    ("whitehouse_actions", "https://www.whitehouse.gov/presidential-actions/feed/"),
+    ("truth_archive", "https://trumpstruth.org/feed"),
+    ("centcom", "https://www.centcom.mil/RSS/"),
+]
+
+
+def clean(text: str) -> str:
+    return re.sub(r"\s+", " ", text)[:HEAD]
+
+
+def main() -> int:
+    now = datetime.now(timezone.utc)
+    SAMPLES.mkdir(parents=True, exist_ok=True)
+    lines = [f"edge probe at {common.iso(now)} from GitHub Actions", ""]
+    first_poly_token = None
+    kalshi_pick = None
+    for source, name, url, params, _ in targets(now):
+        r = common.http_get(url, params=params, max_bytes=300_000 if source != "ice_cot" else 400_000)
+        lines.append(f"[{source}] {name}: status={r.status or '-'} bytes={len(r.text)} sec={r.seconds:.1f} error={r.error or '-'}")
+        lines.append("    " + clean(r.text))
+        (SAMPLES / f"{source}_{re.sub('[^A-Za-z0-9]+', '_', name)}.txt").write_text(r.text[:6000])
+        if name == "gamma_markets" and r.ok:
+            try:
+                m = r.json()[0]
+                toks = json.loads(m["clobTokenIds"]) if isinstance(m.get("clobTokenIds"), str) else m.get("clobTokenIds")
+                first_poly_token = toks[0]
+            except Exception:  # noqa: BLE001
+                pass
+        if name == "events_open" and r.ok:
+            try:
+                ev = r.json()["events"][0]
+                kalshi_pick = (ev["series_ticker"], ev["markets"][0]["ticker"])
+            except Exception:  # noqa: BLE001
+                pass
+    if first_poly_token:
+        r = common.http_get("https://clob.polymarket.com/prices-history",
+                            params={"market": first_poly_token, "startTs": int((now - timedelta(days=10)).timestamp()),
+                                    "endTs": int(now.timestamp()), "fidelity": 60})
+        lines.append(f"[polymarket] clob_prices_history: status={r.status or '-'} bytes={len(r.text)} error={r.error or '-'}")
+        lines.append("    " + clean(r.text))
+        (SAMPLES / "polymarket_clob_history.txt").write_text(r.text[:6000])
+    if kalshi_pick:
+        series, ticker = kalshi_pick
+        r = common.http_get(f"https://api.elections.kalshi.com/trade-api/v2/series/{series}/markets/{ticker}/candlesticks",
+                            params={"start_ts": int((now - timedelta(days=5)).timestamp()), "end_ts": int(now.timestamp()), "period_interval": 60})
+        lines.append(f"[kalshi] candlesticks {series}/{ticker}: status={r.status or '-'} bytes={len(r.text)} error={r.error or '-'}")
+        lines.append("    " + clean(r.text))
+        (SAMPLES / "kalshi_candles.txt").write_text(r.text[:6000])
+    key = os.environ.get("OILPRICE_API_KEY", "")
+    if key:
+        r = common.http_get("https://api.oilpriceapi.com/v1/commodities", headers={"Authorization": f"Token {key}"})
+        codes = sorted(set(re.findall(r'"code"\s*:\s*"([A-Z0-9_]+)"', r.text)))
+        lines.append(f"[oilpriceapi] commodities: status={r.status or '-'} error={r.error or '-'} codes={len(codes)}")
+        lines.append("    brent/wti related codes: " + ", ".join(c for c in codes if re.search(r"BRENT|WTI|SPREAD|M[0-9]|FUT", c)))
+        lines.append("    all codes: " + ", ".join(codes)[:1500])
+    else:
+        lines.append("[oilpriceapi] OILPRICE_API_KEY not set in this run; skipped")
+    OUT.write_text("\n".join(lines) + "\n")
+    print("\n".join(l[:200] for l in lines))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

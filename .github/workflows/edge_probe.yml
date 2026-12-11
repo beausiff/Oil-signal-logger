@@ -1,0 +1,57 @@
+name: edge_probe
+
+# Bot 18 "Edge": can GitHub Actions reach each leading indicator source, and (mode history)
+# pull the banked month for the ones that have history. Manual only, in the one off queue
+# (oil-pilot), never the hourly bot's group. Results are committed as files because job
+# logs are masked and truncated. Keyless GETs; the OilPriceAPI key is read only to list codes.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe (reachability and samples) or history (pull the banked month)"
+        type: choice
+        options: [probe, history]
+        default: probe
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oil-pilot
+  cancel-in-progress: false
+
+jobs:
+  edge_probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run
+        env:
+          OILPRICE_API_KEY: ${{ secrets.OILTRACKER }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$MODE" = "history" ]; then
+            python -m scripts.edge_history
+          else
+            python -m scripts.edge_probe
+          fi
+      - name: Commit the findings
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in backtest/edge_probe.txt backtest/edge_history_report.txt data/edge; do [ -e "$f" ] && git add "$f"; done
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "Edge ${MODE} run output"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          fi
+        env:
+          MODE: ${{ inputs.mode }}
