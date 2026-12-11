@@ -1,23 +1,384 @@
-GET https://news.usni.org/category/fleet-tracker -> 403 text/html; charset=UTF-8 bytes=5378
-body start: '<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal'
-GET https://news.usni.org/wp-json/wp/v2/posts -> 200 application/json; charset=UTF-8 bytes=4408
-wp-json posts: 15
-  2026-12-08T14:54:27 https://news.usni.org/2026/12/08/carrier-uss-george-washington-drills-near-japan-following-middle-east-deployment
-  2026-12-07T13:20:03 https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026
-  2026-11-30T12:22:45 https://news.usni.org/2026/11/30/usni-news-fleet-and-marine-tracker-nov-30-2026
-  2026-11-30T11:48:12 https://news.usni.org/2026/11/30/george-washington-carrier-strike-group-now-in-the-south-china-sea
-  2026-11-24T12:36:27 https://news.usni.org/2026/11/24/amphibs-uss-makin-island-uss-john-p-murtha-depart-singapore
-  2026-11-23T14:39:32 https://news.usni.org/2026/11/23/usni-news-fleet-and-marine-tracker-nov-23-2026
-  2026-11-18T16:31:01 https://news.usni.org/2026/11/18/carrier-uss-george-washington-leaves-middle-east-after-three-months
-  2026-11-16T14:55:16 https://news.usni.org/2026/11/16/usni-news-fleet-and-marine-tracker-nov-16-2026
-  2026-11-09T14:18:38 https://news.usni.org/2026/11/09/usni-news-fleet-and-marine-tracker-nov-9-2026
-  2026-11-06T09:04:35 https://news.usni.org/2026/11/06/theodore-roosevelt-carrier-strike-group-pulls-into-singapore
-  2026-11-05T11:06:54 https://news.usni.org/2026/11/05/uss-stout-loses-power-during-port-visit-due-to-engineering-casualty
-  2026-11-02T16:46:18 https://news.usni.org/2026/11/02/usni-news-fleet-and-marine-tracker-nov-2-2026
-  2026-10-26T13:13:04 https://news.usni.org/2026/10/26/usni-news-fleet-and-marine-tracker-oct-26-2026
-  2026-10-23T17:34:16 https://news.usni.org/2026/10/23/uss-mcfaul-returns-to-norfolk-after-332-day-deployment
-  2026-10-22T17:23:38 https://news.usni.org/2026/10/22/october-marks-highest-number-of-strait-of-hormuz-attacks
-GET https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026 -> 403 text/html; charset=UTF-8 bytes=5525
-GET https://news.usni.org/2026/11/30/usni-news-fleet-and-marine-tracker-nov-30-2026 -> 403 text/html; charset=UTF-8 bytes=5532
-GET https://news.usni.org/2026/11/23/usni-news-fleet-and-marine-tracker-nov-23-2026 -> 403 text/html; charset=UTF-8 bytes=5528
-requests used: 5
+GET https://news.usni.org/wp-json/wp/v2/posts -> 200 application/json; charset=UTF-8 bytes=304112
+tracker posts with content: 7 of 15
+
+PAGE 2026-10-26T13:13:04 https://news.usni.org/2026/10/26/usni-news-fleet-and-marine-tracker-oct-26-2026: 123 text lines, 10908 chars
+  | These are the approximate positions of the U.S. Navy’s deployed carrier strike groups and amphibious ready groups throughout the world as of Oct. 26, 2026, based on Navy and public data. In cases in which a CSG or ARG is conducting disaggregated operations, the chart reflects the location of the cap
+  | Aircraft carrier USS Theodore Roosevelt (CVN-71) is underway in the Philippine Sea, participating with allies in multilateral exercise Keen Sword 27.
+  | Strike Group 9 is composed of Theodore Roosevelt , Carrier Air Wing (CVW) 11, Destroyer Squadron 23, Information Warfare Squadron 9 and Ticonderoga-class guided-missile cruiser USS Chosin (CG-65).
+  | Carrier Strike Group 9
+  | Sailors from the Japanese Maritime Self-Defense Force (JMSDF) watch flight operations on the flight deck of Nimitz-class aircraft carrier USS Theodore Roosevelt (CVN-71) during Exercise Keen Sword 27 (KS27), Oct. 21, 2026. US Navy photo
+  | USS Theodore Roosevelt (CVN-71), homeported at Naval Air Station, North Island, Calif.
+  | Ticonderoga-class guided-missile cruiser USS Chosin (CG-65), front, Japan Maritime Self-Defense Force Kongo-class guided-missile destroyer JS Kongo (DDG 173), center, and Nimitz-class aircraft carrier USS Theodore Roosevelt (CVN-71) steam in formation during Exercise Keen Sword 27 (KS27), Oct. 21, 2
+  | In the Mediterranean Sea
+  | Lt. j.g. Caroline Harding observes Arleigh Burke-class guided-missile destroyer USS Stout (DDG-55) while standing officer of the deck watch aboard Arleigh Burke-class guided-missile destroyer USS Bulkeley (DDG-84) in the Mediterranean Sea, Oct. 19, 2026. US Navy photo
+  | The independently deployed guided-missile destroyers operating in the Mediterranean Sea include:
+  | In the Red Sea
+  | There are two guided-missile destroyers operating in the Red Sea:
+  | In the Arabian Sea
+  | Nimitz-class aircraft carrier USS George Washington (CVN-73) conducts routine operations in the U.S. 5th Fleet area of operations, Oct. 24, 2026. US Navy photo
+  | Aircraft carrier USS George Washington (CVN-73), along with embarked Carrier Air Wing (CVW) 5 and USS Shoup (DDG-86), are operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 5
+  | Nimitz-class aircraft carrier USS George Washington (CVN-73) conducts flight operations, Oct. 24, 2026. US Navy photo
+  | USS George Washington (CVN-73), homeported in Yokosuka, Japan.
+  | The George H.W. Bush Carrier Strike Group is operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 10
+  | A sailor assigned to Strike Fighter Squadron (VFA) 83 spray paints decals an F/A-18E Super Hornet aboard Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Oct. 23, 2026. US Navy photo
+  | USS George H. W. Bush (CVN-77), homeported at Naval Station Norfolk, Va.
+  | A F/A-18E Super Hornet attached to Strike Fighter Squadron (VFA) 131 lands on the flight deck of Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Oct. 21, 2026. US Navy photo
+  | Amphibious assault ship USS Boxer (LHD-4) is operating in the Arabian Sea. The Boxer Amphibious Ready Group includes Boxer , USS Comstock (LSD-45), USS Portland (LPD-27) and the 11th Marine Expeditionary Unit.
+  | In the Indian Ocean
+
+PAGE 2026-11-02T16:46:18 https://news.usni.org/2026/11/02/usni-news-fleet-and-marine-tracker-nov-2-2026: 121 text lines, 11154 chars
+  | USNI News graphic
+  | These are the approximate positions of the U.S. Navy’s deployed carrier strike groups and amphibious ready groups throughout the world as of Nov. 2, 2026, based on Navy and public data. In cases in which a CSG or ARG is conducting disaggregated operations, the chart reflects the location of the capital ship.
+  | Total Battle Force
+  | Deployed
+  | Underway
+  | 286
+  | (USS 228, USNS 58)
+  | 104
+  | (USS 73, USNS 31)
+  | (46 FDNF, 58 Rotational)
+  | 76
+  | (58 Deployed, 18 Local)
+  | In Japan
+  | U.S. Marines assigned to the 13th Marine Expeditionary Unit, observe Iwo Jima, Japan, aboard Wasp-class amphibious assault ship USS Makin Island (LHD-8), dated Oct. 24, 2026, released Nov. 1, 2026. US Marine Corps photo
+  | USS Tripoli (LHA-7) is in port in Sasebo, Japan.
+  | Amphibious assault ship USS Makin Island (LHD-8) is in Yokosuka, Japan.
+  | The Makin Island Amphibious Ready Group includes Makin Island, USS Anchorage (LPD-23), USS John P. Murtha (LPD-26) and the embarked 13th Marine Expeditionary Unit.
+  | In the South China Sea
+  | Henry J. Kaiser-class fleet replenishment oiler USNS Tippecanoe (T-AO-199) conducts a replenishment-at-sea with Nimitz-class aircraft carrier USS Theodore Roosevelt (CVN-71), Oct. 30, 2026. US Navy photo
+  | Aircraft carrier USS Theodore Roosevelt (CVN-71) is underway in the South China Sea following its participation in exercise Keen Sword 27. The multilateral exercise concluded on Thursday.
+  | Strike Group 9 is composed of Theodore Roosevelt , Carrier Air Wing (CVW) 11, Destroyer Squadron 23, Information Warfare Squadron 9 and Ticonderoga-class guided-missile cruiser USS Chosin (CG-65).
+  | Carrier Strike Group 9
+  | Carrier
+  | USS Theodore Roosevelt (CVN-71), homeported at Naval Air Station, North Island, Calif.
+  | Carrier Air Wing 11
+  | Royal Australian Navy Sailors observe flight operations aboard Nimitz-class aircraft carrier USS Theodore Roosevelt (CVN-71), during a sailor cross-deck exchange with Anzac-class frigate HMAS Stuart (FFH 153), during Exercise Keen Sword 27, Oct. 28, 2026. US Navy photo
+  | The “Black Knights” of Strike Fighter Squadron (VFA) 154 – F/A-18F – from Naval Air Station Lemoore, Calif.
+  | The “Checkmates” of Strike Fighter Squadron (VFA) 211 – F/A-18E – from Naval Air Station, Oceana, Va.
+  | The “Fist of the Fleet” of Strike Fighter Squadron (VFA) 25 – F/A-18E – from Naval Air Station Lemoore.
+  | The “Sidewinders” of Strike Fighter Squadron (VFA) 86 – F-35C– from Naval Air Station Lemoore.
+  | The “Rooks” of Electronic Attack Squadron (VAQ) 137 – EA-18G – from Naval Air Station Whidbey Island, Wash.
+  | The “Liberty Bells” of Airborne Command and Control Squadron (VAW) 115 – E-2D – from Naval Air Station Point Mugu, Calif.
+  | The “Titans” of Fleet Logistics Multi-Mission Squadron 30 (VRM-30) Det _ – CMV-22B – from Naval Air Station North Island, Calif.
+  | The “Wolf Pack” of Helicopter Maritime Strike Squadron (HSM) 75 – MH-60R – from Naval Air Station North Island.
+  | The “Eightballers” of Helicopter Sea Combat Squadron (HSC) 8 – MH-60S – from Naval Air Station North Island.
+  | Air Defense Commander
+  | USS Chosin (CG-65), homeported at Naval Station San Diego, Calif.
+  | Destroyer Squadron 23
+  | U.S. Navy Gas Turbine System Technician (Electrical) 2nd Class Jaime Cristobal, assigned to Arleigh Burke-class guided-missile destroyer USS Decatur (DDG-73), opens a plastic bag of frozen vegetables in the galley, dated Oct. 11, 2026, released Oct. 27, 2026. US Navy photo
+  | Destroyer Squadron 23 is based in Naval Station San Diego, Calif., and embarked aboard Theodore Roosevelt .
+  | USS Paul Hamilton (DDG-60), homeported at Naval Station San Diego.
+  | USS Decatur (DDG-73), homeported at Naval Station Pearl Harbor, Hawaii.
+  | The Theodore Roosevelt CSG also deployed with Medium Unmanned Surface Vessel (MUSV) Seahawk .
+  | In the Caribbean
+  | Littoral combat ship USS Minneapolis-Saint Paul (LCS-21) is operating in the central Caribbean Sea. The Freedom-class LCS is based at Naval Station Mayport, Fla.
+  | In the Mediterranean Sea
+  | Sailors cast off a tugboat during a sea and anchor detail aboard Arleigh Burke-class guided missile destroyer USS Oscar Austin (DDG-79) as the ship departs Koper, Slovenia, Oct. 27, 2026. US Navy photo
+  | The independently deployed guided-missile destroyers operating in the Mediterranean Sea include:
+  | USS Oscar Austin (DDG-79), homeported at Naval Station Rota.
+  | USS Bulkeley (DDG-84), homeported at Naval Station Rota.
+  | USS Stout (DDG-55), homeported at Naval Station Norfolk, Va.
+  | In the Red Sea
+  | A U.S. sailor stands tactical integration coordinator in the combat information center aboard USS Gonzalez (DDG-66), dated Oct. 23, 2026, released Oct. 30, 2026. Gonzalez is deployed to the U.S. 5th Fleet area of operations to support maritime security and stability in the Middle East. US Navy photo
+  | There are two guided-missile destroyers operating in the Red Sea:
+  | USS Jason Dunham (DDG-109), homeported at Naval Station Mayport, Fla.
+  | USS Gonzalez (DDG-66), homeported at Naval Station Norfolk, Va.
+  | In the Arabian Sea
+  | U.S. sailors conduct a foreign object debris walk down on the flight deck of Nimitz-class aircraft carrier USS George Washington (CVN-73), Oct. 29, 2026. US Navy photo
+  | Aircraft carrier USS George Washington (CVN-73), along with embarked Carrier Air Wing (CVW) 5 and USS Shoup (DDG-86), are operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 5
+  | Carrier
+  | USS George Washington (CVN-73), homeported in Yokosuka, Japan.
+  | Carrier Air Wing 5
+  | An F/A-18 Super Hornet, attached to Strike Fighter Squadron (VFA) 27, lands on the flight deck of Nimitz-class aircraft carrier USS George Washington (CVN-73), Oct 30, 2026. US Navy photo
+  | The “Royal Maces” of Strike Fighter Squadron (VFA) 27 – F/A-18E – from Marine Corps Air Station, Iwakuni, Japan.
+  | The “Diamondbacks” of VFA 102 – F/A-18F – from Marine Corps Air Station, Iwakuni.
+  | The “Argonauts” of VFA 147 – F-35C – from Marine Corps Air Station, Iwakuni.
+  | The “Dambusters” of VFA 195 – F/A-18E – from Marine Corps Air Station, Iwakuni.
+  | The “Shadowhawks” of Electronic Attack Squadron (VAQ) 141 – EA-18G – from Marine Corps Air Station, Iwakuni.
+  | The “Tigertails” of Airborne Command and Control Squadron (VAW) 125 – E-2D – from Marine Corps Air Station, Iwakuni.
+  | The “Titans” of Fleet Logistics Multi-Mission Squadron (VRM) 30 Det 5 — CMV-22B — from Marine Corps Air Station, Iwakuni.
+  | The “Saberhawks” of Helicopter Maritime Strike Squadron (HSM) 77 – MH-60R — from Naval Air Facility, Atsugi, Japan.
+  | The “Golden Falcons” of Helicopter Sea Combat Squadron (HSC) 12 – MH 60S — from Naval Air Facility, Atsugi.
+  | Destroyer Squadron 15
+  | Destroyer Squadron 15 is based in Yokosuka, Japan, and embarked aboard George Washington .
+  | USS Shoup (DDG-86), homeported in Yokosuka.
+  | USS Ross (DDG-71), homeported at Naval Station Norfolk, Va.
+  | An E-2C Hawkeye, attached to Airborne Command and Control Squadron (VAW) 116, lands on the flight deck of Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Oct. 31, 2026. US Navy photo
+  | The George H.W. Bush Carrier Strike Group is operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 10
+  | Carrier
+  | A U.S. sailor sweeps the deck aboard Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Oct. 31, 2026. US Navy photo
+  | USS George H. W. Bush (CVN-77), homeported at Naval Station Norfolk, Va.
+  | Carrier Air Wing 7
+  | A U.S. sailor, assigned to Helicopter Sea Combat Squadron (HSC) 5, conducts pre-flight checks on an MH-60S Sea Hawk aboard Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Nov. 1, 2026. US Navy photo
+  | The “Jolly Rogers” of Strike Fighter Squadron (VFA) 103 – F/A-18E/F – from Naval Air Station Oceana, Va.
+  | The “Rampagers” of VFA 83 – F/A-18E – from Naval Air Station Oceana.
+  | The “Gunslingers” of VFA 105 – F/A-18E/F – from Naval Air Station Oceana.
+  | The “Wildcats” of VFA 131 – F/A-18E – Naval Air Station Oceana.
+  | The “Patriots” of Electronic Attack Squadron (VAQ) 140 – EA-18G – from Naval Air Station Whidbey Island, Wash.
+  | The “Sun Kings” of Airborne Command and Control Squadron (VAW) 116 – E-2C – from Naval Air Station Point Mugu, Calif.
+  | The “Mighty Bison” of Fleet Logistics Multi-Mission Squadron (VRM) 40 — CMV-22B — from Naval Air Station Norfolk, Va.
+  | The “Grandmasters” of Helicopter Maritime Strike Squadron (HSM) 46 – MH-60R – from Naval Air Station Jacksonville, Fla.
+  | The “Nightdippers” of Helicopter Sea Combat Squadron (HSC) 5 – MH 60S — from Naval Air Station Norfolk.
+  | Destroyer Squadron 22
+  | Destroyer Squadron 22 is based in Naval Station Norfolk, Va., and embarked on George H.W. Bush .
+  | USS Donald Cook (DDG-75), homeported at Naval Station Mayport, Fla.
+  | An approaching MH-60S Sea Hawk assigned to Helicopter Sea Combat Squadron (HSC) 12 prepares to land on the flight deck of Arleigh Burke-class guided-missile destroyer USS John Paul Jones (DDG-53), Oct. 28, 2026. US Navy photo
+  | Additionally, deployed warships in the region include:
+  | USS Milius (DDG-69), homeported in Yokosuka, Japan.
+  | USS John Paul Jones (DDG-53), homeported at Naval Station Everett, Wash.
+  | USS Rafael Peralta (DDG-115), homeported in Yokosuka.
+  | USS John Finn (DDG-113), homeported in Yokosuka.
+  | USS Carl M. Levin (DDG-120), homeported at Naval Station Pearl Harbor, Hawaii.
+  | USS Delbert D. Black (DDG-119), homeported at Naval Station Mayport, Fla.
+  | USS Mason (DDG-87), homeported at Naval Station Mayport.
+  | USS Princeton (CG-59), homeported at Naval Station San Diego.
+  | USS Wayne E. Meyer (DDG-108), homeported at Naval Station Pearl Harbor, Hawaii.
+  | USS Miguel Keith (ESB-5), homeported in Apra Harbor, Guam.
+  | In the Indian Ocean
+  | U.S. sailors assigned to Wasp-class amphibious assault ship USS Boxer (LHD-4) conduct small boat operations on a rigid-hull inflatable boat, Oct. 23, 2026. Boxer is deployed to the U.S. 5th Fleet area of operations to support maritime security and stability in the Middle East. US Navy photo
+  | Amphibious assault ship USS Boxer (LHD-4) is operating in the Indian Ocean. The Boxer Amphibious Ready Group includes Boxer , USS Comstock (LSD-45), USS Portland (LPD-27) and the 11th Marine Expeditionary Unit.
+  | USS Mustin (DDG-89), homeported in Yokosuka, Japan, is operating in the Indian Ocean.
+  | In the Eastern Pacific
+  | U.S. Navy sailors man a firehose in the hangar bay aboard USS Ronald Reagan (CVN-76) while underway in the Pacific Ocean, Oct. 31, 2026. US Navy photo
+  | Aircraft carrier USS Ronald Reagan (CVN-76) departed Thursday from San Diego, Calif., according to ship spotters .
+  | In the Western Atlantic
+  | Arresting gear and catapult crew members confirm the initial launch weight of an F/A-18E Super Hornet, attached to the “Ragin’ Bulls” of Strike Fighter Squadron (VFA) 37, with the pilot prior to launch on the flight deck of Nimitz class aircraft carrier USS Nimitz (CVN-68) during a Carrier Air Traffic Control Center (CATCC) certification in the Atlantic Ocean, Oct. 28, 2026. US Navy photo
+  | Aircraft carrier USS Dwight D. Eisenhower (CVN-69) returned Friday to Norfolk, Va., according to ship spotters .
+  | Aircraft carrier USS Nimitz (CVN-68) departed Tuesday from Norfolk, according to ship spotters .
+  | In addition to these major formations, not shown are others serving in submarines, individual surface ships, aircraft squadrons, SEALs, Special Purpose Marine Air-Ground Task Forces, Seabees, EOD Mobile Units and more throughout the globe.
+
+PAGE 2026-11-09T14:18:38 https://news.usni.org/2026/11/09/usni-news-fleet-and-marine-tracker-nov-9-2026: 113 text lines, 10939 chars
+  | These are the approximate positions of the U.S. Navy’s deployed carrier strike groups and amphibious ready groups throughout the world as of Nov. 9, 2026, based on Navy and public data. In cases in which a CSG or ARG is conducting disaggregated operations, the chart reflects the location of the capi
+  | In the Mediterranean Sea
+  | Interior Communications Electrician 3rd Class Micah Lee checks communication equipment before a replenishment-at-sea with Lewis and Clark-class dry cargo ship USNS Medgar Evers (T-AKE-13) aboard Arleigh Burke-class guided-missile destroyer USS Bulkeley (DDG-84) in the Mediterranean Sea, Oct. 22, 202
+  | The independently deployed guided-missile destroyers operating in the Mediterranean Sea include:
+  | In the Red Sea
+  | There are two guided-missile destroyers operating in the Red Sea:
+  | In the Arabian Sea
+  | USS George Washington (CVN-73) comes alongside Lewis and Clark-class dry cargo and ammunition ship USNS Wally Schirra (T-AKE-8) during a replenishment-at-sea evolution, Nov. 7, 2026. US Navy photo
+  | Aircraft carrier USS George Washington (CVN-73), along with embarked Carrier Air Wing (CVW) 5 and USS Shoup (DDG-86), are operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 5
+  | An F-35C Lightning II attached to Strike Fighter Squadron (VFA) 147 prepares to launch from the flight deck of Nimitz-class aircraft carrier USS George Washington (CVN-73), Oct. 30, 2026. US Navy photo
+  | USS George Washington (CVN-73), homeported in Yokosuka, Japan.
+  | The George H.W. Bush Carrier Strike Group is operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77) sails in the U.S. 5th Fleet area of operations, Nov. 7, 2026. US Navy photo
+  | Carrier Strike Group 10
+  | USS George H. W. Bush (CVN-77), homeported at Naval Station Norfolk, Va.
+  | In the Indian Ocean
+  | USS Theodore Roosevelt (CVN-71) sails alongside Royal Australian Navy Supply-class replenishment oiler HMAS Stalwart (A304), Nov. 4, 2026. US Navy photo
+  | Aircraft carrier USS Theodore Roosevelt (CVN-71) arrived Friday and departed Monday from Singapore and was operating in the Andaman Sea, according to ship spotters .
+  | Strike Group 9 is composed of Theodore Roosevelt , Carrier Air Wing (CVW) 11, Destroyer Squadron 23, Information Warfare Squadron 9 and Ticonderoga-class guided-missile cruiser USS Chosin (CG-65).
+  | Carrier Strike Group 9
+  | Nimitz-class aircraft carrier USS Theodore Roosevelt (CVN-71) receives supply pallets from Henry J. Kaiser-class fleet replenishment oiler USNS Tippecanoe (T-AO-199) during a replenishment-at-sea, Oct. 30, 2026. US Navy photo
+  | USS Theodore Roosevelt (CVN-71), homeported at Naval Air Station, North Island, Calif.
+  | Amphibious assault ship USS Boxer (LHD-4) is operating in the Indian Ocean in the vicinity of the Laccadive Sea.
+  | USS Mustin (DDG-89), homeported in Yokosuka, Japan, is also operating in the Indian Ocean.
+
+PAGE 2026-11-16T14:55:16 https://news.usni.org/2026/11/16/usni-news-fleet-and-marine-tracker-nov-16-2026: 115 text lines, 9848 chars
+  | These are the approximate positions of the U.S. Navy’s deployed carrier strike groups and amphibious ready groups throughout the world as of Nov. 16, 2026, based on Navy and public data. In cases in which a CSG or ARG is conducting disaggregated operations, the chart reflects the location of the cap
+  | In the Mediterranean Sea
+  | An MH-60S Knight Hawk helicopter attached to the “Ghostriders” of Helicopter Sea Combat Squadron (HSC) 28 approaches the flight deck of the Blue Ridge-class command and control ship USS Mount Whitney (LCC-20) during flight operations in the Mediterranean Sea, Nov. 7, 2026. US Navy photo
+  | The independently deployed guided-missile destroyers operating in the Mediterranean Sea include:
+  | In the Red Sea
+  | There are two guided-missile destroyers operating in the Red Sea:
+  | In the Arabian Sea
+  | Sailors maintain tension on a phone-and-distance line on the flight deck of Nimitz-class aircraft carrier USS George Washington (CVN-73) during a fueling-at-sea evolution, Nov. 11, 2026. US Navy photo
+  | Aircraft carrier USS George Washington (CVN-73), along with embarked Carrier Air Wing (CVW) 5 and USS Shoup (DDG-86), are operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 5
+  | USS George Washington (CVN-73), homeported in Yokosuka, Japan.
+  | An F/A-18 Super Hornet attached to Strike Fighter Squadron (VFA) 27 prepares to launch from the flight deck of Nimitz-class aircraft carrier USS George Washington (CVN-73), Nov. 11, 2026. US Navy photo
+  | The George H.W. Bush Carrier Strike Group is operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 10
+  | Sailors, assigned to Strike Fighter Squadron (VFA) 103, conduct maintenance on an F/A-18F Super Hornet aboard Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Nov. 15, 2026. US Navy photo
+  | USS George H. W. Bush (CVN-77), homeported at Naval Station Norfolk, Va.
+  | Aircraft carrier USS Theodore Roosevelt (CVN-71) is also now operating in the Arabian Sea.
+  | Strike Group 9 is composed of Theodore Roosevelt , Carrier Air Wing (CVW) 11, Destroyer Squadron 23, Information Warfare Squadron 9 and Ticonderoga-class guided-missile cruiser USS Chosin (CG-65).
+  | Carrier Strike Group 9
+  | USS Theodore Roosevelt (CVN-71), homeported at Naval Air Station, North Island, Calif.
+  | In the Indian Ocean
+  | Amphibious assault ship USS Boxer (LHD-4) is operating in the Indian Ocean.
+  | USS Mustin (DDG-89), homeported in Yokosuka, Japan, is also operating in the Indian Ocean.
+  | Sailors clean out sprinkler heads during a counter-measure washdown on the flight deck of Nimitz-class aircraft carrier USS Nimitz (CVN-68) in the Atlantic Ocean, Nov. 8, 2026. US Navy photo
+  | Aircraft carrier USS Nimitz (CVN-68) returned last Monday to Norfolk, Va., according to ship spotters.
+
+PAGE 2026-11-23T14:39:32 https://news.usni.org/2026/11/23/usni-news-fleet-and-marine-tracker-nov-23-2026: 113 text lines, 10232 chars
+  | These are the approximate positions of the U.S. Navy’s deployed carrier strike groups and amphibious ready groups throughout the world as of Nov. 23, 2026, based on Navy and public data. In cases in which a CSG or ARG is conducting disaggregated operations, the chart reflects the location of the cap
+  | In the Mediterranean Sea
+  | Turkish Navy SH-70 helicopters fly in formation past Arleigh Burke-class guided-missile destroyer USS Bulkeley (DDG-84) during a photo exercise as part of Exercise Mavi Balina in the Mediterranean Sea, Nov. 13, 2026. US Navy photo
+  | The independently deployed guided-missile destroyers operating in the Mediterranean Sea include:
+  | In the Red Sea
+  | There are two guided-missile destroyers operating in the Red Sea:
+  | In the Arabian Sea
+  | A sailor observes Lewis and Clark-class dry cargo ship USNS Cesar Chavez (T-AKE-14) sailing alongside Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Nov. 20, 2026. US Navy photo
+  | The George H.W. Bush Carrier Strike Group is operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 10
+  | USS George H. W. Bush (CVN-77), homeported at Naval Station Norfolk, Va.
+  | An Mk 15 Phalanx Close-In Weapon System (CIWS) engages a simulated target during a live-fire exercise aboard Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Nov. 21, 2026. US Navy photo
+  | Aircraft carrier USS Theodore Roosevelt (CVN-71) is operating in the Arabian Sea. Strike Group 9 is composed of Theodore Roosevelt , Carrier Air Wing (CVW) 11, Destroyer Squadron 23, Information Warfare Squadron 9 and Ticonderoga-class guided-missile cruiser USS Chosin (CG-65).
+  | Carrier Strike Group 9
+  | Sailors assigned to Nimitz-class aircraft carrier USS Theodore Roosevelt (CVN-71) speak with command leadership during a departmental uniform inspection, Nov. 23, 2026. US Navy photo
+  | USS Theodore Roosevelt (CVN-71), homeported at Naval Air Station, North Island, Calif.
+  | Amphibious assault ship USS Boxer (LHD-4) and USS Comstock (LSD-45) are operating in the Arabian Sea. The Boxer Amphibious Ready Group includes Boxer , Comstock, USS Portland (LPD-27) and the 11th Marine Expeditionary Unit.
+  | In the Indian Ocean
+  | Landing signal officers observe an air power demonstration on the flight deck of Nimitz-class aircraft carrier USS George Washington (CVN-73) in the Indian Ocean, Nov. 19, 2026. US Navy photo
+  | Aircraft carrier USS George Washington (CVN-73), along with embarked Carrier Air Wing (CVW) 5 has departed the U.S. 5th Fleet area of responsibility and is now operating in U.S. 7th Fleet. The carrier hosted the U.S. ambassador to India on Friday.
+  | Carrier Strike Group 5
+  | A sailor signals an F-35C Lightning II, attached to Strike Fighter Squadron (VFA) 147, on the flight deck of USS George Washington (CVN-73) in the Indian Ocean, Nov. 19, 2026. US Navy photo
+  | USS George Washington (CVN-73), homeported in Yokosuka, Japan.
+  | USS Miguel Keith (ESB-5), homeported in Apra Harbor, Guam, is also in the Indian Ocean.
+
+PAGE 2026-11-30T12:22:45 https://news.usni.org/2026/11/30/usni-news-fleet-and-marine-tracker-nov-30-2026: 113 text lines, 9549 chars
+  | These are the approximate positions of the U.S. Navy’s deployed carrier strike groups and amphibious ready groups throughout the world as of Nov. 30, 2026, based on Navy and public data. In cases in which a CSG or ARG is conducting disaggregated operations, the chart reflects the location of the cap
+  | USS George Washington (CVN-73) transits the Singapore Strait, Nov. 29, 2026. US Navy photo
+  | Aircraft carrier USS George Washington (CVN-73), along with embarked Carrier Air Wing (CVW) 5, is in the South China Sea. The carrier transited eastbound in the Singapore Strait on Sunday.
+  | Carrier Strike Group 5
+  | Hull Technician 3rd Class Ella McGrain, from New York, assigned to engineering department, performs during a talent show in the hangar bay of Nimitz-class aircraft carrier USS George Washington (CVN-73) in the Indian Ocean, Nov. 27, 2026. US Navy photo
+  | USS George Washington (CVN-73), homeported in Yokosuka, Japan.
+  | In the Mediterranean Sea
+  | Ens. Thomas Murray observes a formation of ships aboard Arleigh Burke-class guided-missile destroyer USS Bulkeley (DDG-84) during a photo exercise as part of Exercise Mavi Balina in the Mediterranean Sea, Nov. 13, 2026. US Navy photo
+  | One independently deployed guided-missile destroyer is operating in the Mediterranean Sea:
+  | In the Red Sea
+  | There are two guided-missile destroyers operating in the Red Sea:
+  | In the Arabian Sea
+  | Sailors run on the flight deck of Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Nov. 26, 2026. US Navy photo
+  | The George H.W. Bush Carrier Strike Group is operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 10
+  | A sailor signals the towing of an MH-60R Sea Hawk, attached to Helicopter Maritime Strike Squadron (HSM) 46, aboard USS George H.W. Bush (CVN-77), Nov. 25, 2026. US Navy photo
+  | USS George H. W. Bush (CVN-77), homeported at Naval Station Norfolk, Va.
+  | Aircraft carrier USS Theodore Roosevelt (CVN-71) is operating in the Arabian Sea. Strike Group 9 is composed of Theodore Roosevelt , Carrier Air Wing (CVW) 11, Destroyer Squadron 23, Information Warfare Squadron 9 and Ticonderoga-class guided-missile cruiser USS Chosin (CG-65).
+  | Carrier Strike Group 9
+  | Sailor assigned Nimitz-class aircraft carrier USS Theodore Roosevelt (CVN-71) conducts flight operations, Nov. 27, 2026. US Navy photo
+  | USS Theodore Roosevelt (CVN-71), homeported at Naval Air Station, North Island, Calif.
+  | Amphibious assault ship USS Boxer (LHD-4) and USS Comstock (LSD-45) are operating in the Arabian Sea. The Boxer Amphibious Ready Group includes Boxer , Comstock, USS Portland (LPD-27) and the 11th Marine Expeditionary Unit.
+  | In the Indian Ocean
+
+PAGE 2026-12-07T13:20:03 https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026: 124 text lines, 11199 chars
+  | USNI News graphic
+  | T hese are the approximate positions of the U.S. Navy’s deployed carrier strike groups and amphibious ready groups throughout the world as of Dec. 7, 2026, based on Navy and public data. In cases in which a CSG or ARG is conducting disaggregated operations, the chart reflects the location of the capital ship.
+  | Total Battle Force
+  | Deployed
+  | Underway
+  | 286
+  | (USS 228, USNS 58)
+  | 101
+  | (USS 72, USNS 29)
+  | (46 FDNF, 55 Rotational)
+  | 79
+  | (61 Deployed, 18 Local)
+  | In Japan
+  | Aviation Boatswain’s Mate (Fuel) 2nd Class Javier Diazgonzalez communicates through his headset during a fuel system operation training on the flight deck aboard America-class amphibious assault ship USS Tripoli (LHA-7), Nov. 23, 2026, published Nov. 30, 2026. US Navy photo
+  | USS Tripoli (LHA-7) is in port in Sasebo, Japan.
+  | USS Anchorage (LPD-23), assigned to the Makin Island Amphibious Ready Group, departed Monday from Naval Support Activity Yokosuka, Japan.
+  | In the Philippine Sea
+  | Capt. Nicholas DeLeo, commanding officer of Nimitz-class aircraft carrier USS George Washington (CVN-73), observes a replenishment-at-sea evolution with Lewis and Clark-class dry cargo and ammunition ship USNS Amelia Earhart (T-AKE 6) in the Philippine Sea, Dec. 5, 2026. US Navy photo
+  | Aircraft carrier USS George Washington (CVN-73), along with embarked Carrier Air Wing (CVW) 5, is in the Philippine Sea.
+  | Carrier Strike Group 5
+  | Chaplain Cmdr. Ben Garrett, from Ingleside, Texas, conducts a baptism service aboard Nimitz-class aircraft carrier USS George Washington (CVN-73) while operating in the Philippine Sea, Dec. 6, 2026. US Navy photo
+  | Carrier
+  | USS George Washington (CVN-73), homeported in Yokosuka, Japan.
+  | Carrier Air Wing 5
+  | The “Royal Maces” of Strike Fighter Squadron (VFA) 27 – F/A-18E – from Marine Corps Air Station, Iwakuni, Japan.
+  | The “Diamondbacks” of VFA 102 – F/A-18F – from Marine Corps Air Station, Iwakuni.
+  | The “Argonauts” of VFA 147 – F-35C – from Marine Corps Air Station, Iwakuni.
+  | The “Dambusters” of VFA 195 – F/A-18E – from Marine Corps Air Station, Iwakuni.
+  | The “Shadowhawks” of Electronic Attack Squadron (VAQ) 141 – EA-18G – from Marine Corps Air Station, Iwakuni.
+  | The “Tigertails” of Airborne Command and Control Squadron (VAW) 125 – E-2D – from Marine Corps Air Station, Iwakuni.
+  | The “Titans” of Fleet Logistics Multi-Mission Squadron (VRM) 30 Det 5 — CMV-22B — from Marine Corps Air Station, Iwakuni.
+  | The “Saberhawks” of Helicopter Maritime Strike Squadron (HSM) 77 – MH-60R — from Naval Air Facility, Atsugi, Japan.
+  | The “Golden Falcons” of Helicopter Sea Combat Squadron (HSC) 12 – MH 60S — from Naval Air Facility, Atsugi.
+  | Destroyer Squadron 15
+  | Sailors aboard Arleigh Burke-class guided-missile destroyer USS John Finn (DDG-113) conduct a replenishment-at-sea with Lewis and Clark-class dry cargo ship USNS Amelia Earhart (T-AKE 6) in the Philippine Sea, Dec. 4, 2026. US Navy photo
+  | Destroyer Squadron 15 is based in Yokosuka, Japan, and embarked aboard George Washington .
+  | USS John Finn (DDG-113), homeported in Yokosuka, Japan.
+  | USS Milius (DDG-69), homeported in Yokosuka.
+  | USS Higgins (DDG-76), homeported in Yokosuka.
+  | In Mayport, Fla.
+  | Littoral combat ship USS Minneapolis-Saint Paul (LCS-21), assigned to U.S. Southern Command, is in Mayport Fla.
+  | In the Mediterranean Sea
+  | Operations Specialist Seaman Tayler Hemphill takes part in a Combined Anti-Submarine Exercise in the combat information center of Arleigh Burke-class guided-missile destroyer USS Bulkeley (DDG-84) while the ship participates in Exercise Mavi Balina in the Mediterranean Sea, Nov. 15, 2026, released Dec. 4, 2026. US Navy photo
+  | The independently deployed guided-missile destroyers operating in the Mediterranean Sea include:
+  | USS Bulkeley (DDG-84), homeported at Naval Station Rota, Spain.
+  | USS Oscar Austin (DDG-79), homeported at Naval Station Rota.
+  | USS Paul Ignatius (DDG-117), homeported at Naval Station Rota.
+  | In the Red Sea
+  | A U.S. sailor stands watch on the flight deck aboard Arleigh Burke-class guided-missile destroyer USS Gonzalez (DDG-66), Dec. 5, 2026. US Navy photo
+  | There are two guided-missile destroyers operating in the Red Sea:
+  | USS Jason Dunham (DDG-109), homeported at Naval Station Mayport, Fla.
+  | USS Gonzalez (DDG-66), homeported at Naval Station Norfolk, Va.
+  | In the Arabian Sea
+  | A U.S. sailor assigned to Strike Fighter Squadron (VFA) 131 lowers a crane to conduct maintenance on an F/A-18E Super Hornet cannon aboard Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Dec. 2, 2026. US Navy photo
+  | The George H.W. Bush Carrier Strike Group is operating in the Arabian Sea in support of U.S. operations in the Middle East.
+  | Carrier Strike Group 10
+  | Carrier
+  | USS George H. W. Bush (CVN-77), homeported at Naval Station Norfolk, Va.
+  | Carrier Air Wing 7
+  | An EA-18G Growler attached to Electronic Attack Squadron VAQ-140 launches from Nimitz-class aircraft carrier USS George H.W. Bush (CVN-77), Dec. 4, 2026. US Navy photo
+  | The “Jolly Rogers” of Strike Fighter Squadron (VFA) 103 – F/A-18E/F – from Naval Air Station Oceana, Va.
+  | The “Rampagers” of VFA 83 – F/A-18E – from Naval Air Station Oceana.
+  | The “Gunslingers” of VFA 105 – F/A-18E/F – from Naval Air Station Oceana.
+  | The “Wildcats” of VFA 131 – F/A-18E – Naval Air Station Oceana.
+  | The “Patriots” of Electronic Attack Squadron (VAQ) 140 – EA-18G – from Naval Air Station Whidbey Island, Wash.
+  | The “Sun Kings” of Airborne Command and Control Squadron (VAW) 116 – E-2C – from Naval Air Station Point Mugu, Calif.
+  | The “Mighty Bison” of Fleet Logistics Multi-Mission Squadron (VRM) 40 — CMV-22B — from Naval Air Station Norfolk, Va.
+  | The “Grandmasters” of Helicopter Maritime Strike Squadron (HSM) 46 – MH-60R – from Naval Air Station Jacksonville, Fla.
+  | The “Nightdippers” of Helicopter Sea Combat Squadron (HSC) 5 – MH 60S — from Naval Air Station Norfolk.
+  | Destroyer Squadron 22
+  | U.S. sailors assigned to Nimitz-class aircraft carrier USS Theodore Roosevelt (CVN-71) pose for a photo during a frocking ceremony on the flight deck, Dec. 2, 2026. US Navy photo
+  | Destroyer Squadron 22 is based in Naval Station Norfolk, Va., and embarked on George H.W. Bush .
+  | Aircraft carrier USS Theodore Roosevelt (CVN-71) is operating in the Arabian Sea. Strike Group 9 is composed of Theodore Roosevelt , Carrier Air Wing (CVW) 11, Destroyer Squadron 23, Information Warfare Squadron 9 and Ticonderoga-class guided-missile cruiser USS Chosin (CG-65).
+  | Carrier Strike Group 9
+  | Carrier
+  | USS Theodore Roosevelt (CVN-71), homeported at Naval Air Station, North Island, Calif.
+  | Carrier Air Wing 11
+  | A U.S. sailor assigned to Nimitz-class aircraft carrier USS Theodore Roosevelt (CVN-71) stands watch on the bridge during flight operations, Dec. 3, 2026. US Navy photo
+  | The “Black Knights” of Strike Fighter Squadron (VFA) 154 – F/A-18F – from Naval Air Station Lemoore, Calif.
+  | The “Checkmates” of Strike Fighter Squadron (VFA) 211 – F/A-18E – from Naval Air Station, Oceana, Va.
+  | The “Fist of the Fleet” of Strike Fighter Squadron (VFA) 25 – F/A-18E – from Naval Air Station Lemoore.
+  | The “Sidewinders” of Strike Fighter Squadron (VFA) 86 – F-35C– from Naval Air Station Lemoore.
+  | The “Rooks” of Electronic Attack Squadron (VAQ) 137 – EA-18G – from Naval Air Station Whidbey Island, Wash.
+  | The “Liberty Bells” of Airborne Command and Control Squadron (VAW) 115 – E-2D – from Naval Air Station Point Mugu, Calif.
+  | The “Titans” of Fleet Logistics Multi-Mission Squadron 30 (VRM-30) Det _ – CMV-22B – from Naval Air Station North Island, Calif.
+  | The “Wolf Pack” of Helicopter Maritime Strike Squadron (HSM) 75 – MH-60R – from Naval Air Station North Island.
+  | The “Eightballers” of Helicopter Sea Combat Squadron (HSC) 8 – MH-60S – from Naval Air Station North Island.
+  | Air Defense Commander
+  | USS Chosin (CG-65), homeported at Naval Station San Diego, Calif.
+  | Destroyer Squadron 23
+  | Destroyer Squadron 23 is based in Naval Station San Diego, Calif., and embarked aboard Theodore Roosevelt .
+  | USS Paul Hamilton (DDG-60), homeported at Naval Station San Diego.
+  | USS Decatur (DDG-73), homeported at Naval Station Pearl Harbor, Hawaii.
+  | The Theodore Roosevelt CSG also deployed with Medium Unmanned Surface Vessel (MUSV) Seahawk .
+  | Amphibious assault ship USS Makin Island (LHD-8) and USS John P. Murtha (LPD-26) are operating in the Arabian Sea. The Makin Island Amphibious Ready Group includes Makin Island, John P. Mutha, Anchorage and the embarked 13th Marine Expeditionary Unit.
+  | A U.S. Navy landing craft, air cushion assigned to Assault Craft Unit 5, embarks Wasp-class amphibious assault ship USS Makin Island (LHD-8), during well deck operations in the Indian Ocean, Dec. 5, 2026. US Marine Corps photo
+  | Additionally, deployed warships in the region include:
+  | USS John Paul Jones (DDG-53), homeported at Naval Station Everett, Wash.
+  | USS Rafael Peralta (DDG-115), homeported in Yokosuka.
+  | USS Carl M. Levin (DDG-120), homeported at Naval Station Pearl Harbor, Hawaii.
+  | USS Mason (DDG-87), homeported at Naval Station Mayport.
+  | USS Donald Cook (DDG-75), Naval Station Mayport.
+  | USS Shoup (DDG-86), homeported in Yokosuka.
+  | USS Ross (DDG-71), homeported at Naval Station Norfolk, Va.
+  | USS Wayne E. Meyer (DDG-108), homeported at Naval Station Pearl Harbor, Hawaii.
+  | USS Princeton (CG-59), homeported at Naval Base San Diego.
+  | USS Charleston (LCS-18), based at Naval Base San Diego.
+  | USS Santa Barbara (LCS-32), based at Naval Base San Diego.
+  | In the Indian Ocean
+  | U.S. sailors assigned to Wasp-class amphibious assault ship USS Boxer (LHD-4) direct a U.S. Marine Corps F-35B Lightning II assigned to Marine Fighter Attack Squadron (VMFA) 122, 11th Marine Expeditionary Unit, on the ship’s flight deck, Dec. 2, 2026. US Navy photo
+  | The Boxer Amphibious Ready Group is operating in the Indian Ocean. The group includes amphibious assault ship USS Boxer (LHD-4), USS Comstock (LSD-45), USS Portland (LPD-27) and the 11th Marine Expeditionary Unit.
+  | Also operating in the region are:
+  | USS Mustin (DDG-89), homeported in Yokosuka, Japan
+  | USS Miguel Keith (ESB-5), homeported in Apra Harbor, Guam.
+  | In the Eastern Pacific
+  | U.S. Coast Guard Cutter Polar Star (WAGB-10) transits out of Elliott Bay after departing Coast Guard Base Seattle, Wash., Dec. 1, 2026. US Coast Guard photo
+  | USCGC Polar Star (WAGB-10) transited Puget Sound northbound Tuesday, according to ship spotters . Polar Star departed Tuesday from Seattle, Wash., to head to Antarctica for the service’s annual Operation Deep Freeze .
+  | In the Western Atlantic
+  | U.S. Navy Sailors assigned to Freedom-variant littoral combat ship USS St. Louis (LCS-19) hose down the flight deck to clear debris on Nov. 27, 2026, released Dec. 1, 2026. US Navy photo
+  | USS St. Louis (LCS-19), assigned to U.S. Southern Command, is off the coast of Florida after departing from Naval Station Mayport on Tuesday.
+  | Aircraft carrier USS Nimitz (CVN-68) is underway in the Western Atlantic, having departed Thursday from Norfolk, Va .
+  | Amphibious assault ship USS Wasp (LHD-1) departed Friday from Norfolk, according to ship spotters .
+  | Amphibious assault ship USS Kearsarge (LHD-3) departed Thursday from Norfolk and was operating Friday off Camp Lejeune, N.C. , according to ship spotters.
+  | In addition to these major formations, not shown are others serving in submarines, individual surface ships, aircraft squadrons, SEALs, Special Purpose Marine Air-Ground Task Forces, Seabees, EOD Mobile Units and more throughout the globe.
+requests used: 1
