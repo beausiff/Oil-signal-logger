@@ -84,32 +84,33 @@ def collect_aviation(now: datetime, get: Callable = http_get) -> List[dict]:
 
 # -------------------------------------------------------------- airspace --
 
-CZIB_REGION = re.compile(r"iran|iraq|israel|lebanon|syria|jordan|yemen|saudi|kuwait|bahrain|qatar|emirates|uae|oman|persian gulf|gulf of oman|red sea|tehran|baghdad|hormuz", re.I)
+CZIB_REGION = re.compile(r"iran|iraq|israel|lebanon|syria|jordan|yemen|saudi|kuwait|bahrain|qatar|emirates|uae|oman|persian gulf|gulf of oman|red sea|tehran|baghdad|hormuz|cyprus|egypt", re.I)
+CZIB_BLOCK = re.compile(r'<div class="cz-title">(?P<title>.*?)</div>\s*<div class="czib_number">(?P<num>.*?)</div>.*?cz-status cz-status-(?P<status>[A-Za-z]+)', re.S)
 
 
 def parse_czib(html: str) -> List[dict]:
-    """CZIB entries from the EASA listing: id (like CZIB-2026-05) and the text near it.
-    Brittle by nature (HTML scraping); returns [] rather than guessing when the page changes."""
+    """CZIB rows from the EASA listing (title, number, Active or not). Brittle by nature (HTML scraping):
+    returns [] rather than guessing when the markup changes."""
     out, seen = [], set()
-    text = re.sub(r"<[^>]+>", " ", html)
-    text = re.sub(r"\s+", " ", text)
-    for m in re.finditer(r"CZIB[ -]?(\d{4})[-–]?\s?(\d{1,3})(?:[ -]?R(\d+))?", text):
-        cid = f"CZIB-{m.group(1)}-{int(m.group(2)):02d}"
-        if cid in seen:
+    for m in CZIB_BLOCK.finditer(html or ""):
+        num = re.sub(r"\s+", " ", m.group("num")).strip()
+        title = re.sub(r"<[^>]+>|\s+", " ", m.group("title")).strip()
+        if num in seen:
             continue
-        seen.add(cid)
-        around = text[m.start(): m.start() + 260]
-        out.append({"id": cid, "text": around, "region_hit": bool(CZIB_REGION.search(around))})
+        seen.add(num)
+        out.append({"id": num, "title": title, "active": m.group("status").lower() == "active",
+                    "region_hit": bool(CZIB_REGION.search(title))})
     return out
 
 
 def collect_airspace(now: datetime, get: Callable = http_get) -> List[dict]:
-    r = get(EASA_CZIB, max_bytes=900_000)
+    r = get(EASA_CZIB, max_bytes=2_000_000)
     if not r.ok:
         return []
     items = parse_czib(r.text)
     if not items:
         return []
-    hits = [i for i in items if i["region_hit"]]
-    return [common.row(now, "airspace:easa_czib_listed", len(items), now, "easa", "all CZIBs on the listing page"),
-            common.row(now, "airspace:easa_czib_gulf_region", len(hits), now, "easa", ",".join(i["id"] for i in hits[:8]))]
+    active = [i for i in items if i["active"]]
+    hits = [i for i in active if i["region_hit"]]
+    return [common.row(now, "airspace:easa_czib_active_total", len(active), now, "easa", f"{len(items)} bulletins listed"),
+            common.row(now, "airspace:easa_czib_gulf_region", len(hits), now, "easa", "; ".join(f"{i['id']} {i['title'][:40]}" for i in hits[:10]))]

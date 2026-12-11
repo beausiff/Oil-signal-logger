@@ -20,7 +20,9 @@ STALE_MINUTES = 30        # a price older than this at the requested time is tre
 
 
 class BrentSeries:
-    def __init__(self, points: Sequence[Tuple[datetime, float]], rolls: Optional[Sequence] = None):
+    def __init__(self, points: Sequence[Tuple[datetime, float]], rolls: Optional[Sequence] = None,
+                 max_age_minutes: float = STALE_MINUTES):
+        self.max_age_minutes = max_age_minutes
         self.points = sorted(points)
         self.times = [t for t, _ in self.points]
         self.rolls = list(rolls_mod.table() if rolls is None else rolls)
@@ -40,7 +42,8 @@ class BrentSeries:
             pass
         return cls(pts, rolls)
 
-    def price_at(self, t: datetime, max_age_minutes: float = STALE_MINUTES) -> Optional[float]:
+    def price_at(self, t: datetime, max_age_minutes: Optional[float] = None) -> Optional[float]:
+        max_age_minutes = self.max_age_minutes if max_age_minutes is None else max_age_minutes
         i = bisect.bisect_right(self.times, t)
         if i == 0:
             return None

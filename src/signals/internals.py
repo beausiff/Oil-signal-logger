@@ -209,3 +209,54 @@ def collect(now: datetime, get: Callable = http_get) -> List[dict]:
         top = max(ice, key=lambda r: (r["report_date"], r["oi"] or 0))
         rows.append(common.row(now, "cot:ice_brent:mm_net", top["mm_net"], top["report_date"], "ice", top["market"][:60]))
     return rows
+
+
+# ---------------------------------------------------------- OilPriceAPI --
+
+OILPRICE_LATEST = "https://api.oilpriceapi.com/v1/prices/latest"
+OILPRICE_MIN_REMAINING = 3000       # never spend the key's monthly quota below this (the hourly bot shares it)
+
+
+def next_contract_code(code: str) -> Optional[str]:
+    """BRENT_FUTURES_2027_02 -> BRENT_FUTURES_2027_03 (rolls the year after month 12)."""
+    import re
+    m = re.match(r"^(.*_)(\d{4})_(\d{2})$", code or "")
+    if not m:
+        return None
+    y, mo = int(m.group(2)), int(m.group(3))
+    mo += 1
+    if mo > 12:
+        y, mo = y + 1, 1
+    return f"{m.group(1)}{y:04d}_{mo:02d}"
+
+
+def oilprice_curve(now: datetime, get: Callable = http_get) -> List[dict]:
+    """Brent front and second contract from OilPriceAPI with the existing key (two requests an hour, skipped
+    when the key's remaining monthly calls fall below OILPRICE_MIN_REMAINING). No key, no rows."""
+    import os
+    key = os.environ.get("OILPRICE_API_KEY", "")
+    if not key:
+        return []
+    hdr = {"Authorization": f"Token {key}"}
+    r1 = get(OILPRICE_LATEST, params={"by_code": "BRENT_FUTURES"}, headers=hdr)
+    d1 = (r1.json() or {}).get("data") if r1.ok else None
+    if not isinstance(d1, dict) or to_float(d1.get("price")) is None:
+        return []
+    try:
+        remaining = float(r1.headers.get("x-ratelimit-remaining", r1.headers.get("X-RateLimit-Remaining", "nan")))
+    except ValueError:
+        remaining = float("nan")
+    front = to_float(d1["price"])
+    when = parse_utc(d1.get("updated_at") or d1.get("created_at")) or now
+    rows = [common.row(now, "oilprice:brent_front", front, when, "oilpriceapi", str(d1.get("code", "")))]
+    nxt = next_contract_code(str(d1.get("code", "")))
+    if nxt and not (remaining == remaining and remaining < OILPRICE_MIN_REMAINING):
+        r2 = get(OILPRICE_LATEST, params={"by_code": nxt}, headers=hdr)
+        d2 = (r2.json() or {}).get("data") if r2.ok else None
+        if isinstance(d2, dict) and to_float(d2.get("price")) is not None:
+            second = to_float(d2["price"])
+            rows.append(common.row(now, "oilprice:brent_second", second, parse_utc(d2.get("updated_at")) or now, "oilpriceapi", nxt))
+            rows.append(common.row(now, "spread:brent_front_minus_second_oilprice", round(front - second, 4), when, "oilpriceapi", f"{d1.get('code')} minus {nxt}"))
+    if remaining == remaining:
+        rows.append(common.row(now, "oilprice:quota_remaining", remaining, now, "oilpriceapi", "monthly calls left on the shared key"))
+    return rows

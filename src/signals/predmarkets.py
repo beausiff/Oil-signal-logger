@@ -264,33 +264,46 @@ def parse_kalshi_event(ev: dict) -> List[dict]:
     return out
 
 
+SHORT_LIVED = re.compile(r"15 ?min|\bminutes?\b|hourly|every hour|intraday|\b(daily|weekly)\b", re.I)
+
+
+def kalshi_series_candidates(series: Sequence[dict]) -> List[dict]:
+    """Series whose title, ticker or tags name an oil driver, minus the 15 minute / hourly price series
+    (they settle before an hourly signal could use them)."""
+    out = []
+    for sr in series:
+        ticker = str(sr.get("ticker") or "")
+        text = " ".join([str(sr.get("title") or ""), ticker, " ".join(str(t) for t in (sr.get("tags") or []))])
+        if SHORT_LIVED.search(text) or re.search(r"(15M|MIN|HOUR|HOURLY)$", ticker) or str(sr.get("frequency", "")).lower() in ("fifteen_min", "hourly", "daily"):
+            continue
+        if classify(text):
+            out.append(sr)
+    return out
+
+
 def discover_kalshi(get: Callable = http_get, counter: Optional[common.RequestCounter] = None,
-                    statuses: Sequence[str] = ("open", "settled"), max_pages: int = 25,
-                    min_close: Optional[datetime] = None) -> Tuple[List[dict], int]:
+                    max_series: int = 90) -> Tuple[List[dict], int]:
+    """Find oil driver markets through the series listing (one 12 MB request), then each matching series' events
+    with nested markets (open and settled together). Returns (markets, series scanned)."""
+    if counter is not None and not counter.consume("kalshi"):
+        return [], 0
+    r = get(f"{KALSHI}/series", max_bytes=30_000_000, timeout=90)
+    data = r.json() if r.ok else None
+    series = data.get("series") if isinstance(data, dict) else None
+    if not isinstance(series, list):
+        return [], 0
+    cands = kalshi_series_candidates(series)[:max_series]
     found: Dict[str, dict] = {}
-    scanned = 0
-    for status in statuses:
-        cursor = ""
-        for _ in range(max_pages):
-            if counter is not None and not counter.consume("kalshi"):
-                return list(found.values()), scanned
-            params = {"status": status, "with_nested_markets": "true", "limit": 200}
-            if cursor:
-                params["cursor"] = cursor
-            if status != "open" and min_close is not None:
-                params["min_close_ts"] = int(min_close.timestamp())
-            r = get(f"{KALSHI}/events", params=params)
-            data = r.json() if r.ok else None
-            if not isinstance(data, dict):
-                break
-            for ev in data.get("events") or []:
-                scanned += 1
-                for entry in parse_kalshi_event(ev):
-                    found.setdefault(entry["id"], entry)
-            cursor = data.get("cursor") or ""
-            if not cursor:
-                break
-    return list(found.values()), scanned
+    for sr in cands:
+        if counter is not None and not counter.consume("kalshi"):
+            break
+        r = get(f"{KALSHI}/events", params={"series_ticker": sr.get("ticker"), "with_nested_markets": "true", "limit": 200})
+        d = r.json() if r.ok else None
+        for ev in (d or {}).get("events", []) if isinstance(d, dict) else []:
+            ev.setdefault("series_ticker", sr.get("ticker"))
+            for entry in parse_kalshi_event(ev):
+                found.setdefault(entry["id"], entry)
+    return list(found.values()), len(series)
 
 
 def kalshi_prices(tickers: Sequence[str], get: Callable = http_get, chunk: int = 50) -> Dict[str, dict]:
@@ -401,7 +414,7 @@ def rediscover(now: datetime, get: Callable = http_get, path: Path = MARKETS_PAT
         return old
     counter = common.RequestCounter(cap=10_000)
     new = discover_polymarket(get, counter)
-    k, _ = discover_kalshi(get, counter, statuses=("open",), max_pages=12)
+    k, _ = discover_kalshi(get, counter)
     if not new and not k:
         return old
     merged = merge_tracked(old, new + k)

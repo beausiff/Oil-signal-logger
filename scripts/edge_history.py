@@ -12,7 +12,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from src.signals import common, internals, predmarkets as pm
+from src.signals import common, fastfeeds, internals, predmarkets as pm, shipping
 
 HIST = common.EDGE_DIR / "history"
 REPORT = common.ROOT / "backtest" / "edge_history_report.txt"
@@ -48,11 +48,11 @@ def main() -> int:
 
     # ---- prediction markets: discovery
     found = pm.discover_polymarket(get)
-    kal, scanned = pm.discover_kalshi(get, None, statuses=("open", "settled"), max_pages=25, min_close=datetime(2026, 10, 25, tzinfo=timezone.utc))
+    kal, scanned = pm.discover_kalshi(get)
     keep = [m for m in found + kal if m.get("active") or (m.get("end") or "")[:10] >= KEEP_CLOSED_SINCE]
     tracked = pm.merge_tracked(pm.load_tracked(), keep, min_volume=2000.0)
     pm.save_tracked(tracked, now=now)
-    lines.append(f"[prediction markets] polymarket candidates={len(found)} kalshi candidates={len(kal)} (events scanned={scanned}); tracked={len(tracked)}")
+    lines.append(f"[prediction markets] polymarket candidates={len(found)} kalshi candidates={len(kal)} (series listed={scanned}); tracked={len(tracked)}")
     themes = {}
     for m in tracked:
         themes[(m['src'], m['theme'])] = themes.get((m['src'], m['theme']), 0) + 1
@@ -112,6 +112,32 @@ def main() -> int:
     rows += [{"report_date": r["report_date"].strftime("%Y-%m-%d"), "source": "ice_brent", "market": r["market"], "mm_long": r["mm_long"], "mm_short": r["mm_short"], "oi": r["oi"]} for r in ice]
     lines.append(f"[ice cot] rows with BRENT in the name={len(ice)}; markets: " + "; ".join(sorted({r['market'] for r in ice})[:6]))
     common.write_csv(HIST / "cot_weekly.csv", ["report_date", "source", "market", "mm_long", "mm_short", "oi"], rows)
+
+
+    # ---- shipping stress news counts (Google News RSS, one request per query per day)
+    rows = []
+    days = [datetime(2026, 10, 31, tzinfo=timezone.utc) + timedelta(days=i) for i in range(33)]
+    counts = {}
+    for name, query in shipping.QUERIES.items():
+        n_items = 0
+        for d in days:
+            url = shipping.gnews_url(query, after=d.strftime("%Y-%m-%d"), before=(d + timedelta(days=1)).strftime("%Y-%m-%d"))
+            r = get(url, max_bytes=1_500_000)
+            if not r.ok:
+                continue
+            for it in fastfeeds.parse_feed(r.text, name):
+                rows.append({"query": name, "published_utc": it["published_utc"], "title": it["title"][:160]})
+                n_items += 1
+        counts[name] = n_items
+    seen = set()
+    uniq = []
+    for r in rows:
+        k = (r["query"], r["published_utc"], r["title"])
+        if k not in seen:
+            seen.add(k)
+            uniq.append(r)
+    common.write_csv(HIST / "gnews_ship_items.csv", ["query", "published_utc", "title"], uniq)
+    lines.append(f"[shipping news counts] items per query (unique): " + ", ".join(f"{q}={sum(1 for r in uniq if r['query'] == q)}" for q in shipping.QUERIES) + f" over {len(days)} days; a feed returns at most about 100 items per request")
 
     lines += ["", "requests used per host (cumulative, file data/edge/requests_used.csv): " + ", ".join(f"{k}={v}" for k, v in sorted(counter.counts.items()))]
     REPORT.write_text("\n".join(lines) + "\n")
