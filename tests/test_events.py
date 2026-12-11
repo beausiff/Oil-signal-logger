@@ -66,6 +66,11 @@ def test_events_already_past_or_absurdly_far_or_from_the_future_are_dropped():
     assert events.check_item(item(), future, NOW)[1] == "headline_from_the_future"
 
 
+def test_a_window_that_began_earlier_is_clamped_to_now():
+    c = clean(start_utc="2026-12-09T00:00:00Z", end_utc="2026-12-09T23:59:00Z")
+    assert c["start"] == NOW and c["end"] > NOW
+
+
 def test_bad_fields_are_normalised_not_fatal():
     c = clean(category="weird", direction="sideways", probability="high", start_utc="", end_utc="")
     assert c["category"] == "other" and c["direction"] == "unclear" and c["probability"] == 0.5

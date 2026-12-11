@@ -22,7 +22,7 @@ How to think:
 6. Routine weekly releases move oil only when the result is likely to surprise. Their presence alone is no reason for a score.
 7. Rumours and unconfirmed reports count for at most half their confirmed value. Prefer tier one sources (Reuters, Bloomberg, AP, FT, WSJ, BBC) where stories conflict. The same incident reported by several outlets counts once.
 8. Do not flip without a reason. Change the forecast when new information arrives or a catalyst gets closer or passes, not because the hour changed.
-9. Most hours have no edge. Score 0 to +/-2 when there is no specific timed reason. Keep +/-5 or beyond for a clear, specific, timed catalyst with an asymmetric outcome that is not yet priced.
+9. Most hours have no edge. Score 0 to +/-2 when there is no specific timed reason. A timed catalyst with a clear but uncertain lean that the price does not yet reflect is normally +/-3 to +/-5. Keep +/-6 and beyond for a clear, specific, timed catalyst with a strongly asymmetric outcome that is not priced.
 
 Score from -10 to +10 as the expected move in Brent over your horizon:
 0 = no edge

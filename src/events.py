@@ -176,6 +176,10 @@ def check_item(raw: dict, headlines: Sequence[dict], now: datetime) -> Tuple[Opt
         start, end = end, start
     if end and end < now:
         return None, "already_past"
+    if start and start < now:
+        start = now                 # a window that began earlier is still ahead of us from now on
+        if end and end < start:
+            end = start
     if start and start > now + timedelta(days=MAX_LOOKAHEAD_DAYS):
         return None, "too_far_ahead"
     published = parse_time(source.get("published_utc"))

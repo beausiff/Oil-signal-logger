@@ -37,7 +37,7 @@ def scripted_ask(counter=None):
 def test_a_small_replay_on_the_banked_month_builds_the_report(tmp_path):
     rows, heads = bb.load_rows()[:80], bb.load_headlines()
     res = bb.replay(rows, heads, [], scripted_ask(), {"run_utc": ""})
-    assert res.done == 80 and len(res.rows_out) == 80 and res.log
+    assert res.done == 80 and len(res.rows_out) == 80 and res.history
     assert all(r["score_b17"] != "" for r in res.rows_out)
     cache = bb.CallCache(str(tmp_path / "c.jsonl"))
     text = bb.build_report(res, rows, heads, [], cache, 0, 0)
@@ -52,9 +52,9 @@ def test_a_small_replay_on_the_banked_month_builds_the_report(tmp_path):
 def test_the_audit_catches_an_event_logged_before_its_headline():
     rows, heads = bb.load_rows()[:3], bb.load_headlines()
     res = bb.replay(rows, heads, [], scripted_ask(), {"run_utc": ""})
-    bad = res.log[0]
+    bad = list(res.history.values())[0]
     from dataclasses import replace
-    res.log[0] = replace(bad, first_seen_utc="2026-10-01T00:00Z")
+    res.history[bad.id] = replace(bad, first_seen_utc="2026-10-01T00:00Z")
     audit = bb.lookahead_audit(res, heads, [])
     assert not any(line.endswith(": 0") for line in audit[1:3])
 
@@ -119,3 +119,15 @@ def test_the_report_reads_only_the_hours_that_were_answered_and_never_calls_the_
     rows, heads = bb.load_rows()[:10], bb.load_headlines()
     res = bb.replay(rows, heads, [], scripted_ask(), {"run_utc": ""})
     assert res.done == 10
+
+
+def test_an_answer_from_another_prompt_version_is_not_reused_but_still_counts_as_spend(tmp_path):
+    path = str(tmp_path / "c.jsonl")
+    cache = bb.CallCache(path)
+    cache.record("r1", "extract", True, '{"events": []}', scorer.Usage(input_tokens=1000, output_tokens=100))
+    assert ("r1", "extract") in bb.CallCache(path).hits
+    lines = [json.loads(l) for l in open(path)]
+    lines[0]["prompt"] = "b17v0:old"
+    open(path, "w").write("\n".join(json.dumps(l) for l in lines) + "\n")
+    again = bb.CallCache(path)
+    assert again.hits == {} and again.spend_usd() > 0

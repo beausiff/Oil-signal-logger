@@ -142,11 +142,13 @@ class CallCache:
                     if line.strip():
                         e = json.loads(line)
                         self.entries.append(e)
-                        if e.get("ok"):
+                        # An answer made with another version of the prompts is kept for the spend
+                        # figure but is never reused.
+                        if e.get("ok") and e.get("prompt") == anticipation.prompt_label():
                             self.hits[(e["run_utc"], e["kind"])] = e
 
     def record(self, run_utc: str, kind: str, ok: bool, text: str, usage: scorer.Usage) -> None:
-        entry = {"run_utc": run_utc, "kind": kind, "ok": ok, "text": bf.redact(text),
+        entry = {"run_utc": run_utc, "kind": kind, "ok": ok, "prompt": anticipation.prompt_label(), "text": bf.redact(text),
                  "usage": {"in": usage.input_tokens, "out": usage.output_tokens, "attempts": usage.attempts,
                            "error": bf.redact(usage.error)[:160]}}
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
@@ -198,7 +200,8 @@ def make_ask(cache: CallCache, current: Dict[str, str], client, calls: Optional[
 class Replay:
     def __init__(self):
         self.rows_out: List[dict] = []
-        self.log: List[events.Event] = []
+        self.log: List[events.Event] = []      # the log as it stands at the end (old closed events are trimmed)
+        self.history: Dict[str, events.Event] = {}   # every event ever logged, as last seen
         self.event_trace: List[dict] = []      # per hour: ids added this hour
         self.mil_by_run: Dict[str, str] = {}
         self.stopped = ""
@@ -235,6 +238,8 @@ def replay(rows: List[dict], by_run: Dict[str, List[dict]], states: List[dict], 
             out.stopped = str(exc)
             break
         log = result.log
+        for ev in log:
+            out.history[ev.id] = ev
         cols = anticipation.forecast_columns(result, mil_source)
         out.rows_out.append(dict(arow, **cols))
         if cols["score_b17"] != "":
@@ -276,10 +281,10 @@ def write_outputs(res: Replay) -> None:
             w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
             w.writeheader()
             w.writerows(res.rows_out)
-    if res.log:
+    if res.history:
         with open(EVENTS_OUT, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
-            for r in events.to_table(res.log):
+            for r in events.to_table(list(res.history.values())):
                 w.writerow(r)
 
 
@@ -391,7 +396,7 @@ def lookahead_audit(res: Replay, headlines: Dict[str, List[dict]], states: List[
             hours_pub.setdefault(h["title"], run)
     bad_pub = bad_seen = bad_future = bad_past = bad_usni = 0
     missing_source = 0
-    for e in res.log:
+    for e in res.history.values():
         first = events.parse_time(e.first_seen_utc)
         pub = events.parse_time(e.source_published_utc)
         if pub is not None and first is not None and pub > first + timedelta(minutes=1):
@@ -414,7 +419,7 @@ def lookahead_audit(res: Replay, headlines: Dict[str, List[dict]], states: List[
         if pub and outcomes.parse_utc(pub) > outcomes.parse_utc(run):
             bad_usni += 1
     return [
-        "events in the log: %d" % len(res.log),
+        "events ever logged: %d" % len(res.history),
         "events whose source headline was published AFTER the hour the event was logged: %d" % bad_pub,
         "events whose source headline was first indexed AFTER the hour the event was logged: %d" % bad_seen,
         "events whose source title could not be found in the banked headlines: %d" % missing_source,
@@ -443,7 +448,7 @@ def event_study(res: Replay, rows: Sequence[dict]) -> List[str]:
 
     lines, pre_ok = [], []
     post_ok = []
-    for e in sorted(res.log, key=lambda x: x.first_seen_utc):
+    for e in sorted(res.history.values(), key=lambda x: x.first_seen_utc):
         start, first = events.parse_time(e.start_utc), events.parse_time(e.first_seen_utc)
         if not start or not first or e.direction == "unclear" or e.kind != "event":
             continue
@@ -628,12 +633,13 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
     w("7. THE EVENT LOG")
     by_cat: Dict[str, int] = {}
     by_status: Dict[str, int] = {}
-    for e in res.log:
+    all_events = list(res.history.values())
+    for e in all_events:
         by_cat[e.category] = by_cat.get(e.category, 0) + 1
         by_status[e.status] = by_status.get(e.status, 0) + 1
-    w("   events logged over the month: %d (by status: %s)" % (len(res.log), ", ".join("%s %d" % kv for kv in sorted(by_status.items()))))
+    w("   events logged over the month: %d (by status: %s)" % (len(all_events), ", ".join("%s %d" % kv for kv in sorted(by_status.items()))))
     w("   by category: %s" % ", ".join("%s %d" % kv for kv in sorted(by_cat.items(), key=lambda kv: -kv[1])))
-    dated = [e for e in res.log if events.parse_time(e.start_utc) and events.parse_time(e.first_seen_utc)]
+    dated = [e for e in all_events if events.parse_time(e.start_utc) and events.parse_time(e.first_seen_utc)]
     if dated:
         lead = [(events.parse_time(e.start_utc) - events.parse_time(e.first_seen_utc)).total_seconds() / 3600.0 for e in dated]
         w("   dated events: %d; median lead time from logging to the event window start: %.1f hours; logged 24h or more ahead: %d"
@@ -642,7 +648,7 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
         w("   " + line)
     w("")
     w("   A sample of real extracted events (the first 12 logged, then every 6th, up to 36), with first seen time, window, direction, probability and source headline:")
-    ordered = sorted(res.log, key=lambda e: (e.first_seen_utc, e.id))
+    ordered = sorted(all_events, key=lambda e: (e.first_seen_utc, e.id))
     sample = ordered[:12] + ordered[12::6][:24]
     for e in sample:
         w("   [%s] first seen %s | window %s to %s | %s | Brent %s | p=%.2f | %s | source: %s" % (
@@ -657,7 +663,7 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
         w("   [%s] first seen %s | window %s to %s | %s | Brent %s p=%.2f | %s" % (
             e.category, e.first_seen_utc, e.start_utc or "?", e.end_utc or "?", e.status, e.direction, e.probability, e.text[:150]))
     w("")
-    w("   Carrier and deployment items read from headlines (the fallback source, always on): %d" % sum(1 for e in res.log if e.kind == "military"))
+    w("   Carrier and deployment items read from headlines (the fallback source, always on): %d" % sum(1 for e in all_events if e.kind == "military"))
     for e in [e for e in ordered if e.kind == "military"][:10]:
         w("   first seen %s | %s | Brent %s | %s" % (e.first_seen_utc, e.start_utc or "?", e.direction, e.text[:150]))
     w("")
@@ -680,11 +686,11 @@ def run_report() -> int:
         return 0
     current: Dict[str, str] = {}
     ask = make_ask(cache, current, None, None, {})
-    res = replay(rows_in, headlines, states, ask, current)
+    # Only the hours answered in an unbroken run from the start are reported on: the event log at an
+    # hour depends on every hour before it, so a gap would make what follows a different history.
+    limit = next((i for i, r in enumerate(rows_in) if (r["run_utc"], "forecast") not in cache.hits), None)
+    res = replay(rows_in, headlines, states, ask, current, limit=limit)
     calls = bf.RequestCounter(CALLS_PATH, MAX_CALLS, "model call")
-    # Only the hours that were actually answered are reported on.
-    answered = {run for (run, _kind) in cache.hits}
-    res.rows_out = [r for r in res.rows_out if r["run_utc"] in answered]
     text = build_report(res, rows_in, headlines, states, cache, calls.used, usni_used)
     with open(REPORT_PATH, "w", encoding="utf-8") as fh:
         fh.write(text)
