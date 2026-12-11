@@ -4,6 +4,8 @@ BOT 17 ANTICIPATION ON THE BANKED MONTH
 WHAT THIS IS
 A rebuild of what Bot 17 would have forecast and done, hour by hour, over the 505 hours of the feed B backtest (2026-11-02T02:05 to 2026-11-23T02:05 UTC) (PARTIAL: 505 of 712 hours so far). It runs the live code (src/anticipation.run_step) with the banked NewsAPI.ai headlines (zero new NewsAPI.ai requests), the saved prices (roll layer applied, so the 30 Nov $4.82 contract jump is neither profit nor loss), scorer A's cached scores for the trend, and the weekly USNI Fleet and Marine Tracker pages published before each hour. At each hour the event log holds only items read from headlines indexed by then. Model claude-sonnet-5, effort low, the same as the other scorers (max tokens 3000 instead of 2000 because the event extraction lists several events and low effort thinking counts against the cap). It is not a record of anything that happened.
 ONE MONTH, AND FEW TRADES, IS FAR TOO LITTLE TO PROVE ANYTHING. Nothing below is evidence that Bot 17 works or does not work.
+THE RUN STOPPED EARLY AT THE SPEND CAP: usage reached $24.02 of the $24.00 allowed for this backtest after 505 of 712 hours (the last hour answered is 2026-11-23T02:05 UTC). The hours after that were not run. The first half (2 to 16 Nov) is complete, so the bar choice is as designed; the 'second half' out of sample covers only 2026-11-17 to 2026-11-23, not 17 Nov to 1 Dec. Hours cost more than the 24 hour smoke runs suggested ($0.025 an hour for the two calls) because the event log and the list of coming events grew: from about hour 100 on the extraction call read about 6,900 tokens and the forecast call about 14,000, $0.046 an hour in all.
+LIVE IS NOT EXACTLY WHAT WAS BACKTESTED: to hold the live cost near the 3 cent target, live shows the model only the nearest 10 events in the next 72 hours (the backtest showed all of them) and 20 open events in the extraction call (the backtest showed 50). Nothing else differs (prompts, parsing, merging, expiry, rules). The cap changes the size of the prompts only; the backtest cannot be rerun inside the cost cap to check it.
 
 COST AND CAPS
 model calls (from the counter file): 1085 of 2200; usage cost from the logged tokens: $24.02 of $24.00; USNI requests: 2 of 200; new NewsAPI.ai requests: 0
@@ -30,6 +32,7 @@ weekly pages parsed: 7 (all published up to the end of the month; the hours befo
    at or beyond +/-5:  36 hours (36 up, 0 down, 7.1% of hours)
    at or beyond +/-6:  16 hours (16 up, 0 down, 3.2% of hours)
    symmetry: of the hours at +/-4 or beyond, 74 are positive and 0 negative; Brent fell over the month, so a long bias would show as almost all positive.
+   Same hours, scorer A at +/-4 or beyond: 36 up, 0 down. Bot 17's score has a mean of +1.57 in a month when Brent fell; the forecasts lean long even though Bot 17's prompt is written to be symmetric: this is the same skew scorer A and B showed on these headlines, so it is not shown to be a prompt bias, but it is not shown to be absent either.
    stated horizon: median 24h, 24h or less in 99% of forecasts
    forecasts that name a dated driving event: 442 of 505 (88%); that name no driver: 0
 
@@ -149,6 +152,7 @@ weekly pages parsed: 7 (all published up to the end of the month; the hours befo
 7. THE EVENT LOG
    events logged over the month: 390 (by status: cancelled 13, expired 27, occurred 136, open 214)
    by category: ultimatum 151, talks 82, military 55, other 30, sanctions 28, summit 18, vote 11, deadline 9, opec 3, election 2, leadership 1
+   quality note: 151 of 390 events (39%) are in the ultimatum category, mostly generic threats and warnings with a week long window rather than a scheduled event; the extraction prompt did not keep that category tight. 214 events are still open at the end because few are closed by a later headline.
    dated events: 379; median lead time from logging to the event window start: 0.0 hours; logged 24h or more ahead: 68
    dated events (3 to 72 hours ahead when logged) with a stated direction and 4 hours of price after them: 31
      Brent moved the stated way between logging and the event time in 14 of 31 (45%)

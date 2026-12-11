@@ -182,3 +182,8 @@ BOT17_MAX_TOKENS = 3000
 BOT17_CLIENT_TIMEOUT_SECONDS = 30.0
 # The whole Bot 17 step is skipped after this long, so it cannot slow the hourly run.
 BOT17_BUDGET_SECONDS = 110
+# How much of the event log the two prompts show. The full month backtest (backtest/bot17_30d_report.txt)
+# ran with no cap on the next 72 hours list and 50 open events in the extraction call, and cost about
+# 4.6 cents an hour once the log had filled, above the 3 cent target. Live shows the nearest few only.
+BOT17_NEAR_EVENTS_MAX = 10
+BOT17_OPEN_EVENTS_FOR_EXTRACTION = 20

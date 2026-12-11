@@ -628,6 +628,15 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
          "" if complete else " (PARTIAL: %d of %d hours so far)" % (n, len(rows_in)),
          config.ANTHROPIC_MODEL, config.ANTHROPIC_EFFORT, config.BOT17_MAX_TOKENS, config.ANTHROPIC_MAX_TOKENS))
     w("ONE MONTH, AND FEW TRADES, IS FAR TOO LITTLE TO PROVE ANYTHING. Nothing below is evidence that Bot 17 works or does not work.")
+    if not complete and cache.spend_usd() >= MAX_SPEND_USD - 0.5:
+        w("THE RUN STOPPED EARLY AT THE SPEND CAP: usage reached $%.2f of the $%.2f allowed for this backtest after %d of %d hours (the last hour answered is %s UTC). "
+          "The hours after that were not run. The first half (2 to 16 Nov) is complete, so the bar choice is as designed; the 'second half' out of sample "
+          "covers only %s to %s, not 17 Nov to 1 Dec. Hours cost more than the 24 hour smoke runs suggested ($0.025 an hour for the two calls) because the "
+          "event log and the list of coming events grew: from about hour 100 on the extraction call read about 6,900 tokens and the forecast call about 14,000, "
+          "$0.046 an hour in all." % (cache.spend_usd(), MAX_SPEND_USD, n, len(rows_in), rows[-1]["run_utc"][:16], SPLIT[:10], rows[-1]["run_utc"][:10]))
+    w("LIVE IS NOT EXACTLY WHAT WAS BACKTESTED: to hold the live cost near the 3 cent target, live shows the model only the nearest %d events in the next 72 hours "
+      "(the backtest showed all of them) and 20 open events in the extraction call (the backtest showed 50). Nothing else differs (prompts, parsing, merging, expiry, "
+      "rules). The cap changes the size of the prompts only; the backtest cannot be rerun inside the cost cap to check it." % config.BOT17_NEAR_EVENTS_MAX)
     w("")
     if not rows:
         return "\n".join(out) + "\nno hours replayed yet\n"
@@ -670,6 +679,12 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
     pos4, neg4 = sum(1 for v in vals if v >= 4), sum(1 for v in vals if v <= -4)
     w("   symmetry: of the hours at +/-4 or beyond, %d are positive and %d negative; Brent fell over the month, so a long bias would show as almost all positive."
       % (pos4, neg4))
+    a_vals = ivals(rows, "score")
+    pa, na = sum(1 for v in a_vals if v >= 4), sum(1 for v in a_vals if v <= -4)
+    w("   Same hours, scorer A at +/-4 or beyond: %d up, %d down. Bot 17's score has a mean of %+.2f in a month when Brent fell; %s"
+      % (pa, na, statistics.mean(vals),
+         "the forecasts lean long even though Bot 17's prompt is written to be symmetric: this is the same skew scorer A and B showed on these headlines, "
+         "so it is not shown to be a prompt bias, but it is not shown to be absent either." if pos4 > 4 * max(1, neg4) else "no strong skew."))
     horizons = [int(float(r["horizon_b17"])) for r in scored if r["horizon_b17"] != ""]
     if horizons:
         w("   stated horizon: median %dh, 24h or less in %.0f%% of forecasts" % (statistics.median(horizons), 100.0 * sum(h <= 24 for h in horizons) / len(horizons)))
@@ -768,6 +783,10 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
         by_status[e.status] = by_status.get(e.status, 0) + 1
     w("   events logged over the month: %d (by status: %s)" % (len(all_events), ", ".join("%s %d" % kv for kv in sorted(by_status.items()))))
     w("   by category: %s" % ", ".join("%s %d" % kv for kv in sorted(by_cat.items(), key=lambda kv: -kv[1])))
+    ult = by_cat.get("ultimatum", 0)
+    w("   quality note: %d of %d events (%.0f%%) are in the ultimatum category, mostly generic threats and warnings with a week long window rather than a scheduled event; "
+      "the extraction prompt did not keep that category tight. %d events are still open at the end because few are closed by a later headline."
+      % (ult, len(all_events), 100.0 * ult / max(1, len(all_events)), by_status.get("open", 0)))
     dated = [e for e in all_events if events.parse_time(e.start_utc) and events.parse_time(e.first_seen_utc)]
     if dated:
         lead = [(events.parse_time(e.start_utc) - events.parse_time(e.first_seen_utc)).total_seconds() / 3600.0 for e in dated]

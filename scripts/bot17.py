@@ -27,7 +27,7 @@ from src.outcomes import parse_utc, to_float
 from src.rules import FLAT, Position
 from scripts.replay import roll_rebase
 
-BAR = 4                     # replaced by the number chosen on the first half, see the report
+BAR = 2                     # chosen on the first half of the banked month only (2 to 16 Nov), see backtest/bot17_30d_report.txt
 AFTER_HOURS = 2.0           # fixed in advance: leave this long after the catalyst
 DEFAULT_HORIZON_HOURS = 24.0
 MAX_HOLD_HOURS = 72.0

@@ -442,8 +442,11 @@ def _when(ev: Event, now: datetime) -> str:
 
 
 def render_upcoming(log: Sequence[Event], now: datetime, hours: int = 72, later_days: int = 14,
-                    calendar: Optional[Sequence[Event]] = None, max_later: int = 6) -> str:
-    """The text the anticipation prompt reads: next `hours` hours, then a short 'later' list."""
+                    calendar: Optional[Sequence[Event]] = None, max_later: int = 6,
+                    max_near: Optional[int] = None) -> str:
+    """The text the anticipation prompt reads: next `hours` hours, then a short 'later' list.
+    max_near caps the 72 hour list (the nearest events are kept, scheduled calendar items first);
+    None shows everything, as the backtest did."""
     events = [e for e in log if e.status == OPEN]
     events += [c for c in (calendar_events(now) if calendar is None else calendar) if c.status == OPEN]
     near_end = now + timedelta(hours=hours)
@@ -468,7 +471,15 @@ def render_upcoming(log: Sequence[Event], now: datetime, hours: int = 72, later_
         return "- [%s] %s (%s; Brent if it happens: %s%s)" % (_when(e, now), e.text, tag, e.direction, extra)
 
     lines = ["Next %d hours:" % hours]
+    hidden = 0
+    if max_near is not None and len(near) > max_near:
+        calendar_first = sorted(near, key=lambda e: (0 if e.id.startswith("C-") else 1, parse_time(e.start_utc)))
+        keep = {id(e) for e in calendar_first[:max_near]}
+        hidden = len(near) - max_near
+        near = [e for e in near if id(e) in keep]
     lines += [line(e) for e in near] or ["- (nothing logged)"]
+    if hidden:
+        lines.append("(%d more events in this window not shown)" % hidden)
     if undated:
         lines.append("Expected but with no date given:")
         lines += [line(e) for e in sorted(undated, key=lambda e: e.first_seen_utc)[-5:]]

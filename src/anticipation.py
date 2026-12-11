@@ -198,7 +198,8 @@ def build_extraction_message(now: datetime, headlines: Sequence[dict], log: Sequ
     return "\n".join([
         "<now_utc>%s (%s)</now_utc>" % (events.iso(now), _weekday(now)),
         "<new_headlines>", render_headlines(headlines, window_minutes), "</new_headlines>",
-        "<open_events_in_the_log>", events.render_open_for_extraction(log, now), "</open_events_in_the_log>",
+        "<open_events_in_the_log>", events.render_open_for_extraction(log, now, config.BOT17_OPEN_EVENTS_FOR_EXTRACTION),
+        "</open_events_in_the_log>",
         "", "Return the JSON object only."])
 
 
@@ -212,7 +213,7 @@ def build_forecast_message(now: datetime, headlines: Sequence[dict], log: Sequen
     return "\n".join([
         "<now_utc>%s (%s)</now_utc>" % (events.iso(now), _weekday(now)),
         "<new_headlines>", render_headlines(headlines, window_minutes), "</new_headlines>",
-        "<event_log>", events.render_upcoming(log, now), "Just happened or fell away (last 24 hours):",
+        "<event_log>", events.render_upcoming(log, now, max_near=config.BOT17_NEAR_EVENTS_MAX), "Just happened or fell away (last 24 hours):",
         events.render_recent(log, now), "</event_log>",
         "<seven_day_trend>", trend_text, "</seven_day_trend>",
         "<military_positioning>", military_text, "</military_positioning>",
