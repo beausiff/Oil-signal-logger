@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-12T16:07:16+00:00
-fast items logged: 188 (with a publish time: 188); main and feed B headlines compared: 19935
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-12T17:07:28+00:00
+fast items logged: 190 (with a publish time: 190); main and feed B headlines compared: 19952
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                     53 |            4    -32.7   -44.3   -32.7        25% |            11     27.9      72.7%
-jpost_front                 51 |            4    112.2    18.4   112.2        75% |             6     18.5      66.7%
-mehr_en                     37 |           10     98.1    -1.8   621.2        70% |             4   1585.5       100%
+jpost_front                 52 |            4    112.2    18.4   112.2        75% |             6     18.5      66.7%
+mehr_en                     38 |           10     98.1    -1.8   621.2        70% |             4   1585.5       100%
 trump_truth_archive         37 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         4 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 19 of 188, median lead 95.3 min, fast source first in 63.2%; feed B matched 22 of 188, median lead 47.0 min, first in 77.3%
+ALL SOURCES: main feed matched 19 of 190, median lead 95.3 min, fast source first in 63.2%; feed B matched 22 of 190, median lead 47.0 min, first in 77.3%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-11T09:09 main=768.6 feedB=None | 43 US troops wounded in Iran attack on Kuwait Shuaiba Port || NORTHCOM nominee faces questions on Iran war, deadly Port Sh
