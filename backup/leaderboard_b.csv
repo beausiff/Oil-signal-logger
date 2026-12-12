@@ -16,6 +16,6 @@ pair,main bot,B bot,main $100 is now,B $100 is now,B minus main,main trades,B tr
 4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,100.8624,94.7316,-6.1308,5,4,,,
 5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,93.4975,93.4975,0,3,3,,,
 6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,105.9612,96.913,-9.0482,1,1,,,
-common_rows,404,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-12T16:05:30.604347+00:00,,,,,
+common_rows,405,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-12T17:05:38.496737+00:00,,,,,
 feed_b_start,2026-11-25T13:05:38.492742+00:00,,,,,,,,,
-updated_utc,2026-12-12T16:06:42.279234+00:00,,,,,,,,,
+updated_utc,2026-12-12T17:06:49.226720+00:00,,,,,,,,,
