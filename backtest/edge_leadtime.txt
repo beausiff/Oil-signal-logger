@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T21:07:19+00:00
-fast items logged: 300 (with a publish time: 300); main and feed B headlines compared: 20504
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T22:07:35+00:00
+fast items logged: 301 (with a publish time: 301); main and feed B headlines compared: 20528
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                     71 |           11     55.1   -32.7   820.7      54.5% |            14     27.9      64.3%
+irna_en                     71 |           11     55.1   -32.7   820.7      54.5% |            16       47      68.8%
 jpost_front                106 |            6    112.2     7.8   388.4      83.3% |             9      9.2      66.7%
-mehr_en                     59 |           17     95.3    -1.8   335.5      70.6% |             8    368.6      87.5%
+mehr_en                     59 |           17     95.3    -1.8   335.5      70.6% |             9    223.5      88.9%
 trump_truth_archive         52 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
-whitehouse_briefings         6 |            0        -       -       -         -% |             0        -         -%
+whitehouse_briefings         7 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 35 of 300, median lead 95.3 min, fast source first in 68.6%; feed B matched 32 of 300, median lead 47.0 min, first in 71.9%
+ALL SOURCES: main feed matched 35 of 301, median lead 95.3 min, fast source first in 68.6%; feed B matched 35 of 301, median lead 51.3 min, first in 74.3%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-12T18:53 main=None feedB=368.6 | Iran has replaced air defense systems lost in previous wars || Iran Claims It Has Replaced All Lost Air Defence Systems; Ne
   jpost_front          2026-12-12T19:44 main=697.6 feedB=405.6 | At least 55 killed in Saudi airstrikes on Yemen detention center, Hout || Shafaq News..Houthis: Saudi airstrikes kill nine in Yemen
   mehr_en              2026-12-13T03:57 main=83.5 feedB=None | Yemen launches five strikes on Saudi targets || Yemen Says Five Operations Hit Saudi Targets, Reports Fires,
   irna_en              2026-12-13T05:43 main=None feedB=300.6 | Iran FM visits Libya after 17 years as part of African tour || Iran FM Visits Libya as Part of African Tour - Al-Manar TV L
@@ -26,7 +25,8 @@ Examples (newest 15 matched):
   irna_en              2026-12-13T12:05 main=-17.0 feedB=-19.3 | Iran ready to deepen ties with Libya in all fields: Araghchi || Araghchi: Iran Ready to Expand Ties with Libya
   irna_en              2026-12-13T15:03 main=142.5 feedB=None | FM Araghchi: Iran will never yield to US economic pressure || Araghchi Says Iran Will Not Yield to US Sanctions or Blockad
   mehr_en              2026-12-13T15:19 main=126.9 feedB=None | Iran not to surrender to either sanctions or blockade: FM || Araghchi Says Iran Will Not Yield to US Sanctions or Blockad
-  mehr_en              2026-12-13T16:32 main=220.2 feedB=None | IRGC hunts 12th US MQM-170 drone over Qeshm Island || Iran says it shot down US military drone south of Qeshm Isla
+  mehr_en              2026-12-13T16:32 main=220.2 feedB=216.4 | IRGC hunts 12th US MQM-170 drone over Qeshm Island || Iran says it shot down US military drone south of Qeshm Isla
   irna_en              2026-12-13T17:37 main=-43.8 feedB=-17.6 | Two more oil tankers on fire after striking mines in Strait of Hormuz: || IRGC says five oil tankers exploded after hitting Hormuz nav
   jpost_front          2026-12-13T18:07 main=None feedB=0.0 | Eisenkot holds first security assessment with IDF, Mossad, Shin Bet ch || Eisenkot holds first security assessment with IDF, Mossad, S
-  irna_en              2026-12-13T19:17 main=55.1 feedB=None | IRGC says it shoots down 21st US MQ-1 drone south of Qeshm Island || Iran says it shot down US military drone south of Qeshm Isla
+  irna_en              2026-12-13T19:17 main=55.1 feedB=51.3 | IRGC says it shoots down 21st US MQ-1 drone south of Qeshm Island || Iran says it shot down US military drone south of Qeshm Isla
+  irna_en              2026-12-13T19:33 main=None feedB=63.1 | Iran bans entry of Azerbaijani nationals linked to anti-Iran activitie || Iran bans entry of several Azerbaijani citizens
