@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T13:07:18+00:00
-fast items logged: 260 (with a publish time: 260); main and feed B headlines compared: 20310
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T14:07:33+00:00
+fast items logged: 264 (with a publish time: 264); main and feed B headlines compared: 20326
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                     63 |            8    172.3   -32.7   820.7        50% |            13     27.9      69.2%
-jpost_front                 83 |            6    112.2     7.8   388.4      83.3% |             8     18.5        75%
+irna_en                     64 |            8    172.3   -32.7   820.7        50% |            13     27.9      69.2%
+jpost_front                 86 |            6    112.2     7.8   388.4      83.3% |             8     18.5        75%
 mehr_en                     54 |           15     83.5    -1.8   621.2      66.7% |             8    368.6      87.5%
 trump_truth_archive         48 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         6 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 30 of 260, median lead 95.3 min, fast source first in 66.7%; feed B matched 30 of 260, median lead 65.9 min, first in 76.7%
+ALL SOURCES: main feed matched 30 of 264, median lead 95.3 min, fast source first in 66.7%; feed B matched 30 of 264, median lead 65.9 min, first in 76.7%
 
 Examples (newest 15 matched):
   irna_en              2026-12-12T08:43 main=820.7 feedB=None | Baqaei: US claim of offering medicine shipments to Iran ‘a shameful li || Iran Calls US Medicine Offer Claims a ’Shameful Lie’
