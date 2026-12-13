@@ -1,22 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T11:07:52+00:00
-fast items logged: 253 (with a publish time: 253); main and feed B headlines compared: 20246
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T12:07:20+00:00
+fast items logged: 258 (with a publish time: 258); main and feed B headlines compared: 20263
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                     62 |            7    172.3   -32.7    1061      57.1% |            11     27.9      72.7%
-jpost_front                 80 |            6    112.2     7.8   388.4      83.3% |             8     18.5        75%
-mehr_en                     51 |           14     95.3   -13.3   621.2      64.3% |             7    368.6      85.7%
+irna_en                     63 |            8    172.3   -32.7   820.7        50% |            11     27.9      72.7%
+jpost_front                 82 |            6    112.2     7.8   388.4      83.3% |             8     18.5        75%
+mehr_en                     53 |           15     83.5    -1.8   621.2      66.7% |             7    368.6      85.7%
 trump_truth_archive         48 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         6 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 28 of 253, median lead 98.1 min, fast source first in 67.9%; feed B matched 27 of 253, median lead 47.0 min, first in 77.8%
+ALL SOURCES: main feed matched 30 of 258, median lead 95.3 min, fast source first in 66.7%; feed B matched 27 of 258, median lead 47.0 min, first in 77.8%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-12T05:40 main=1003.2 feedB=None | Iran rules out US claims of offering medicine as ‘sheer lie’ || Iran Calls US Medicine Offer Claims a ’Shameful Lie’
-  jpost_front          2026-12-12T06:16 main=None feedB=-29.3 | Oil tanker struck by unknown projectile near entrance to Strait of Hor || Tanker struck by unidentified projectile in Strait of Hormuz
   irna_en              2026-12-12T08:33 main=1061.0 feedB=None | Iran urges IAEA chief to publish independent report on attacks on its  || Iran slams IAEA chief for describing US-Israel attacks on nu
   irna_en              2026-12-12T08:43 main=820.7 feedB=None | Baqaei: US claim of offering medicine shipments to Iran ‘a shameful li || Iran Calls US Medicine Offer Claims a ’Shameful Lie’
   irna_en              2026-12-12T09:53 main=-32.7 feedB=15.8 | IRGC intercepts, brings down three US Red Dragon attack drones in sout || Iran: 3 US Red Dragon drones captured in southern airspace
@@ -30,3 +28,5 @@ Examples (newest 15 matched):
   jpost_front          2026-12-13T08:42 main=7.8 feedB=4.4 | Iran says three tankers hit naval mines in Strait of Hormuz || Iran says 3 oil tankers caught fire after hitting naval mine
   mehr_en              2026-12-13T09:03 main=-13.3 feedB=-16.8 | 3 violating tankers burned in Hormuz after hitting naval mine || Iran says 3 oil tankers caught fire after hitting naval mine
   mehr_en              2026-12-13T10:37 main=-44.8 feedB=None | Iran’s FM Araghchi meets his Libyan counterpart in Tripoli || Araghchi’s Visit to Tripoli: A New Chapter in Iran’s Engagem
+  mehr_en              2026-12-13T11:46 main=2.3 feedB=None | Iran ready to expand ties with Libya in all fields: Araghchi || Araghchi: Iran Ready to Expand Ties with Libya
+  irna_en              2026-12-13T12:05 main=-17.0 feedB=None | Iran ready to deepen ties with Libya in all fields: Araghchi || Araghchi: Iran Ready to Expand Ties with Libya
