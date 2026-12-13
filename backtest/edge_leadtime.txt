@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T18:07:42+00:00
-fast items logged: 290 (with a publish time: 290); main and feed B headlines compared: 20435
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T19:07:10+00:00
+fast items logged: 294 (with a publish time: 294); main and feed B headlines compared: 20445
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                     68 |           10    142.5   -43.8   820.7        50% |            13     27.9      69.2%
-jpost_front                100 |            6    112.2     7.8   388.4      83.3% |             8     18.5        75%
+irna_en                     69 |           10    142.5   -43.8   820.7        50% |            13     27.9      69.2%
+jpost_front                103 |            6    112.2     7.8   388.4      83.3% |             8     18.5        75%
 mehr_en                     59 |           16     95.3    -1.8   335.5      68.8% |             8    368.6      87.5%
 trump_truth_archive         51 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         6 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 33 of 290, median lead 95.3 min, fast source first in 66.7%; feed B matched 30 of 290, median lead 65.9 min, first in 76.7%
+ALL SOURCES: main feed matched 33 of 294, median lead 95.3 min, fast source first in 66.7%; feed B matched 30 of 294, median lead 65.9 min, first in 76.7%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-12T10:22 main=98.1 feedB=879.7 | Iran has replaced air defense systems lost in previous wars || Iran Has Replaced Air Defense Systems Lost in Previous Wars
