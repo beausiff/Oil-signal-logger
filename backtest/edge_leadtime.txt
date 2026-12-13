@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T08:07:18+00:00
-fast items logged: 234 (with a publish time: 234); main and feed B headlines compared: 20177
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T08:54:58+00:00
+fast items logged: 239 (with a publish time: 239); main and feed B headlines compared: 20177
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                     56 |            7    172.3   -32.7    1061      57.1% |            11     27.9      72.7%
-jpost_front                 72 |            5    112.2    18.4   388.4        80% |             7     18.5      71.4%
-mehr_en                     46 |           12     98.1    60.5   621.2        75% |             6    879.7       100%
+jpost_front                 75 |            5    112.2    18.4   388.4        80% |             7     18.5      71.4%
+mehr_en                     48 |           12     98.1    60.5   621.2        75% |             6    879.7       100%
 trump_truth_archive         48 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         6 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 25 of 234, median lead 112.2 min, fast source first in 72.0%; feed B matched 25 of 234, median lead 65.9 min, first in 80.0%
+ALL SOURCES: main feed matched 25 of 239, median lead 112.2 min, fast source first in 72.0%; feed B matched 25 of 239, median lead 65.9 min, first in 80.0%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-11T20:39 main=95.3 feedB=None | IRGC says downed three advanced US red dragon drones || IRGC says it downed US drones in southern Iran
