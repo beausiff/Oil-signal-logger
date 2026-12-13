@@ -1,7 +1,7 @@
 {
- "cohort2_rows": 438,
+ "cohort2_rows": 439,
  "cohort2_state": "running",
- "cohort3_rows": 59,
+ "cohort3_rows": 60,
  "cohort3_state": "running",
  "columns": [
   "bot",
@@ -27,8 +27,8 @@
   "roll_gap_applied",
   "driver_event"
  ],
- "generated_utc": "2026-12-13T21:05:34.615467+00:00",
- "race_rows": 513,
+ "generated_utc": "2026-12-13T22:05:41.663437+00:00",
+ "race_rows": 514,
  "trades": [
   {
    "bot": "original",
