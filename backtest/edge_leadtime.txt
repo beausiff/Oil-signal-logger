@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T12:07:20+00:00
-fast items logged: 258 (with a publish time: 258); main and feed B headlines compared: 20263
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-13T13:07:18+00:00
+fast items logged: 260 (with a publish time: 260); main and feed B headlines compared: 20310
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                     63 |            8    172.3   -32.7   820.7        50% |            11     27.9      72.7%
-jpost_front                 82 |            6    112.2     7.8   388.4      83.3% |             8     18.5        75%
-mehr_en                     53 |           15     83.5    -1.8   621.2      66.7% |             7    368.6      85.7%
+irna_en                     63 |            8    172.3   -32.7   820.7        50% |            13     27.9      69.2%
+jpost_front                 83 |            6    112.2     7.8   388.4      83.3% |             8     18.5        75%
+mehr_en                     54 |           15     83.5    -1.8   621.2      66.7% |             8    368.6      87.5%
 trump_truth_archive         48 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         6 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 30 of 258, median lead 95.3 min, fast source first in 66.7%; feed B matched 27 of 258, median lead 47.0 min, first in 77.8%
+ALL SOURCES: main feed matched 30 of 260, median lead 95.3 min, fast source first in 66.7%; feed B matched 30 of 260, median lead 65.9 min, first in 76.7%
 
 Examples (newest 15 matched):
-  irna_en              2026-12-12T08:33 main=1061.0 feedB=None | Iran urges IAEA chief to publish independent report on attacks on its  || Iran slams IAEA chief for describing US-Israel attacks on nu
   irna_en              2026-12-12T08:43 main=820.7 feedB=None | Baqaei: US claim of offering medicine shipments to Iran ‘a shameful li || Iran Calls US Medicine Offer Claims a ’Shameful Lie’
   irna_en              2026-12-12T09:53 main=-32.7 feedB=15.8 | IRGC intercepts, brings down three US Red Dragon attack drones in sout || Iran: 3 US Red Dragon drones captured in southern airspace
   irna_en              2026-12-12T09:57 main=None feedB=165.7 | Iran calls on Pope to help end US-Israeli military aggression || Iran calls on IAEA chief to condemn US-Israeli aggression
@@ -25,8 +24,9 @@ Examples (newest 15 matched):
   mehr_en              2026-12-12T18:53 main=None feedB=368.6 | Iran has replaced air defense systems lost in previous wars || Iran Claims It Has Replaced All Lost Air Defence Systems; Ne
   jpost_front          2026-12-12T19:44 main=697.6 feedB=405.6 | At least 55 killed in Saudi airstrikes on Yemen detention center, Hout || Shafaq News..Houthis: Saudi airstrikes kill nine in Yemen
   mehr_en              2026-12-13T03:57 main=83.5 feedB=None | Yemen launches five strikes on Saudi targets || Yemen Says Five Operations Hit Saudi Targets, Reports Fires,
+  irna_en              2026-12-13T05:43 main=None feedB=300.6 | Iran FM visits Libya after 17 years as part of African tour || Iran FM Visits Libya as Part of African Tour - Al-Manar TV L
   jpost_front          2026-12-13T08:42 main=7.8 feedB=4.4 | Iran says three tankers hit naval mines in Strait of Hormuz || Iran says 3 oil tankers caught fire after hitting naval mine
   mehr_en              2026-12-13T09:03 main=-13.3 feedB=-16.8 | 3 violating tankers burned in Hormuz after hitting naval mine || Iran says 3 oil tankers caught fire after hitting naval mine
-  mehr_en              2026-12-13T10:37 main=-44.8 feedB=None | Iran’s FM Araghchi meets his Libyan counterpart in Tripoli || Araghchi’s Visit to Tripoli: A New Chapter in Iran’s Engagem
+  mehr_en              2026-12-13T10:37 main=-44.8 feedB=66.9 | Iran’s FM Araghchi meets his Libyan counterpart in Tripoli || Araghchi’s Visit to Tripoli: A New Chapter in Iran’s Engagem
   mehr_en              2026-12-13T11:46 main=2.3 feedB=None | Iran ready to expand ties with Libya in all fields: Araghchi || Araghchi: Iran Ready to Expand Ties with Libya
-  irna_en              2026-12-13T12:05 main=-17.0 feedB=None | Iran ready to deepen ties with Libya in all fields: Araghchi || Araghchi: Iran Ready to Expand Ties with Libya
+  irna_en              2026-12-13T12:05 main=-17.0 feedB=-19.3 | Iran ready to deepen ties with Libya in all fields: Araghchi || Araghchi: Iran Ready to Expand Ties with Libya
