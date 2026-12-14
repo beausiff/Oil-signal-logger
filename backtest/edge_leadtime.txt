@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-14T03:07:33+00:00
-fast items logged: 305 (with a publish time: 305); main and feed B headlines compared: 20643
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-14T04:07:22+00:00
+fast items logged: 314 (with a publish time: 314); main and feed B headlines compared: 20691
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                     71 |           11     55.1   -32.7   820.7      54.5% |            16       47      68.8%
-jpost_front                109 |            7     18.4     7.8   388.4      71.4% |             9      9.2      66.7%
-mehr_en                     59 |           17     95.3    -1.8   335.5      70.6% |             9    223.5      88.9%
+irna_en                     71 |           11     55.1   -32.7   820.7      54.5% |            17       47      70.6%
+jpost_front                114 |            7     18.4     7.8   388.4      71.4% |             9      9.2      66.7%
+mehr_en                     63 |           17     95.3    -1.8   335.5      70.6% |            10    368.6        90%
 trump_truth_archive         53 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         7 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 36 of 305, median lead 95.3 min, fast source first in 66.7%; feed B matched 35 of 305, median lead 51.3 min, first in 74.3%
+ALL SOURCES: main feed matched 36 of 314, median lead 95.3 min, fast source first in 66.7%; feed B matched 37 of 314, median lead 63.1 min, first in 75.7%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-13T03:57 main=83.5 feedB=None | Yemen launches five strikes on Saudi targets || Yemen Says Five Operations Hit Saudi Targets, Reports Fires,
@@ -22,8 +22,8 @@ Examples (newest 15 matched):
   mehr_en              2026-12-13T10:37 main=-44.8 feedB=66.9 | Iran’s FM Araghchi meets his Libyan counterpart in Tripoli || Araghchi’s Visit to Tripoli: A New Chapter in Iran’s Engagem
   mehr_en              2026-12-13T11:46 main=2.3 feedB=None | Iran ready to expand ties with Libya in all fields: Araghchi || Araghchi: Iran Ready to Expand Ties with Libya
   irna_en              2026-12-13T12:05 main=-17.0 feedB=-19.3 | Iran ready to deepen ties with Libya in all fields: Araghchi || Araghchi: Iran Ready to Expand Ties with Libya
-  irna_en              2026-12-13T15:03 main=142.5 feedB=None | FM Araghchi: Iran will never yield to US economic pressure || Araghchi Says Iran Will Not Yield to US Sanctions or Blockad
-  mehr_en              2026-12-13T15:19 main=126.9 feedB=None | Iran not to surrender to either sanctions or blockade: FM || Araghchi Says Iran Will Not Yield to US Sanctions or Blockad
+  irna_en              2026-12-13T15:03 main=142.5 feedB=716.5 | FM Araghchi: Iran will never yield to US economic pressure || Araghchi Says Iran Will Not Yield to US Sanctions or Blockad
+  mehr_en              2026-12-13T15:19 main=126.9 feedB=700.9 | Iran not to surrender to either sanctions or blockade: FM || Araghchi Says Iran Will Not Yield to US Sanctions or Blockad
   mehr_en              2026-12-13T16:32 main=220.2 feedB=216.4 | IRGC hunts 12th US MQM-170 drone over Qeshm Island || Iran says it shot down US military drone south of Qeshm Isla
   irna_en              2026-12-13T17:37 main=-43.8 feedB=-17.6 | Two more oil tankers on fire after striking mines in Strait of Hormuz: || IRGC says five oil tankers exploded after hitting Hormuz nav
   jpost_front          2026-12-13T18:07 main=None feedB=0.0 | Eisenkot holds first security assessment with IDF, Mossad, Shin Bet ch || Eisenkot holds first security assessment with IDF, Mossad, S
