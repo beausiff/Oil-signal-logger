@@ -504,3 +504,28 @@ Brent over the next 24 hours, naming the event that drives the forecast.
 * **Backtest** on the banked month: `backtest/bot17_30d_report.txt` (workflow `backtest_bot17`, one off queue
   `oil-pilot`, at most 2,200 model calls and USD 24, 200 USNI requests, zero new NewsAPI.ai requests).
   It stopped at the USD 24 spend cap after 505 of 712 hours (2 to 23 Nov). One month is far too little to prove anything either way.
+
+
+## Bot 18: Edge (cohort 4, paper only, starts late)
+
+Bot 18 is Bot 17 (Anticipation) with more to read and a harder rule about moves that have already happened. It is not
+part of the race (not in `BOTS`, `NEW_BOTS`, `ALL_BOTS` or `SCORER_B_BOTS`), never ranks against Bots 1 to 16, and is never mirrored to OANDA.
+
+* **Prediction market odds** (`src/edge18.py`, data `data/edge/`): per oil theme (Iran war ending and ceasefires, Hormuz reopening, strikes on
+  Iran, Israeli leadership, the Iranian regime, war powers, OPEC) the average level and the 4h and 24h change in percentage points, plus the few
+  markets that moved most. Only values logged by the run time count. The prompt treats a shift in odds that Brent has not followed as a lead.
+* **Contrarian, in two places.** In the prompt: the surprise measure (`src/signals/surprise.py`, room to run against already priced) and the price
+  path. In the trading rules (`scripts/bot18.py`): no entry in the direction of a move already made when the prior 24 hour move in that direction
+  is at least a threshold, and optionally the opposite side is entered (fade). The threshold, the bar, the confidence filter and whether to fade
+  were chosen on the first half of the banked month only (2 to 16 Nov), by `bot18.select()`, a rule committed before the second half was computed.
+* **Also in the prompt**: OVX level and change, the point in time self grading record (`src.signals.selfgrade.prompt_block`), and a short context
+  block (aircraft, airspace, shipping counts, fast feeds) only when fresh. Those have no November history and are not tested.
+* **Stricter events** (`prompts/edge_extract_system.md`, its own tab `bot18_events`): only a concrete dated or scheduled catalyst; a generic
+  "Iran warns" is not an event, and undated items or windows over 72 hours are dropped in code. Bot 17's prompts and behaviour are unchanged.
+* **Columns** (appended at the END of `signals`): `score_b18`, `confidence_b18`, `direction_b18`, `horizon_b18`, `driver_event_b18`,
+  `expected_timing_b18`, `reasoning_b18`, `scorer_b18_version`, `b18_notes`. `signals_b` stays pinned to the first 25 columns plus `feed`.
+* **Cost and failure**: two calls an hour, same model and effort as the other scorers, a target under 3 cents an hour. Strictly fail soft
+  (`edge18.live_fields` never raises): any failure leaves the columns blank, which means no signal that hour, and nothing else changes.
+  Off switch `BOT18_ENABLED` in `src/config.py`.
+* **Backtest** on the banked month: `backtest/bot18_30d_report.txt` (workflow `backtest_bot18`, one off queue `oil-pilot`, at most 2,000 model calls and
+  USD 40, zero NewsAPI.ai requests). One month cannot prove an edge.

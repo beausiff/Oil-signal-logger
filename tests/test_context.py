@@ -45,8 +45,11 @@ def test_signals_columns_are_appended_in_the_agreed_order():
     # then the scorer B columns, appended last (src/scorer.py)
     assert columns[29:33] == ["score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version"]
     # then the Bot 17 columns, appended at the very end (src/anticipation.py)
-    assert columns[33:] == ["score_b17", "confidence_b17", "direction_b17", "horizon_b17", "driver_event_b17",
-                            "expected_timing_b17", "reasoning_b17", "scorer_b17_version", "b17_notes"]
+    assert columns[33:42] == ["score_b17", "confidence_b17", "direction_b17", "horizon_b17", "driver_event_b17",
+                              "expected_timing_b17", "reasoning_b17", "scorer_b17_version", "b17_notes"]
+    # then the Bot 18 columns, appended at the very end (src/edge18.py)
+    assert columns[42:] == ["score_b18", "confidence_b18", "direction_b18", "horizon_b18", "driver_event_b18",
+                            "expected_timing_b18", "reasoning_b18", "scorer_b18_version", "b18_notes"]
 
 
 def test_the_context_tab_exists_is_keyed_by_run_utc_and_is_backed_up():
@@ -652,17 +655,20 @@ def test_ensure_columns_appends_only_the_missing_header_cells_and_grows_the_grid
     ws = FakeWorksheet(old, cols=25)
     client, _ = make_client(ws)
     changes = client.ensure_columns(SIGNALS)
-    assert ws.resized == len(SCHEMAS[SIGNALS]) == 42
-    assert ws.updates == [("Z1:AP1", [["context_version", "vol20_pct", "ma200", "event_flags",
+    assert ws.resized == len(SCHEMAS[SIGNALS]) == 51
+    assert ws.updates == [("Z1:AY1", [["context_version", "vol20_pct", "ma200", "event_flags",
                                        "score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version",
                                        "score_b17", "confidence_b17", "direction_b17", "horizon_b17",
                                        "driver_event_b17", "expected_timing_b17", "reasoning_b17",
-                                       "scorer_b17_version", "b17_notes"]])]
+                                       "scorer_b17_version", "b17_notes",
+                                       "score_b18", "confidence_b18", "direction_b18", "horizon_b18",
+                                       "driver_event_b18", "expected_timing_b18", "reasoning_b18",
+                                       "scorer_b18_version", "b18_notes"]])]
     assert changes and "context_version" in changes[0]
 
 
 def test_ensure_columns_is_a_no_op_on_a_current_or_foreign_header():
-    current = FakeWorksheet(SCHEMAS[SIGNALS], cols=42)
+    current = FakeWorksheet(SCHEMAS[SIGNALS], cols=51)
     client, _ = make_client(current)
     assert client.ensure_columns(SIGNALS) == []
     assert current.updates == []

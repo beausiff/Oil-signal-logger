@@ -24,6 +24,8 @@ CONTEXT = "context"
 # Bot 17 (src/anticipation.py): the log of coming events and the US carrier positions.
 BOT17_EVENTS = "bot17_events"
 BOT17_MILITARY = "bot17_military"
+# Bot 18 (src/edge18.py): its own log of strictly dated catalysts.
+BOT18_EVENTS = "bot18_events"
 
 SCHEMAS: Dict[str, List[str]] = {
     SIGNALS: [
@@ -48,6 +50,10 @@ SCHEMAS: Dict[str, List[str]] = {
         # a 24 hour forecast that names the event driving it. Blank when the step failed or was off.
         "score_b17", "confidence_b17", "direction_b17", "horizon_b17", "driver_event_b17",
         "expected_timing_b17", "reasoning_b17", "scorer_b17_version", "b17_notes",
+        # Appended after b17_notes, same rule. Bot 18 "Edge" (src/edge18.py): Bot 17's forecast plus
+        # prediction market odds, OVX, a contrarian rule and a stricter event log. Blank when off or failed.
+        "score_b18", "confidence_b18", "direction_b18", "horizon_b18", "driver_event_b18",
+        "expected_timing_b18", "reasoning_b18", "scorer_b18_version", "b18_notes",
     ],
     TRADES: [
         "trade_id", "side", "entry_utc", "entry_price", "entry_score", "exit_utc",
@@ -109,6 +115,7 @@ SCHEMAS[BOT17_EVENTS] = [
     "probability", "status", "first_seen_utc", "last_seen_utc", "source_headline",
     "source_published_utc", "mentions",
 ]
+SCHEMAS[BOT18_EVENTS] = list(SCHEMAS[BOT17_EVENTS])
 SCHEMAS[BOT17_MILITARY] = [
     "fetched_utc", "published_utc", "page_url", "source", "state_json",
 ]

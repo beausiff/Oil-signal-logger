@@ -191,3 +191,22 @@ BOT17_OPEN_EVENTS_FOR_EXTRACTION = 20
 # reading "lasting 24 months" would otherwise keep it in the prompt for two years). 0 switches it off. The
 # backtest ran with it off (scripts/backtest_bot17.py sets it to 0 while replaying, so its report stays as run).
 BOT17_STALE_HOURS = 72
+
+# ---------------------------------------------------------------- bot 18 ----
+# Bot 18 "Edge" (src/edge18.py): paper only, cohort 4 (late entry, not part of the race). Bot 17's
+# anticipation plus prediction market odds, a contrarian / already priced rule, OVX, the self grading
+# track record and a stricter event extraction (its own prompts, its own event tab bot18_events).
+# Strictly fail soft: any failure leaves its _b18 columns blank. It never reads or changes scorer A,
+# scorer B, Bot 1's decision, Bot 17, or the OANDA mirror, and it is never mirrored to OANDA.
+BOT18_ENABLED = False
+BOT18_MAX_TOKENS = 3000
+BOT18_BUDGET_SECONDS = 100
+# Lean prompts (cost target under 3 cents an hour): the nearest events only, compact blocks.
+BOT18_NEAR_EVENTS_MAX = 10
+BOT18_LATER_EVENTS_MAX = 4
+BOT18_OPEN_EVENTS_FOR_EXTRACTION = 10
+BOT18_MAX_HEADLINES = 40
+BOT18_STALE_HOURS = 72
+# Strict extraction: a concrete dated catalyst only. An item needs a window that starts and ends,
+# at most this many hours long (a week long "ultimatum" window is a vague threat, not an event).
+BOT18_MAX_WINDOW_HOURS = 72

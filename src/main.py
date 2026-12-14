@@ -16,7 +16,7 @@ import time
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from . import anticipation, broker, config, context, news, outcomes, price as price_client, rolls, rules, scorer, sheets, weekend
+from . import anticipation, broker, config, context, edge18, news, outcomes, price as price_client, rolls, rules, scorer, sheets, weekend
 from .rules import FLAT, Position
 from .sheets import CONTEXT, HEADLINES, SIGNALS, STATE, TRADES
 
@@ -319,6 +319,13 @@ def run(dry_run: bool = False, force: bool = False) -> int:
     b17_fields = anticipation.live_fields(client, now_utc, fresh, all_signals, b17_price, window, dry_run,
                                           started=started)
 
+    # 5d. Bot 18 "Edge" (src/edge18.py): Bot 17's anticipation plus prediction market odds, OVX, the
+    # room to run measure, the self grading record and a stricter event log, in its own _b18 columns
+    # and its own bot18_events tab. Paper only, never mirrored. Fail soft by construction (live_fields
+    # never raises): nothing below reads it, so it cannot change a score, a rule, a trade or the OANDA mirror.
+    b18_fields = edge18.live_fields(client, now_utc, fresh, all_signals, b17_price, window, dry_run,
+                                    score_a=score_fields.get("score", ""), conf_a=score_fields.get("confidence", ""))
+
     # 6. Rules. The live position (and the OANDA demo mirror of it) is Bot 1, so it
     # reads the same scorer Bot 1 reads on the leaderboard. Owner's decision on
     # 2026-12-07: Bot 1 switched to scorer B on 2026-12-02, so the live decision
@@ -446,6 +453,7 @@ def run(dry_run: bool = False, force: bool = False) -> int:
     signal_row.update(context.signal_fields(now_utc, gathered))
     signal_row.update(b_fields)
     signal_row.update(b17_fields)
+    signal_row.update(b18_fields)
     if not dry_run:
         _ensure_columns(client, SIGNALS)
     client.append(SIGNALS, [signal_row])
