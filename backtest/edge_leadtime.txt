@@ -1,5 +1,5 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-14T09:07:28+00:00
-fast items logged: 336 (with a publish time: 336); main and feed B headlines compared: 20908
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-14T10:07:18+00:00
+fast items logged: 337 (with a publish time: 337); main and feed B headlines compared: 20937
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
@@ -7,12 +7,12 @@ Most fast items are about things the mainstream feed never covers, so a low matc
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                     80 |           14      3.9   -43.8   172.3      57.1% |            20     32.9        70%
 jpost_front                121 |            8     23.4     7.8   112.2        75% |            11     18.5      72.7%
-mehr_en                     69 |           20     95.3    -1.8   220.2        70% |            12    223.5      91.7%
+mehr_en                     70 |           20     95.3    -1.8   220.2        70% |            12    223.5      91.7%
 trump_truth_archive         53 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         7 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 43 of 336, median lead 60.5 min, fast source first in 67.4%; feed B matched 44 of 336, median lead 51.3 min, first in 77.3%
+ALL SOURCES: main feed matched 43 of 337, median lead 60.5 min, fast source first in 67.4%; feed B matched 44 of 337, median lead 51.3 min, first in 77.3%
 
 Examples (newest 15 matched):
   irna_en              2026-12-13T17:37 main=-43.8 feedB=-17.6 | Two more oil tankers on fire after striking mines in Strait of Hormuz: || IRGC says five oil tankers exploded after hitting Hormuz nav
