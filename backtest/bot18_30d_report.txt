@@ -2,84 +2,143 @@ BOT 18 EDGE ON THE BANKED MONTH
 ====================================================================================================
 
 WHAT THIS IS
-A rebuild of what Bot 18 would have forecast and done, hour by hour, over the 24 hours of the feed B backtest (2026-11-02T02:05 to 2026-11-03T01:05 UTC) (PARTIAL: 24 of 712 hours so far). It runs the live code (src/edge18) with the banked NewsAPI.ai headlines (zero new NewsAPI.ai requests), the saved prices (roll layer applied), scorer A's cached scores (for the trend and the room to run measure), the weekly USNI pages published before each hour, the banked prediction market and OVX history (data/edge/history) and the self grading track record (data/edge/selfgrade_track.csv), every value limited to what was known by that hour. Model claude-sonnet-5, effort low, the same as the other scorers (max tokens 3000). It is not a record of anything that happened.
+A rebuild of what Bot 18 would have forecast and done, hour by hour, over the 712 hours of the feed B backtest (2026-11-02T02:05 to 2026-12-01T17:05 UTC). It runs the live code (src/edge18) with the banked NewsAPI.ai headlines (zero new NewsAPI.ai requests), the saved prices (roll layer applied), scorer A's cached scores (for the trend and the room to run measure), the weekly USNI pages published before each hour, the banked prediction market and OVX history (data/edge/history) and the self grading track record (data/edge/selfgrade_track.csv), every value limited to what was known by that hour. Model claude-sonnet-5, effort low, the same as the other scorers (max tokens 3000). It is not a record of anything that happened.
 ONE MONTH, AND FEW TRADES, CANNOT PROVE AN EDGE. Nothing below is evidence that Bot 18 works or does not work. It is one regime (a fall from about 111 to about 91 with an Iran war narrative), a handful of independent weeks, a handful of trades, and several knobs tuned on 15 days.
 Every hour ran both calls (extraction and forecast); the extraction was not thinned.
 THE PROMPT IS NOT TUNED ON THE RESULT: the forecast prompt mentions a 'about 2%' prior 24 hour move as its meaning of already priced; that number was written into the prompt before any result existed. The hard trading rule's threshold is a different thing: it is chosen below on the first half only.
 
 COST AND CAPS
-model calls (from the counter file, every attempt counted before it was made): 48 of 2000; usage cost from the logged tokens, all answers ever cached: $0.59 of $40.00; new NewsAPI.ai requests: 0
-this prompt version: extraction 24 ok of 24, forecast 24 ok of 24, ablation forecasts 0 ok of 0; main run cost $0.59 over 24 hours = $0.0244 an hour (extraction in/out per call 3390/126, forecast 6699/296); live target is under $0.03 an hour
-hours with a forecast: 24 of 24
+model calls (from the counter file, every attempt counted before it was made): 1473 of 2000; usage cost from the logged tokens, all answers ever cached: $16.22 of $40.00; new NewsAPI.ai requests: 0
+this prompt version: extraction 712 ok of 712, forecast 712 ok of 712, ablation forecasts 0 ok of 0; main run cost $15.63 over 712 hours = $0.0220 an hour (extraction in/out per call 2917/37, forecast 6477/279); live target is under $0.03 an hour
+hours with a forecast: 712 of 712
 
 1. SCORE DISTRIBUTION AND UP / DOWN SYMMETRY (Bot 18's -10 to +10 forecast)
-   mean -1.71  sd 1.24  min -3  max +2   hours with no forecast: 0
-   counts: -3:6  -2:11  -1:4  +0:1  +1:1  +2:1
-   at or beyond +/-2:  18 hours (1 up, 17 down, 75.0% of hours)
-   at or beyond +/-3:   6 hours (0 up, 6 down, 25.0% of hours)
-   at or beyond +/-4:   0 hours (0 up, 0 down, 0.0% of hours)
-   at or beyond +/-5:   0 hours (0 up, 0 down, 0.0% of hours)
-   at or beyond +/-6:   0 hours (0 up, 0 down, 0.0% of hours)
+   mean +1.53  sd 1.82  min -3  max +6   hours with no forecast: 0
+   counts: -3:11  -2:53  -1:70  +0:22  +1:124  +2:218  +3:146  +4:48  +5:14  +6:6
+   at or beyond +/-2: 496 hours (432 up, 64 down, 69.7% of hours)
+   at or beyond +/-3: 225 hours (214 up, 11 down, 31.6% of hours)
+   at or beyond +/-4:  68 hours (68 up, 0 down, 9.6% of hours)
+   at or beyond +/-5:  20 hours (20 up, 0 down, 2.8% of hours)
+   at or beyond +/-6:   6 hours (6 up, 0 down, 0.8% of hours)
    Bot 17 on its 505 hours for comparison (backtest/bot17_30d_report.txt): mean +1.57, hours at +/-2 or beyond 282 up and 47 down, at +/-4 or beyond 74 up and 0 down (it leaned long).
-   Bot 18: hours at +/-2 or beyond: 1 up and 17 down; at +/-4 or beyond: 0 up and 0 down; mean -1.71 in a month when Brent fell.
-   VERDICT: Bot 18 leans SHORT (more than 3 down forecasts for every up one at +/-2), in a month when Brent fell.
+   Bot 18: hours at +/-2 or beyond: 432 up and 64 down; at +/-4 or beyond: 68 up and 0 down; mean +1.53 in a month when Brent fell.
+   VERDICT: Bot 18 STILL LEANS LONG (more than 3 up forecasts for every down one at +/-2). It is not shown to be a prompt bias, and not shown to be absent.
    stated horizon: median 24h, 24h or less in 100% of forecasts
-   forecasts that name a dated driving event: 18 of 24 (75%)
+   forecasts that name a dated driving event: 270 of 712 (38%)
 
 2. THE THRESHOLDS: CHOSEN ON THE FIRST HALF ONLY (2 to 16 Nov), BY A RULE WRITTEN BEFORE THE SECOND HALF WAS COMPUTED
-   Rules: Bot 17's (enter at |score| of the bar with the confidence filter, leave 2 hours after the stated catalyst or at the horizon, 3%% trailing stop, Friday close, no reversal exit, costs through src.rules.trade_pnl, roll layer on) plus the contrarian rule: do not enter in the direction of a move already made when the prior 24 hour move in that direction is at least the threshold; with fade on the opposite side is entered instead.
+   Rules: Bot 17's (enter at |score| of the bar with the confidence filter, leave 2 hours after the stated catalyst or at the horizon, 3% trailing stop, Friday close, no reversal exit, costs through src.rules.trade_pnl, roll layer on) plus the contrarian rule: do not enter in the direction of a move already made when the prior 24 hour move in that direction is at least the threshold; with fade on the opposite side is entered instead.
    Candidates: bar 2, 3, 4, 5, minimum confidence medium or high, contrarian threshold off/1.5/3.0 percent over 24h (off, 1.5, 3.0), fade off or on (fade only exists with the rule on): 40 configurations.
    Selection rule (scripts/bot18.py select()): among configurations with at least 3 first half trades, the highest first half ending balance; ties go to the simpler one (fewer rule switches), then the higher bar; if none qualifies, the default {'bar': 3, 'min_confidence': 'medium', 'contrarian_pct': 2.0, 'fade': False}.
    OVERFITTING WARNING: 40 configurations were tried on about 15 days and a dozen trades each; the best of that many is likely to be luck. The spread below is the honest picture.
    First half, the 12 best configurations with enough trades (start $100), and the worst:
-     same bar and confidence with the contrarian rule OFF: $104.93, 0 trades
-   CHOSEN: bar 3, minimum confidence medium, contrarian threshold 2.0%, fade off (no configuration had 3 or more first half trades, so the default is used).
-   Does Bot 18 fade strong scores? NO: when the contrarian rule fires the entry is skipped (decided by the first half only).
-   scripts/bot18.py CHOSEN (used by the live leaderboard) is {'bar': 3, 'min_confidence': 'medium', 'contrarian_pct': 2.0, 'fade': False}: it agrees with the selection above.
-   Evidence for the fade decision, descriptive (first half): next 24h move in the forecast's direction for |score| >= 3, by whether Brent had already moved that way by 2.0% over the prior 24h:
-     already moved that way:  n=0   mean next 24h move in the forecast's direction n/a
-     not already moved:       n=0   mean next 24h move in the forecast's direction n/a
+     bar 2  conf>=medium contrarian 3.0  fade True : $111.09,  8 trades, 5 winners, 0 entries blocked, 3 faded
+     bar 2  conf>=medium contrarian 3.0  fade False: $105.83,  6 trades, 3 winners, 2 entries blocked, 0 faded
+     bar 2  conf>=medium contrarian 1.5  fade False: $105.54,  6 trades, 3 winners, 3 entries blocked, 0 faded
+     bar 2  conf>=medium contrarian 1.5  fade True : $102.62,  8 trades, 4 winners, 0 entries blocked, 4 faded
+     bar 3  conf>=medium contrarian 1.5  fade True : $102.53,  6 trades, 3 winners, 0 entries blocked, 2 faded
+     bar 3  conf>=medium contrarian 3.0  fade True : $102.53,  6 trades, 3 winners, 0 entries blocked, 2 faded
+     bar 2  conf>=medium contrarian off  fade False: $102.23,  8 trades, 4 winners, 0 entries blocked, 0 faded
+     bar 3  conf>=medium contrarian 1.5  fade False: $102.07,  4 trades, 2 winners, 5 entries blocked, 0 faded
+     bar 3  conf>=medium contrarian 3.0  fade False: $102.07,  4 trades, 2 winners, 5 entries blocked, 0 faded
+     bar 3  conf>=medium contrarian off  fade False: $101.17,  6 trades, 3 winners, 0 entries blocked, 0 faded
+     worst: bar 3  conf>=medium contrarian off fade False: $101.17, 6 trades
+     across the 10 qualifying configurations: median $102.53, best $111.09, worst $101.17
+     same bar and confidence with the contrarian rule OFF: $102.23, 8 closed trades (an open position is counted at the last price)
+     best with FADE on: $111.09; best with the rule on but fade OFF (skip only): $105.83
+   CHOSEN: bar 2, minimum confidence medium, contrarian threshold 3.0%, fade ON (the highest first half ending balance among configurations with 3 or more trades (ties: fewer rule switches, then the higher bar)).
+   Does Bot 18 fade strong scores? YES: when the contrarian rule fires the opposite side is entered (decided by the first half only).
+   scripts/bot18.py CHOSEN (used by the live leaderboard) is {'bar': 3, 'min_confidence': 'medium', 'contrarian_pct': 2.0, 'fade': False}: IT DOES NOT AGREE with the selection above, update CHOSEN.
+   Evidence for the fade decision, descriptive (first half): next 24h move in the forecast's direction for |score| >= 3, by whether Brent had already moved that way by 3.0% over the prior 24h:
+     already moved that way:  n=1   mean next 24h move in the forecast's direction -0.07%
+     not already moved:       n=22  mean next 24h move in the forecast's direction -0.79%
      unknown prior:           n=1   mean next 24h move in the forecast's direction +5.80%
    The same for the second half (out of sample, descriptive only, not used for any choice):
-     already moved that way:  n=0   mean next 24h move in the forecast's direction n/a
-     not already moved:       n=0   mean next 24h move in the forecast's direction n/a
+     already moved that way:  n=7   mean next 24h move in the forecast's direction +1.16%
+     not already moved:       n=42  mean next 24h move in the forecast's direction -0.33%
      unknown prior:           n=0   mean next 24h move in the forecast's direction n/a
 
 3. IN SAMPLE AND OUT OF SAMPLE: $100 NOW (the chosen configuration; the second half started flat and was never used for any choice)
-   FIRST HALF (in sample): 2026-11-02T02:05 to 2026-11-03T01:05, 24 hours
+   FIRST HALF (in sample): 2026-11-02T02:05 to 2026-11-16T23:05, 358 hours
                                                 $100 is now  trades winners
-   Bot 18 Edge (chosen configuration)              104.93       0       0
-     same forecasts, contrarian rule OFF           104.93       0       0
-   Buy and hold (roll adjusted)                     93.90       -       -
+   Bot 18 Edge (chosen configuration)              102.07       4       2
+     same forecasts, contrarian rule OFF           101.17       6       3
+   Buy and hold (roll adjusted)                     82.47       -       -
    Bot 1 (scorer B, as it trades live)             100.68       1       1
    Bot 6 Opposite (scorer B negated)                99.16       1       0
-   Bot 17 (bar 2) on the 24 hours it covers        104.93       0       0
+   Bot 17 (bar 2) on the 358 hours it covers       102.88      11       5
 
-   WHOLE MONTH (for the record): 2026-11-02T02:05 to 2026-11-03T01:05, 24 hours
+   SECOND HALF (OUT OF SAMPLE): 2026-11-17T00:05 to 2026-12-01T17:05, 354 hours
                                                 $100 is now  trades winners
-   Bot 18 Edge (chosen configuration)              104.93       0       0
-     same forecasts, contrarian rule OFF           104.93       0       0
-   Buy and hold (roll adjusted)                     93.90       -       -
+   Bot 18 Edge (chosen configuration)               99.73       6       3
+     same forecasts, contrarian rule OFF            94.96       8       4
+   Buy and hold (roll adjusted)                    108.58       -       -
+   Bot 1 (scorer B, as it trades live)             100.00       0       0
+   Bot 6 Opposite (scorer B negated)               100.00       0       0
+   Bot 17 (bar 2) on the 147 hours it covers        98.99       4       2
+   Bot 18 on those same 147 hours                  100.58       3       2
+   Buy and hold on those same hours                100.20       -       -
+
+   WHOLE MONTH (for the record): 2026-11-02T02:05 to 2026-12-01T17:05, 712 hours
+                                                $100 is now  trades winners
+   Bot 18 Edge (chosen configuration)              101.91      11       5
+     same forecasts, contrarian rule OFF            96.17      15       7
+   Buy and hold (roll adjusted)                     89.01       -       -
    Bot 1 (scorer B, as it trades live)             100.68       1       1
    Bot 6 Opposite (scorer B negated)                99.16       1       0
-   Bot 17 (bar 2) on the 24 hours it covers        104.93       0       0
+   Bot 17 (bar 2) on the 505 hours it covers       101.84      15       7
+   Bot 18 on those same 505 hours                  102.77       8       4
+   Buy and hold on those same hours                 82.92       -       -
 
    How much to read into the second half: Bot 17's second half was 6 days, Bot 18's is 15, the trades are few, and every bot's result moves by a few dollars on one trade.
 
 4. EVERY TRADE AT THE CHOSEN CONFIGURATION, WITH THE DRIVER BOT 18 STATED AT ENTRY (whole month, one run from $100)
-   still open at the end: short from 110.05 (2026-11-02T08:05)
-   entries refused by the contrarian rule over the month: 0; entries faded: 0
+   2026-11-02T09:05 SHORT in 110.05 (forecast -3) out 104.73 (2026-11-03T02:05, catalyst) +4.75% after costs, held 17.0h  [first half]
+      driver: Diplomacy talk continues (Iran-US mediated messages), Hormuz deal odds up 6pp/24h, offset by Netanyahu push for strikes post-midterms | stated time: 2026-11-03T00:00:00+00:00 | horizon 24h
+      reasoning: Diplomatic optimism and Hormuz deal odds rising support further softness, but midterm-linked strike risk caps downside; move already partly priced given reported 3% drop.
+   2026-11-03T21:05 LONG  in 104.25 (forecast 3) out 100.96 (2026-11-04T14:05, stop) -3.23% after costs, held 17.0h  [first half]  prior 24h move +0.36%
+      driver: Israel bomb shelters opened, chemical weapons warning, tanker attack reported, ceasefire odds falling | stated time: none | horizon 24h
+      reasoning: Ceasefire odds dropped sharply (-6.5 to -7pp 24h) while Brent only up modestly; fresh escalation headlines (shelters, chem weapons, tanker attack) not fully priced. Lean modest escalation.
+   2026-11-11T20:05 LONG  in 92.31 (forecast 3) out 96.12 (2026-11-12T20:05, horizon) +4.05% after costs, held 24.0h  [first half]  prior 24h move +0.63%
+      driver: Iran hardens stance, threatens US bases in Europe, attacks Oman shipping navigation; deal hopes fading | stated time: none | horizon 24h
+      reasoning: Escalatory rhetoric and Hormuz-adjacent attack outweigh Hormuz-reopening odds drift; room-to-run positive, but recent 4h drop already captured some reaction. Modest long bias.
+   2026-11-15T23:05 LONG  in 96.29 (forecast 4) out 93.36 (2026-11-16T17:05, stop) -3.12% after costs, held 18.0h  [first half]  prior 24h move +0.17%
+      driver: Fresh tanker mine strike near Hormuz, Houthi seizure of Red Sea strait, continued Gulf escalation | stated time: none | horizon 24h
+      reasoning: Repeated tanker/mine incidents and Houthi strait control add fresh escalation not yet in flat price; room-to-run positive, but priced somewhat already given recent run of similar headlines.
+   2026-11-16T23:05 LONG  in 91.80 (forecast 4) out 91.87 (2026-11-17T08:05, catalyst) -0.01% after costs, held 9.0h  [first half]  prior 24h move -4.66%
+      driver: Fourth tanker mined, US drone seized near Hormuz amid heavy 24h price drop | stated time: 2026-11-17T06:00:00+00:00 | horizon 12h
+      reasoning: Fresh confirmed Hormuz escalation (4th tanker, drone seizure) against a -4.7% 24h drop gives room to run; hormuz_shipping track record weak so sizing moderate.
+   2026-11-17T16:05 LONG  in 93.04 (forecast 4) out 92.21 (2026-11-18T16:05, horizon) -0.97% after costs, held 24.0h  [second half]  prior 24h move -0.77%
+      driver: US strikes Iran's Qeshm Island near Hormuz; drone downed; new tanker attacks | stated time: 2026-11-17T16:03:00+00:00 | horizon 24h
+      reasoning: Direct US-Iran military strike (Qeshm) is a fresh escalation beyond ongoing tanker/mine attacks; ceasefire odds falling, room-to-run positive, but hormuz_shipping track record poor so moderate size.
+   2026-11-19T03:05 LONG  in 92.02 (forecast 3) out 92.69 (2026-11-20T03:05, horizon) +0.60% after costs, held 24.0h  [second half]  prior 24h move -0.70%
+      driver: Trump weighing fresh Iran strikes, Netanyahu pushing extended campaign, tanker mine attacks continue | stated time: none | horizon 24h
+      reasoning: Ceasefire odds falling, strike threats rising, mines still hitting tankers; room-to-run positive vs price. Track record on strikes weak, so moderate size.
+   2026-11-20T12:05 LONG  in 91.55 (forecast 4) out 92.94 (2026-11-20T21:05, friday) +1.38% after costs, held 9.0h  [second half]  prior 24h move -0.24%
+      driver: US/Israel weighing new Iran strike; Houthi attack on Riyadh tower, Jeddah port threats | stated time: none | horizon 24h
+      reasoning: Fresh escalation headlines (new Iran strike talk, Houthi attack on Riyadh) despite ceasefire odds rising; price already popped 1.2% last hour, some room to run remains but partly priced.
+   2026-11-22T23:05 LONG  in 92.59 (forecast 4) out 89.79 (2026-11-23T14:05, stop) -3.11% after costs, held 15.0h  [second half]  prior 24h move +0.00%
+      driver: Trump threatens new Iran strikes, Iran readies 14 tankers to breach blockade, Hormuz attacks rising | stated time: 2026-11-25T03:05:00+00:00 | horizon 24h
+      reasoning: Escalatory headlines pile up but price flat 24h, OVX elevated; ceasefire-through-Nov30 odds rising oddly despite tension, muddying signal. Room to run positive, but Trump's threat is post-Jan1, reducing immediacy; modest escalation lean.
+   2026-11-27T12:05 LONG  in 96.70 (forecast 3) out 95.27 (2026-11-27T21:05, friday) -1.62% after costs, held 9.0h  [second half]  prior 24h move +1.79%
+      driver: Hormuz tanker mine strike, Houthi drone on Riyadh, OPEC+ meeting Sunday amid Gulf escalation | stated time: 2026-11-29T00:00:00+00:00 | horizon 24h
+      reasoning: Fresh Hormuz mine incident and Houthi drone strike add genuine escalation risk; track record strong on hormuz/strikes. But Brent already up 1.8% 24h, pulled back 1% last 4h, limiting further upside before OPEC+ meeting.
+   2026-11-30T04:05 LONG  in 96.45 (forecast 3) out 92.05 (2026-12-01T04:05, horizon) +0.33% after costs, held 24.0h  [second half]  prior 24h move +1.24%
+      driver: Third tanker mine strike in Hormuz, Iran-US tensions escalate, OPEC+ 2027 rift | stated time: none | horizon 24h
+      reasoning: Continued Hormuz mine strikes and pipeline tampering sustain escalation, but already partly priced after +1.2% 24h move; OPEC rift adds supply uncertainty offsetting bullish lean.
+   still open at the end: long from 91.77 (2026-12-01T08:05)
+   entries refused by the contrarian rule over the month: 23; entries faded: 0
 
 5. DOES THE SCORE PREDICT THE NEXT MOVE? (market open rows with a fresh quote; circular shift test as in the live analysis and the scorer B report)
-  Bot 18    next 1h  move: n=12, too few to test
-  Bot 18    next 4h  move: n=9, too few to test
-  Bot 18    next 24h move: n=14, too few to test
-  Bot 18 first  next 1h  move: n=12, too few to test
-  Bot 18 first  next 4h  move: n=9, too few to test
-  Bot 18 first  next 24h move: n=14, too few to test
-  Bot 18 2nd half next 1h  move: n=0, too few to test
-  Bot 18 2nd half next 4h  move: n=0, too few to test
-  Bot 18 2nd half next 24h move: n=0, too few to test
+  Bot 18    next 1h  move: n=466  r=-0.031  circular shift p=0.668  indistinguishable from chance
+  Bot 18    next 4h  move: n=448  r=+0.066  circular shift p=0.371  indistinguishable from chance
+  Bot 18    next 24h move: n=374  r=+0.117  circular shift p=0.605  indistinguishable from chance
+  Bot 18 first  next 1h  move: n=230  r=+0.066  circular shift p=0.273  indistinguishable from chance
+  Bot 18 first  next 4h  move: n=221  r=+0.134  circular shift p=0.251  indistinguishable from chance
+  Bot 18 first  next 24h move: n=196  r=+0.117  circular shift p=0.647  indistinguishable from chance
+  Bot 18 2nd half next 1h  move: n=236  r=-0.117  circular shift p=0.172  indistinguishable from chance
+  Bot 18 2nd half next 4h  move: n=227  r=-0.087  circular shift p=0.418  indistinguishable from chance
+  Bot 18 2nd half next 24h move: n=178  r=-0.201  circular shift p=0.516  indistinguishable from chance
    Scorer A and scorer B on the same month, from backtest/scorer_b_30d_report.txt:
    A         next 1h  move: n=466  r=+0.018  circular shift p=0.795  indistinguishable from chance
    A         next 4h  move: n=448  r=+0.103  circular shift p=0.149  indistinguishable from chance
@@ -88,24 +147,24 @@ hours with a forecast: 24 of 24
    B         next 4h  move: n=448  r=+0.120  circular shift p=0.098  indistinguishable from chance
    B         next 24h move: n=374  r=+0.063  circular shift p=0.729  indistinguishable from chance
    Bot 17 on the same month, from backtest/bot17_30d_report.txt: next 24h move r about -0.19 (see that report for each horizon and its shift p).
-   Bot 18 after +4 or more: n=0 mean next 24h move n/a; after -4 or less: n=0 mean n/a
-   Bot 18 after +3 or more: n=0 mean next 24h move n/a; after -3 or less: n=1 mean -5.80%
+   Bot 18 after +4 or more: n=14 mean next 24h move -0.87%; after -4 or less: n=0 mean n/a
+   Bot 18 after +3 or more: n=70 mean next 24h move -0.56%; after -3 or less: n=3 mean -7.23%
    (Bot 17 for reference: after +4 or more, mean next 24h move -2.17% over 19 hours.)
    Several tests are run here; a lone p below 0.05 would not be a finding.
 
 6. THE PREDICTION MARKET BLOCK: HOW MUCH DID IT CONTRIBUTE?
    NOT DONE: the ablation (second half without the block) was not run or not budgeted. No claim is made about the contribution of the prediction market block.
-   Hours in which the prediction market block carried data: 24 of 24.
+   Hours in which the prediction market block carried data: 712 of 712.
 
 7. NO LOOKAHEAD CHECKS
-   events ever logged: 5
+   events ever logged: 36
    events whose source headline was published AFTER the hour the event was logged: 0
    events whose source headline was first indexed AFTER the hour the event was logged: 0
    events whose source title could not be found in the banked headlines: 0
    events whose expected window had already ended when logged: 0
    events last seen before first seen: 0
    hours that used a USNI page published after that hour: 0
-   hours checked: 24; hours with a prediction market block: 24; with an OVX reading: 24
+   hours checked: 712; hours with a prediction market block: 712; with an OVX reading: 698
    hours whose newest prediction market as of time is AFTER the hour: 0
    hours whose OVX as of time is AFTER the hour: 0
    hours whose newest graded forecast in the track record was graded AFTER the hour: 0
@@ -114,31 +173,42 @@ hours with a forecast: 24 of 24
    Not controlled: (a) the list of tracked prediction markets (data/edge/markets.csv, built on 2026-12-11) and its listed volumes are as of today, so WHICH markets appear is hindsight, though their values are point in time; (b) the model's own knowledge (its training ends before November 2026, so it cannot know how this month went); (c) data/opec_meetings.csv and data/recurring_events.csv are static files applied at every hour; (d) the Polymarket one hour lag is a conservative guess, the bucket convention is undocumented.
 
 8. THE EVENT LOG (stricter extraction than Bot 17)
-   events logged over the month: 5 (Bot 17 logged 390 in 505 hours); by status: occurred 3, open 2
-   by category: talks 2, election 1, opec 1, military 1
-   ultimatum category: 0 of 5 events (0%); Bot 17's log had 39% of its events in that category
-   items the model proposed that the strict rule dropped in code: 0 in all (0 undated, 0 with a window longer than 72 hours); the rest were dropped for a source headline not in the input or a window already past
-   dated events: 5; median lead time from logging to the event window start: 11.0 hours; logged 24h or more ahead: 1
-   dated events (3 to 72 hours ahead when logged) with a stated direction and 4 hours of price after them: 1
-     Brent moved the stated way between logging and the event time in 1 of 1 (100%)
-     Brent moved the stated way in the 4 hours after the event time in 1 of 1 (100%)
+   events logged over the month: 36 (Bot 17 logged 390 in 505 hours); by status: cancelled 2, expired 8, occurred 25, open 1
+   by category: military 12, other 5, talks 5, deadline 4, sanctions 3, opec 3, election 2, summit 2
+   ultimatum category: 0 of 36 events (0%); Bot 17's log had 39% of its events in that category
+   items the model proposed that the strict rule dropped in code: 16 in all (0 undated, 13 with a window longer than 72 hours); the rest were dropped for a source headline not in the input or a window already past
+   dated events: 36; median lead time from logging to the event window start: 7.0 hours; logged 24h or more ahead: 15
+   dated events (3 to 72 hours ahead when logged) with a stated direction and 4 hours of price after them: 3
+     Brent moved the stated way between logging and the event time in 1 of 3 (33%)
+     Brent moved the stated way in the 4 hours after the event time in 3 of 3 (100%)
      A coin flip would be about 50%. These counts are small and the events overlap, so this is a description, not a test.
 
    A sample of real extracted events (the first 12 logged, then every 6th, up to 30), with first seen time, window, direction, probability and source headline:
-   - seen 2026-11-02T02:05 | election | 2026-11-03T00:00 to 2026-11-03T23:59 | brent unclear p=0.95 | US midterm elections occur, potentially freeing Trump to act on Iran per Netanyahu's request | source: Netanyahu pushes Donald Trump for fresh Iran strikes after US midterms: Report
-   - seen 2026-11-02T03:05 | talks | 2026-11-02T14:05 to 2026-11-04T13:44 | brent down p=0.40 | Qatar-mediated US-Iran talks continue aiming to end war and reopen Strait of Hormuz | source: UAE 'braced for worst' as Qatar mediates US-Iran talks to reopen Strait of Hormuz- Moneyco
-   - seen 2026-11-02T05:05 | opec | 2026-11-02T05:05 to 2026-11-02T23:59 | brent up p=0.70 | OPEC+ decides to maintain oil production quotas for December | source: OPEC+ will maintain oil production quotas in December
-   - seen 2026-11-02T06:05 | military | 2026-11-07T00:00 to 2026-11-07T23:59 | brent up p=0.08 | Unverified claim that US will carry out nuclear strike on Iran on November 7 | source: Claim! The US will carry out a nuclear attack on Iran on November 7
-   - seen 2026-11-02T17:05 | talks | 2026-11-02T17:05 to 2026-11-04T17:05 | brent down p=0.30 | Iran offers to reopen Strait of Hormuz within two days amid peace talks | source: Strait of Hormuz: Iran offers to reopen vital trade waterway in two days
+   - seen 2026-11-02T02:05 | election | 2026-11-03T00:00 to 2026-11-03T23:59 | brent up p=0.50 | US midterm elections occur, after which Netanyahu is pushing Trump for fresh strikes on Iran | source: Netanyahu urges Trump to strike Iran immediately after US midterms during 'very good' phon
+   - seen 2026-11-02T06:05 | military | 2026-11-07T00:00 to 2026-11-07T23:59 | brent up p=0.10 | Unverified claim that US will carry out nuclear attack on Iran on November 7 | source: Claim! The US will carry out a nuclear attack on Iran on November 7
+   - seen 2026-11-02T10:05 | other | 2026-11-02T18:05 to 2026-11-04T16:55 | brent down p=0.40 | Iran offers two-day plan to reopen Strait of Hormuz | source: Iran offers to reopen Strait of Hormuz in 48 hours amid Trump's fresh strike threats: What
+   - seen 2026-11-02T13:05 | talks | 2026-11-02T13:05 to 2026-11-05T13:05 | brent down p=0.40 | Draft proposal to end US-Iran war circulated after Doha talks | source: Draft proposal to end U.S.-Iran war being circulated after talks in Doha, official says
+   - seen 2026-11-02T19:05 | other | 2026-11-20T00:00 to 2026-11-20T23:59 | brent unclear p=0.60 | NUPRC opens bidding for 40 Nigerian oil and gas blocks | source: NUPRC opens bidding for 40 oil, gas blocks November 20
+   - seen 2026-11-03T01:05 | military | 2026-11-03T01:05 to 2026-11-03T02:00 | brent up p=0.80 | US strikes Iran's Qeshm Island with multiple explosions reported | source: Exclusive | U.S. Strikes Iran's Qeshm Island as Trump Talks Down War Risks
+   - seen 2026-11-03T05:05 | talks | 2026-11-03T05:05 to 2026-11-05T05:05 | brent down p=0.25 | Iran offers to reopen Strait of Hormuz within 2 days if US agrees to demands | source: Iran Offers To Reopen Strait Of Hormuz In 2 Days If US Agrees To Demands; Trump Signals De
+   - seen 2026-11-03T12:05 | election | 2026-11-03T12:05 to 2026-11-04T06:00 | brent unclear p=0.95 | US midterm elections held, seen as referendum on Trump's Iran policy and oil prices | source: Is Iran getting ready for nuclear war with US? Tehran issues survival guidelines
+   - seen 2026-11-03T15:05 | military | 2026-11-03T15:05 to 2026-11-04T06:00 | brent up p=0.30 | Netanyahu reportedly urged US to resume Iran strikes after midterms, no date set | source: Netanyahu urged U.S. to resume Iran strikes after midterms, AP says By Investing.com
+   - seen 2026-11-07T12:05 | military | 2026-11-09T00:00 to 2026-11-09T23:59 | brent up p=0.30 | Date cited as significant for potential US strike on Iran's Pickaxe Mountain site | source: Could Trump launch a nuclear strike on Iran's Pickaxe Mountain? What an attack could look 
+   - seen 2026-11-08T22:05 | deadline | 2026-11-10T21:00 to 2026-11-10T23:59 | brent up p=0.40 | Iran gives US a two-day ultimatum for diplomacy before further action | source: Iran gives US two-day diplomacy ultimatum
+   - seen 2026-11-09T02:05 | talks | 2026-11-09T02:05 to 2026-11-10T23:59 | brent unclear p=0.50 | Trump to meet Qatar's prime minister amid Iran diplomacy | source: Trump to meet Qatar's prime minister as Iran diplomacy faces hurdles
+   - seen 2026-11-09T03:05 | summit | 2026-11-09T03:05 to 2026-11-10T23:59 | brent unclear p=0.75 | G7 foreign ministers meet in Paris on Ukraine conflict and Iran war efforts | source: G7 Ministers meet on efforts to end Ukraine conflict, halt new Iran war
+   - seen 2026-11-13T18:05 | sanctions | 2026-11-13T18:05 to 2026-11-13T23:59 | brent down p=0.80 | Trump administration extends shipping waiver for oil and fertilizer trade by 90 days | source: Trump to Extend Shipping Waiver for Oil, Fertilizer for 90 Days
+   - seen 2026-11-22T03:05 | military | 2026-11-22T03:05 to 2026-11-25T03:05 | brent up p=0.30 | Iran reportedly prepares 14 oil tankers to attempt to breach US naval blockade | source: Middle East conflict: Bahrain intercepts Iranian attacks as Tehran prepares 14 oil tankers
+   - seen 2026-11-26T09:05 | military | 2026-11-26T09:05 to 2026-11-27T23:59 | brent up p=0.40 | Netanyahu to convene security cabinet to weigh possible strikes on Iran | source: Possible strikes on Iran? Netanyahu to convene security cabinet amid Israel-US preparation
 
 9. WHAT IS UNCERTAIN, SKIPPED OR RISKY
-   - One month, one regime, about 0 trades: a single trade moves a result by several dollars. This cannot prove an edge, and a result in either direction is noise at this size.
+   - One month, one regime, about 11 trades: a single trade moves a result by several dollars. This cannot prove an edge, and a result in either direction is noise at this size.
    - 40 configurations were searched on the first half. The chosen one is the luckiest of them on 15 days, so its in sample number is biased up; only the second half is out of sample, and it is short.
    - Aviation, airspace, fast feed and shipping inputs have no November history, so they were not in the backtest at all (the live prompt shows them only when fresh).
    - Prediction market coverage is limited to markets that existed and had history; many markets near expiry move by time decay.
    - Live prompts show up to 10 nearest events and 10 open events to the extraction call, as in this backtest; the backtest and live differ only in where the blocks are read from (history files against the live collector's log).
 
-10. THE PROMPTS AS RUN (prompt version b18v1:574ddf3d0f18)
+10. THE PROMPTS AS RUN (prompt version b18v1:153ddb078b59)
 ---- prompts/edge_extract_system.md ----
 You keep a log of coming events that could move Brent crude, for a research log. You are not giving financial advice.
 
@@ -151,6 +221,7 @@ Log an item ONLY if it is a CONCRETE, DATED or SCHEDULED catalyst that is still 
 Do NOT log:
 - generic threats, warnings, ultimatums or rhetoric with no stated date or deadline ("Iran warns", "Trump threatens", "X vows to respond", "talks could happen soon", "a strike is possible"). They are not events, however loud.
 - anything that already happened or is happening now (an attack, a strike, a seizure, an explosion, a price move, a statement, an incident), however large
+- talks, negotiations or a ceasefire that merely "continue" or "are ongoing" with no day for the next round or decision, and a decision that has already been announced ("OPEC+ will maintain quotas" reported as done is not coming)
 - vague worries, price targets, analyst forecasts, or "this week" / "in the coming days" items with no day named
 - routine weekly releases (the EIA report and similar are on a separate calendar)
 - anything you cannot tie to a headline in this message
