@@ -210,3 +210,34 @@ BOT18_STALE_HOURS = 72
 # Strict extraction: a concrete dated catalyst only. An item needs a window that starts and ends,
 # at most this many hours long (a week long "ultimatum" window is a vague threat, not an event).
 BOT18_MAX_WINDOW_HOURS = 72
+
+# ---------------------------------------------------------------- bot 19 ----
+# Bot 19 "Panel" (src/panel19.py): paper only, cohort 5 (late entry, not part of the race). Tier 1 is a cheap
+# screen every hour (the same model and effort as the other scorers) that gives a quick view and decides whether
+# to escalate. Tier 2, only on escalation, is a panel on the strongest suitable model: a Bull and a Bear argue the
+# next 24 hours and a Judge decides, with three precedent episodes from data/playbook.md and the desk's own graded
+# calls. Strictly fail soft: any failure leaves its _b19 columns blank. It never reads or changes scorer A, scorer B,
+# Bot 1's decision, Bots 17 or 18, or the OANDA mirror, and it is never mirrored to OANDA.
+BOT19_ENABLED = False
+BOT19_TIER2_MODEL = "claude-opus-5-5"
+BOT19_DEBATER_EFFORT = "low"
+BOT19_JUDGE_EFFORT = "medium"
+BOT19_TIER1_MAX_TOKENS = 2500
+BOT19_DEBATER_MAX_TOKENS = 3000
+BOT19_JUDGE_MAX_TOKENS = 4000
+# Every call has its own timeout, and the whole Bot 19 step has a budget, so the hourly job (10 minute limit) is safe.
+BOT19_TIER1_TIMEOUT_SECONDS = 25.0
+BOT19_DEBATER_TIMEOUT_SECONDS = 45.0
+BOT19_JUDGE_TIMEOUT_SECONDS = 60.0
+BOT19_BUDGET_SECONDS = 150
+BOT19_TIER2_NEEDS_SECONDS = 105      # tier 2 only starts when this much of the budget is left (debaters, then the judge)
+BOT19_JUDGE_NEEDS_SECONDS = 62
+# Escalation caps (UTC day): at most this many panels a day and this many tier 2 dollars; over either, tier 1 decides alone.
+BOT19_ESCALATIONS_PER_DAY = 6
+BOT19_TIER2_BUDGET_USD_PER_DAY = 1.50
+# Tier 1 urgency (1 to 5) needed to escalate. Chosen on the first half of the banked month, see scripts/bot19.py.
+BOT19_MIN_URGENCY = 2
+BOT19_MAX_HEADLINES = 40
+BOT19_NEAR_EVENTS_MAX = 8
+BOT19_LATER_EVENTS_MAX = 3
+BOT19_MAX_WINDOW_HOURS = 72

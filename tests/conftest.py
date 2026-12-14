@@ -54,3 +54,12 @@ def offline_bot18(monkeypatch):
     from src import config
 
     monkeypatch.setattr(config, "BOT18_ENABLED", False)
+
+
+@pytest.fixture(autouse=True)
+def offline_bot19(monkeypatch):
+    """Bot 19 (src/panel19.py) makes model calls. Off in every test that runs main.run;
+    tests/test_live_bot19.py switches it on with fakes."""
+    from src import config
+
+    monkeypatch.setattr(config, "BOT19_ENABLED", False)
