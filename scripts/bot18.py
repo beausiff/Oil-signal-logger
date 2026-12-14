@@ -46,7 +46,7 @@ MIN_TRADES_TO_CHOOSE = 3
 DEFAULT = {"bar": 3, "min_confidence": "medium", "contrarian_pct": 2.0, "fade": False}
 # What the live leaderboard runs. Copied from select() on the first half after the backtest; the report says
 # whether select() still returns exactly this.
-CHOSEN = dict(DEFAULT)
+CHOSEN = {"bar": 2, "min_confidence": "medium", "contrarian_pct": 3.0, "fade": True}      # select() on 2 to 16 Nov, backtest/bot18_30d_report.txt
 
 
 def config_key(c: dict) -> Tuple:
