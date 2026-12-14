@@ -59,6 +59,17 @@ TRACE_COLUMNS = ["run_utc", "pm_n", "pm_max_asof", "ovx_asof", "track_max_graded
 say = bf.say
 
 
+def prediction_lines(rows, col, label):
+    """Bot 17's prediction_lines, with a negative r marked: a p below 0.05 with the wrong sign is a forecast that pointed
+    the wrong way, not a signal."""
+    out = []
+    for line in b17.prediction_lines(rows, col, label):
+        if "SIGNAL" in line and " r=-" in line:
+            line = line.replace("SIGNAL", "SIGNIFICANT BUT NEGATIVE r: the forecast pointed the WRONG way")
+        out.append(line)
+    return out
+
+
 # ------------------------------------------------------------------- inputs --
 
 def load_rows(path: str = ROWS_IN) -> List[dict]:
@@ -663,10 +674,10 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
     w("")
 
     w("5. DOES THE SCORE PREDICT THE NEXT MOVE? (market open rows with a fresh quote; circular shift test as in the live analysis and the scorer B report)")
-    for line in b17.prediction_lines(rows, "score_b18", "Bot 18"):
+    for line in prediction_lines(rows, "score_b18", "Bot 18"):
         w(line)
     for part, label in ((first, "first half"), (second, "second half")):
-        for line in b17.prediction_lines(part, "score_b18", "Bot 18 %s" % label[:6]):
+        for line in prediction_lines(part, "score_b18", "Bot 18 %s" % label[:6]):
             w(line.replace("Bot 18 first h", "Bot 18 1st half").replace("Bot 18 second", "Bot 18 2nd half"))
     w("   Scorer A and scorer B on the same month, from backtest/scorer_b_30d_report.txt:")
     for line in b17.read_scorer_b_numbers():
@@ -703,9 +714,9 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
             w(hdr2 % ("", "$100 is now", "trades", "winners"))
             w(hdr2 % ("with the prediction market block (main run)", "%.2f" % m["balance_now"], len(m["trades"]), m["wins"]))
             w(hdr2 % ("WITHOUT the prediction market block", "%.2f" % a["balance_now"], len(a["trades"]), a["wins"]))
-            for line in b17.prediction_lines(main_same, "score_b18", "with PM"):
+            for line in prediction_lines(main_same, "score_b18", "with PM"):
                 w(line)
-            for line in b17.prediction_lines(ab_rows, "score_b18", "without PM"):
+            for line in prediction_lines(ab_rows, "score_b18", "without PM"):
                 w(line)
             sa = [outcomes.to_float(r["score_b18"]) for r in main_same]
             sb = [outcomes.to_float(r["score_b18"]) for r in ab_rows]
