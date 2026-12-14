@@ -8,8 +8,8 @@ Every hour ran both calls (extraction and forecast); the extraction was not thin
 THE PROMPT IS NOT TUNED ON THE RESULT: the forecast prompt mentions a 'about 2%' prior 24 hour move as its meaning of already priced; that number was written into the prompt before any result existed. The hard trading rule's threshold is a different thing: it is chosen below on the first half only.
 
 COST AND CAPS
-model calls (from the counter file, every attempt counted before it was made): 1473 of 2000; usage cost from the logged tokens, all answers ever cached: $16.22 of $40.00; new NewsAPI.ai requests: 0
-this prompt version: extraction 712 ok of 712, forecast 712 ok of 712, ablation forecasts 0 ok of 0; main run cost $15.63 over 712 hours = $0.0220 an hour (extraction in/out per call 2917/37, forecast 6477/279); live target is under $0.03 an hour
+model calls (from the counter file, every attempt counted before it was made): 1828 of 2000; usage cost from the logged tokens, all answers ever cached: $21.36 of $40.00; new NewsAPI.ai requests: 0
+this prompt version: extraction 712 ok of 712, forecast 712 ok of 712, ablation forecasts 354 ok of 354; main run cost $15.63 over 712 hours = $0.0220 an hour (extraction in/out per call 2917/37, forecast 6477/279); live target is under $0.03 an hour
 hours with a forecast: 712 of 712
 
 1. SCORE DISTRIBUTION AND UP / DOWN SYMMETRY (Bot 18's -10 to +10 forecast)
@@ -48,7 +48,7 @@ hours with a forecast: 712 of 712
      best with FADE on: $111.09; best with the rule on but fade OFF (skip only): $105.83
    CHOSEN: bar 2, minimum confidence medium, contrarian threshold 3.0%, fade ON (the highest first half ending balance among configurations with 3 or more trades (ties: fewer rule switches, then the higher bar)).
    Does Bot 18 fade strong scores? YES: when the contrarian rule fires the opposite side is entered (decided by the first half only).
-   scripts/bot18.py CHOSEN (used by the live leaderboard) is {'bar': 3, 'min_confidence': 'medium', 'contrarian_pct': 2.0, 'fade': False}: IT DOES NOT AGREE with the selection above, update CHOSEN.
+   scripts/bot18.py CHOSEN (used by the live leaderboard) is {'bar': 2, 'min_confidence': 'medium', 'contrarian_pct': 3.0, 'fade': True}: it agrees with the selection above.
    Evidence for the fade decision, descriptive (first half): next 24h move in the forecast's direction for |score| >= 3, by whether Brent had already moved that way by 3.0% over the prior 24h:
      already moved that way:  n=1   mean next 24h move in the forecast's direction -0.07%
      not already moved:       n=22  mean next 24h move in the forecast's direction -0.79%
@@ -61,8 +61,8 @@ hours with a forecast: 712 of 712
 3. IN SAMPLE AND OUT OF SAMPLE: $100 NOW (the chosen configuration; the second half started flat and was never used for any choice)
    FIRST HALF (in sample): 2026-11-02T02:05 to 2026-11-16T23:05, 358 hours
                                                 $100 is now  trades winners
-   Bot 18 Edge (chosen configuration)              102.07       4       2
-     same forecasts, contrarian rule OFF           101.17       6       3
+   Bot 18 Edge (chosen configuration)              111.09       8       5
+     same forecasts, contrarian rule OFF           102.23       8       4
    Buy and hold (roll adjusted)                     82.47       -       -
    Bot 1 (scorer B, as it trades live)             100.68       1       1
    Bot 6 Opposite (scorer B negated)                99.16       1       0
@@ -70,8 +70,8 @@ hours with a forecast: 712 of 712
 
    SECOND HALF (OUT OF SAMPLE): 2026-11-17T00:05 to 2026-12-01T17:05, 354 hours
                                                 $100 is now  trades winners
-   Bot 18 Edge (chosen configuration)               99.73       6       3
-     same forecasts, contrarian rule OFF            94.96       8       4
+   Bot 18 Edge (chosen configuration)               93.67       9       3
+     same forecasts, contrarian rule OFF            92.11       9       4
    Buy and hold (roll adjusted)                    108.58       -       -
    Bot 1 (scorer B, as it trades live)             100.00       0       0
    Bot 6 Opposite (scorer B negated)               100.00       0       0
@@ -81,27 +81,39 @@ hours with a forecast: 712 of 712
 
    WHOLE MONTH (for the record): 2026-11-02T02:05 to 2026-12-01T17:05, 712 hours
                                                 $100 is now  trades winners
-   Bot 18 Edge (chosen configuration)              101.91      11       5
-     same forecasts, contrarian rule OFF            96.17      15       7
+   Bot 18 Edge (chosen configuration)              104.17      18       8
+     same forecasts, contrarian rule OFF            94.27      18       8
    Buy and hold (roll adjusted)                     89.01       -       -
    Bot 1 (scorer B, as it trades live)             100.68       1       1
    Bot 6 Opposite (scorer B negated)                99.16       1       0
    Bot 17 (bar 2) on the 505 hours it covers       101.84      15       7
-   Bot 18 on those same 505 hours                  102.77       8       4
+   Bot 18 on those same 505 hours                  111.86      12       7
    Buy and hold on those same hours                 82.92       -       -
 
    How much to read into the second half: Bot 17's second half was 6 days, Bot 18's is 15, the trades are few, and every bot's result moves by a few dollars on one trade.
 
 4. EVERY TRADE AT THE CHOSEN CONFIGURATION, WITH THE DRIVER BOT 18 STATED AT ENTRY (whole month, one run from $100)
-   2026-11-02T09:05 SHORT in 110.05 (forecast -3) out 104.73 (2026-11-03T02:05, catalyst) +4.75% after costs, held 17.0h  [first half]
-      driver: Diplomacy talk continues (Iran-US mediated messages), Hormuz deal odds up 6pp/24h, offset by Netanyahu push for strikes post-midterms | stated time: 2026-11-03T00:00:00+00:00 | horizon 24h
-      reasoning: Diplomatic optimism and Hormuz deal odds rising support further softness, but midterm-linked strike risk caps downside; move already partly priced given reported 3% drop.
+   2026-11-02T06:05 SHORT in 109.74 (forecast -2) out 105.56 (2026-11-03T06:05, horizon) +3.70% after costs, held 24.0h  [first half]
+      driver: Qatari-led diplomacy easing tensions; ceasefire odds up 24h; already partly priced (-1.4% 4h) | stated time: none | horizon 24h
+      reasoning: Ceasefire odds rising 24h, Brent already down 1.4% over 4h pricing much of it. Midterm-linked strike risk and FT Gulf warning caps downside; balance mildly bearish.
    2026-11-03T21:05 LONG  in 104.25 (forecast 3) out 100.96 (2026-11-04T14:05, stop) -3.23% after costs, held 17.0h  [first half]  prior 24h move +0.36%
       driver: Israel bomb shelters opened, chemical weapons warning, tanker attack reported, ceasefire odds falling | stated time: none | horizon 24h
       reasoning: Ceasefire odds dropped sharply (-6.5 to -7pp 24h) while Brent only up modestly; fresh escalation headlines (shelters, chem weapons, tanker attack) not fully priced. Lean modest escalation.
+   2026-11-09T07:05 SHORT in 96.52 (forecast -2) out 90.86 (2026-11-10T07:05, horizon) +5.79% after costs, held 24.0h  [first half]  prior 24h move -1.83%
+      driver: Ceasefire-continuation odds rising, Trump downplays strikes; Rubio talks stalled but no escalation | stated time: none | horizon 24h
+      reasoning: Price already down 1.8% on easing; ceasefire odds still rising but move largely priced. Rubio's negative comments offset by Trump's dovish tone. Small continuation of de-escalation lean.
+   2026-11-10T10:05 LONG  in 89.49 (forecast -2, FADED) out 92.65 (2026-11-11T10:05, horizon) +3.46% after costs, held 24.0h  [first half]  prior 24h move -8.14%
+      driver: Trump says Iran war 'effectively over', ceasefire odds still rising but already heavily priced after 8% drop | stated time: none | horizon 24h
+      reasoning: Ceasefire optimism continues but 8% drop already reflects it; room-to-run reading is 'priced'. Small continued downside bias given fresh Trump comments but mostly exhausted.
    2026-11-11T20:05 LONG  in 92.31 (forecast 3) out 96.12 (2026-11-12T20:05, horizon) +4.05% after costs, held 24.0h  [first half]  prior 24h move +0.63%
       driver: Iran hardens stance, threatens US bases in Europe, attacks Oman shipping navigation; deal hopes fading | stated time: none | horizon 24h
       reasoning: Escalatory rhetoric and Hormuz-adjacent attack outweigh Hormuz-reopening odds drift; room-to-run positive, but recent 4h drop already captured some reaction. Modest long bias.
+   2026-11-12T21:05 SHORT in 96.11 (forecast 6, FADED) out 96.43 (2026-11-13T09:05, horizon) -0.41% after costs, held 12.0h  [first half]  prior 24h move +3.88%
+      driver: US strikes IRGC naval base near Hormuz, Iran missiles at US ships, Houthi attacks Saudi facilities | stated time: 2026-11-12T21:00:00+00:00 | horizon 12h
+      reasoning: Confirmed kinetic US-Iran exchange near Hormuz plus Houthi attacks on Saudi facilities is a genuine escalation step beyond prior rhetoric; room-to-run metric shows news stronger than price move so far despite 4% rally.
+   2026-11-13T15:05 SHORT in 96.99 (forecast 3, FADED) out 96.02 (2026-11-13T21:05, friday) +0.86% after costs, held 6.0h  [first half]  prior 24h move +3.79%
+      driver: Iran drone strike on Bahrain radar, Mossad/Netanyahu pressure to resume war, Sunday Israeli cabinet meeting | stated time: 2026-11-15T00:00:00+00:00 | horizon 24h
+      reasoning: Fresh direct Iran-US military incident plus push to resume war ahead of Sunday cabinet; much already priced in 3.8% 24h rally, but escalation risk still asymmetric upward near-term.
    2026-11-15T23:05 LONG  in 96.29 (forecast 4) out 93.36 (2026-11-16T17:05, stop) -3.12% after costs, held 18.0h  [first half]  prior 24h move +0.17%
       driver: Fresh tanker mine strike near Hormuz, Houthi seizure of Red Sea strait, continued Gulf escalation | stated time: none | horizon 24h
       reasoning: Repeated tanker/mine incidents and Houthi strait control add fresh escalation not yet in flat price; room-to-run positive, but priced somewhat already given recent run of similar headlines.
@@ -120,14 +132,23 @@ hours with a forecast: 712 of 712
    2026-11-22T23:05 LONG  in 92.59 (forecast 4) out 89.79 (2026-11-23T14:05, stop) -3.11% after costs, held 15.0h  [second half]  prior 24h move +0.00%
       driver: Trump threatens new Iran strikes, Iran readies 14 tankers to breach blockade, Hormuz attacks rising | stated time: 2026-11-25T03:05:00+00:00 | horizon 24h
       reasoning: Escalatory headlines pile up but price flat 24h, OVX elevated; ceasefire-through-Nov30 odds rising oddly despite tension, muddying signal. Room to run positive, but Trump's threat is post-Jan1, reducing immediacy; modest escalation lean.
-   2026-11-27T12:05 LONG  in 96.70 (forecast 3) out 95.27 (2026-11-27T21:05, friday) -1.62% after costs, held 9.0h  [second half]  prior 24h move +1.79%
-      driver: Hormuz tanker mine strike, Houthi drone on Riyadh, OPEC+ meeting Sunday amid Gulf escalation | stated time: 2026-11-29T00:00:00+00:00 | horizon 24h
-      reasoning: Fresh Hormuz mine incident and Houthi drone strike add genuine escalation risk; track record strong on hormuz/strikes. But Brent already up 1.8% 24h, pulled back 1% last 4h, limiting further upside before OPEC+ meeting.
+   2026-11-24T13:05 SHORT in 89.55 (forecast -2) out 92.17 (2026-11-25T13:05, stop) -3.00% after costs, held 24.0h  [second half]  prior 24h move -1.79%
+      driver: Ceasefire odds rising (74-84%), surplus narrative dominant despite Hormuz tanker fire reports | stated time: none | horizon 24h
+      reasoning: Ceasefire odds keep climbing, tanker/Hormuz headlines repeatedly fail to move price, surplus narrative dominates. Brent stabilizing after big drop; little fresh edge, slight bearish lean continues.
+   2026-11-25T21:05 SHORT in 94.45 (forecast 3, FADED) out 95.63 (2026-11-26T14:05, catalyst) -1.33% after costs, held 17.0h  [second half]  prior 24h move +4.00%
+      driver: Fresh Hormuz tanker fire/mine strike, Houthi drone intercepts near Saudi ports, Vance talks ongoing | stated time: 2026-11-26T12:00:00+00:00 | horizon 24h
+      reasoning: Continued Hormuz/Houthi escalation keeps upward pressure, but 24h move already +4% so most priced; room-to-run modestly positive supports small further gain, not large.
+   2026-11-26T15:05 SHORT in 96.09 (forecast 5, FADED) out 96.53 (2026-11-27T00:05, stop) -0.56% after costs, held 9.0h  [second half]  prior 24h move +3.12%
+      driver: Iran attack on Kuwait, multiple tankers ablaze near Hormuz, Netanyahu cabinet weighing strikes | stated time: 2026-11-27T23:59:00+00:00 | horizon 24h
+      reasoning: Fresh Hormuz tanker fires plus Kuwait attack killing Italians sharply escalate; track record strong on strikes/hormuz stories; price already up 3% but room-to-run reads positive, OVX easing not confirming yet.
+   2026-11-27T01:05 LONG  in 96.56 (forecast 3) out 93.82 (2026-11-27T17:05, stop) -2.92% after costs, held 16.0h  [second half]  prior 24h move +2.07%
+      driver: Netanyahu cabinet weighing Iran strikes; Trump threatens Pickaxe Mountain; Kuwait attack | stated time: 2026-11-27T23:59:00+00:00 | horizon 24h
+      reasoning: Already up 5% in 24h on Jazan strike; most escalation priced. Cabinet decision pending, Trump rhetoric keeps upside risk but room to run modest after big move.
    2026-11-30T04:05 LONG  in 96.45 (forecast 3) out 92.05 (2026-12-01T04:05, horizon) +0.33% after costs, held 24.0h  [second half]  prior 24h move +1.24%
       driver: Third tanker mine strike in Hormuz, Iran-US tensions escalate, OPEC+ 2027 rift | stated time: none | horizon 24h
       reasoning: Continued Hormuz mine strikes and pipeline tampering sustain escalation, but already partly priced after +1.2% 24h move; OPEC rift adds supply uncertainty offsetting bullish lean.
    still open at the end: long from 91.77 (2026-12-01T08:05)
-   entries refused by the contrarian rule over the month: 23; entries faded: 0
+   entries refused by the contrarian rule over the month: 0; entries faded: 7
 
 5. DOES THE SCORE PREDICT THE NEXT MOVE? (market open rows with a fresh quote; circular shift test as in the live analysis and the scorer B report)
   Bot 18    next 1h  move: n=466  r=-0.031  circular shift p=0.668  indistinguishable from chance
@@ -153,7 +174,18 @@ hours with a forecast: 712 of 712
    Several tests are run here; a lone p below 0.05 would not be a finding.
 
 6. THE PREDICTION MARKET BLOCK: HOW MUCH DID IT CONTRIBUTE?
-   NOT DONE: the ablation (second half without the block) was not run or not budgeted. No claim is made about the contribution of the prediction market block.
+   Ablation on the out of sample half only: the same forecast prompt and the same inputs, but the prediction market block replaced by '(not provided this hour)'. 354 of 354 second half hours were answered (the event log comes from the cached extractions).
+                                                        $100 is now  trades winners
+   with the prediction market block (main run)              93.67       9       3
+   WITHOUT the prediction market block                      92.71       6       1
+  with PM   next 1h  move: n=236  r=-0.117  circular shift p=0.172  indistinguishable from chance
+  with PM   next 4h  move: n=227  r=-0.087  circular shift p=0.418  indistinguishable from chance
+  with PM   next 24h move: n=178  r=-0.201  circular shift p=0.516  indistinguishable from chance
+  without PM next 1h  move: n=236  r=-0.112  circular shift p=0.203  indistinguishable from chance
+  without PM next 4h  move: n=227  r=-0.125  circular shift p=0.268  indistinguishable from chance
+  without PM next 24h move: n=178  r=-0.440  circular shift p=0.000  SIGNAL
+   forecasts with the same sign with and without the block: 315 of 354 (89%); mean absolute difference in score 0.65
+   Two runs of a model on the same prompt also differ a little by chance, so a small difference here is not evidence the block matters. The ablation changes only this block.
    Hours in which the prediction market block carried data: 712 of 712.
 
 7. NO LOOKAHEAD CHECKS
@@ -202,7 +234,7 @@ hours with a forecast: 712 of 712
    - seen 2026-11-26T09:05 | military | 2026-11-26T09:05 to 2026-11-27T23:59 | brent up p=0.40 | Netanyahu to convene security cabinet to weigh possible strikes on Iran | source: Possible strikes on Iran? Netanyahu to convene security cabinet amid Israel-US preparation
 
 9. WHAT IS UNCERTAIN, SKIPPED OR RISKY
-   - One month, one regime, about 11 trades: a single trade moves a result by several dollars. This cannot prove an edge, and a result in either direction is noise at this size.
+   - One month, one regime, about 18 trades: a single trade moves a result by several dollars. This cannot prove an edge, and a result in either direction is noise at this size.
    - 40 configurations were searched on the first half. The chosen one is the luckiest of them on 15 days, so its in sample number is biased up; only the second half is out of sample, and it is short.
    - Aviation, airspace, fast feed and shipping inputs have no November history, so they were not in the backtest at all (the live prompt shows them only when fresh).
    - Prediction market coverage is limited to markets that existed and had history; many markets near expiry move by time decay.
