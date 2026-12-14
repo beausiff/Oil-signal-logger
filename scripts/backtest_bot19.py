@@ -47,6 +47,10 @@ ROWS_OUT = os.path.join(BACKTEST, "bot19_30d_rows.csv")
 SOLO_OUT = os.path.join(BACKTEST, "bot19_30d_solo_rows.csv")
 TRACE_OUT = os.path.join(BACKTEST, "bot19_30d_inputs.csv")
 REPORT_PATH = os.path.join(BACKTEST, "bot19_30d_report.txt")
+# Inputs that change on their own after the run are read from frozen copies, so cached answers keep matching when the report is
+# rebuilt later: the tracked market list (the collector refreshes its volumes daily) and the playbook (its own log block grows).
+MARKETS_FROZEN = os.path.join(BACKTEST, "bot19_markets_frozen.csv")
+PLAYBOOK_FROZEN = os.path.join(BACKTEST, "bot19_playbook_frozen.md")
 BOT17_ROWS = os.path.join(BACKTEST, "bot17_30d_rows.csv")
 BOT18_ROWS = os.path.join(BACKTEST, "bot18_30d_rows.csv")
 
@@ -71,7 +75,8 @@ BOT17_CACHE_PATH = b17.CACHE_PATH
 # ------------------------------------------------------------------- inputs --
 
 def load_stores():
-    return edge18.load_pm_history(), edge18.load_ovx_history(), selfgrade.load_track()
+    from pathlib import Path
+    return edge18.load_pm_history(markets_path=Path(MARKETS_FROZEN)), edge18.load_ovx_history(), selfgrade.load_track()
 
 
 def msg_hash(text: str) -> str:
@@ -239,7 +244,7 @@ def replay(rows: List[dict], by_run: Dict[str, List[dict]], states: List[dict], 
     out = Replay()
     pm, ovx, track = stores
     adj = rolls.adjust_rows(rows)
-    eps = playbook.load()
+    eps = playbook.load(PLAYBOOK_FROZEN)
     log: List[events.Event] = []
     merged: List[dict] = list(prior_rows or [])
     n = len(rows)
@@ -467,7 +472,7 @@ def lookahead_checks(res: Replay, rows_in: List[dict]) -> List[str]:
     """Every input trace is at or before the hour it was used for."""
     bad = {"pm": 0, "ovx": 0, "track": 0, "priced": 0, "own": 0, "playbook": 0}
     n = 0
-    eps = {e.id: e for e in playbook.load()}
+    eps = {e.id: e for e in playbook.load(PLAYBOOK_FROZEN)}
     for t in res.trace:
         now = outcomes.parse_utc(t["run_utc"])
         n += 1
@@ -587,11 +592,19 @@ def build_report(res: Replay, rows_in: List[dict], cache: CallCache, calls_used:
           "judge confidence low %d, medium %d, high %d"
           % (len(esc), statistics.mean(j), statistics.pstdev(j), statistics.mean(t), sum(1 for a, b in zip(j, t) if abs(a - b) >= 2),
              sum(1 for r in esc if r["confidence_b19"] == "low"), sum(1 for r in esc if r["confidence_b19"] == "medium"), sum(1 for r in esc if r["confidence_b19"] == "high")))
+        lowc = sum(1 for r in esc if r["confidence_b19"] == "low")
+        w("   entries need medium or high confidence: the judge gave low confidence on %d of %d panels, so a panel view could open a trade on at most %d of them (and at the bar, fewer). "
+          "Standing aside is the judge's usual answer here, as the prompt asks." % (lowc, len(esc), len(esc) - lowc))
         both = [r for r in esc if r.get("credible_b19") == "11"]
         w("   the judge called both sides credible on %d of %d judged hours; of those, confidence low on %d (the stand aside rule bites there: zero under 'zero', clipped to +/-1 under 'clip1')"
           % (len(both), len(esc), sum(1 for r in both if r["confidence_b19"] == "low")))
         w("   stand aside, by what the judge said: bull credible only %d, bear credible only %d, neither %d" % (
             sum(1 for r in esc if r.get("credible_b19") == "10"), sum(1 for r in esc if r.get("credible_b19") == "01"), sum(1 for r in esc if r.get("credible_b19") == "00")))
+    chosen_floor = bot19.CHOSEN["urgency"]
+    n_floor = sum(1 for r in asked if (outcomes.to_float(r.get("urgency_b19")) or 0) >= chosen_floor)
+    w("   live escalation floor (the chosen urgency %d): panels at or above it in this month: %d, about %.2f a day; each costs about $%.3f, so about $%.2f a day on top of tier 1 at about $%.2f a day. "
+      "The panels the run also made at lower urgency (%d) stay in the rows, and their views count only as the screen's (under the chosen floor)."
+      % (chosen_floor, n_floor, n_floor / days, t2_cost / max(1, len(panels)), n_floor / days * t2_cost / max(1, len(panels)), t1_cost / days, len(panels) - n_floor))
     w("")
 
     # ---------------------------------------------------------------- distributions
@@ -618,6 +631,11 @@ def build_report(res: Replay, rows_in: List[dict], cache: CallCache, calls_used:
           "would show as almost all positive. Scorer A on these hours at +/-4 or beyond: %d up, %d down."
           % (pos4, neg4, t_pos4, t_neg4, sum(1 for r in rows if (outcomes.to_float(r.get("score")) or 0) >= 4),
              sum(1 for r in rows if (outcomes.to_float(r.get("score")) or 0) <= -4)))
+        up2, dn2 = sum(1 for v in t1v if v >= 2), sum(1 for v in t1v if v <= -2)
+        w("   long skew: tier 1 has %d hours at +2 or more and %d at -2 or less over a month in which Brent fell about 17%%. %s"
+          % (up2, dn2, "The screen leans long in a falling market, the same skew scorer A, scorer B and Bot 17 showed on these headlines; its prompt is written to be symmetric, "
+             "so this is not shown to be a prompt bias, but it is not shown to be absent. The judge, which is told to look at what is already priced, leans much less "
+             "(%d up and %d down at +/-2 or beyond)." % (sum(1 for v in jv if v >= 2), sum(1 for v in jv if v <= -2)) if up2 > 4 * max(1, dn2) else "No strong skew."))
     w("")
 
     # ---------------------------------------------------------------- selection
@@ -775,7 +793,8 @@ def build_report(res: Replay, rows_in: List[dict], cache: CallCache, calls_used:
     if jc[0] >= 10:
         diff = jc[2] - t1c[2]
         w("   On those hours the judge's mean 24h move captured minus tier 1's: %+.2f points. %s" % (
-            diff, "The panel shows no clear gain over the screen in this sample." if abs(diff) < 0.15 or jc[1] <= t1c[1] else "The panel is ahead of the screen in this sample, which at this size is a hint, not a result."))
+            diff, "Tier 2 adds nothing measurable over tier 1 in this sample%s." % (" (the judge was behind the screen)" if diff < 0 else "")
+            if diff < 0.15 or jc[1] <= t1c[1] else "The panel is ahead of the screen in this sample, which at this size is a hint, not a result."))
     else:
         w("   Too few judged hours in the second half (%d) for any comparison of the panel with the screen." % jc[0])
     w("   One month, a handful of trades and a configuration picked from %d candidates on the first half: this cannot show that the panel has an edge, and it cannot show that it has none." % len(table))
