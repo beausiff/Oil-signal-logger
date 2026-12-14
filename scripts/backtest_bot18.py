@@ -41,6 +41,10 @@ ROWS_IN, HEADLINES_IN = b17.ROWS_IN, b17.HEADLINES_IN
 CALLS_PATH = os.path.join(BACKTEST, "bot18_calls_used.txt")
 CACHE_PATH = os.path.join(BACKTEST, "bot18_30d_calls.jsonl")
 ROWS_OUT = os.path.join(BACKTEST, "bot18_30d_rows.csv")
+# data/edge/markets.csv is rewritten by the live collector (volumes, end dates, active flags), and the prompts show
+# market volumes and drop ended markets, so the message of a past hour would change and its cached answer would stop
+# matching. The list as the full run saw it (commit fb934b6) is frozen here and the backtest reads this copy.
+MARKETS_FROZEN = os.path.join(BACKTEST, "bot18_markets_frozen.csv")
 EVENTS_OUT = os.path.join(BACKTEST, "bot18_30d_events.csv")
 TRACE_OUT = os.path.join(BACKTEST, "bot18_30d_inputs.csv")
 REPORT_PATH = os.path.join(BACKTEST, "bot18_30d_report.txt")
@@ -78,7 +82,8 @@ def load_rows(path: str = ROWS_IN) -> List[dict]:
 
 def load_stores():
     """The banked history, loaded once: prediction markets, OVX, the graded track record."""
-    return edge18.load_pm_history(), edge18.load_ovx_history(), selfgrade.load_track()
+    from pathlib import Path
+    return edge18.load_pm_history(markets_path=Path(MARKETS_FROZEN)), edge18.load_ovx_history(), selfgrade.load_track()
 
 
 def msg_hash(text: str) -> str:
