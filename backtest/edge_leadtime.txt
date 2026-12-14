@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-14T07:07:21+00:00
-fast items logged: 326 (with a publish time: 326); main and feed B headlines compared: 20807
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-14T08:07:43+00:00
+fast items logged: 334 (with a publish time: 334); main and feed B headlines compared: 20859
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                     77 |           14      3.9   -43.8   172.3      57.1% |            19     27.9      68.4%
-jpost_front                116 |            7     18.4     7.8   388.4      71.4% |            10     18.5        70%
-mehr_en                     67 |           20     95.3    -1.8   220.2        70% |            12    223.5      91.7%
+irna_en                     79 |           14      3.9   -43.8   172.3      57.1% |            19     27.9      68.4%
+jpost_front                120 |            8     23.4     7.8   112.2        75% |            10     18.5        70%
+mehr_en                     69 |           20     95.3    -1.8   220.2        70% |            12    223.5      91.7%
 trump_truth_archive         53 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         7 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 42 of 326, median lead 83.5 min, fast source first in 66.7%; feed B matched 42 of 326, median lead 51.3 min, first in 76.2%
+ALL SOURCES: main feed matched 43 of 334, median lead 60.5 min, fast source first in 67.4%; feed B matched 42 of 334, median lead 51.3 min, first in 76.2%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-13T15:19 main=126.9 feedB=700.9 | Iran not to surrender to either sanctions or blockade: FM || Araghchi Says Iran Will Not Yield to US Sanctions or Blockad
   mehr_en              2026-12-13T16:32 main=220.2 feedB=216.4 | IRGC hunts 12th US MQM-170 drone over Qeshm Island || Iran says it shot down US military drone south of Qeshm Isla
   irna_en              2026-12-13T17:37 main=-43.8 feedB=-17.6 | Two more oil tankers on fire after striking mines in Strait of Hormuz: || IRGC says five oil tankers exploded after hitting Hormuz nav
   jpost_front          2026-12-13T18:07 main=None feedB=0.0 | Eisenkot holds first security assessment with IDF, Mossad, Shin Bet ch || Eisenkot holds first security assessment with IDF, Mossad, S
@@ -28,5 +27,6 @@ Examples (newest 15 matched):
   mehr_en              2026-12-14T03:57 main=85.3 feedB=32.5 | Tanker hit by ‘unknown projectile’ off of Oman’s Limah || Unknown Projectile Hits Tanker, Sets It Ablaze Near Oman: 8 
   irna_en              2026-12-14T05:19 main=3.9 feedB=None | Iran Army shoots down US MQ-9 drone over Strait of Hormuz || Iran’s Army Says It Destroyed U.S. MQ-9 Drone East of Strait
   irna_en              2026-12-14T05:30 main=0.1 feedB=23.2 | IRGC destroys US drone communications center in Kuwait || Iran says it targeted US drone communications hub in Kuwait
+  jpost_front          2026-12-14T06:33 main=23.4 feedB=None | Three tankers ablaze after hitting naval mines in Strait of Hormuz, Ir || Three Tankers Strike Mines in Strait of Hormuz
   irna_en              2026-12-14T06:45 main=-46.3 feedB=-48.5 | Three non-compliant oil tankers catch fire east of Strait of Hormuz || Iran says 3 oil tankers caught fire after striking mines in 
   mehr_en              2026-12-14T07:03 main=-5.8 feedB=None | 3 violating oil tankers catch fire in Hormuz after mines hit || Three Tankers Strike Mines in Strait of Hormuz
