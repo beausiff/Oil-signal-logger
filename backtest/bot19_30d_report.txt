@@ -30,8 +30,10 @@ per day over the replayed days (30): tier 1 $0.320, tier 2 $0.372 (live cap $1.5
    panels per day: max 6, mean 3.76 over 25 days with at least one; days at the cap of 6: 5
    flagged hours that tier 1 had to decide alone because of a cap: 15; because a debater or the judge failed or the time budget ran out: 0; flagged but not allowed (reason or urgency): 0
    on the 94 judged hours: judge score mean +0.51 (sd 1.09), tier 1 score on the same hours mean +1.97; judge moved the score by at least 2 points from tier 1 on 49 of them; judge confidence low 89, medium 5, high 0
+   entries need medium or high confidence: the judge gave low confidence on 89 of 94 panels, so a panel view could open a trade on at most 5 of them (and at the bar, fewer). Standing aside is the judge's usual answer here, as the prompt asks.
    the judge called both sides credible on 11 of 94 judged hours; of those, confidence low on 11 (the stand aside rule bites there: zero under 'zero', clipped to +/-1 under 'clip1')
    stand aside, by what the judge said: bull credible only 30, bear credible only 7, neither 46
+   live escalation floor (the chosen urgency 4): panels at or above it in this month: 11, about 0.37 a day; each costs about $0.119, so about $0.04 a day on top of tier 1 at about $0.32 a day. The panels the run also made at lower urgency (83) stay in the rows, and their views count only as the screen's (under the chosen floor).
 
 2. SCORE DISTRIBUTIONS (tier 1 against tier 2, -10 to +10)
    tier 1, every hour with a view (712 hours): mean +0.86 sd 1.21 min -2 max +6
@@ -48,6 +50,7 @@ per day over the replayed days (30): tier 1 $0.320, tier 2 $0.372 (live cap $1.5
    judge at or beyond +/-5:   0 hours (0 up, 0 down)
    tier 1 on the same judged hours: mean +1.97, counts -2:5  -1:2  +0:2  +1:12  +2:43  +3:22  +4:7  +5:1
    symmetry: at +/-4 or beyond the judge has 0 up and 0 down; tier 1 over every hour has 17 up and 0 down. Brent fell from about 111 to about 92 over the month, so a long bias would show as almost all positive. Scorer A on these hours at +/-4 or beyond: 43 up, 0 down.
+   long skew: tier 1 has 183 hours at +2 or more and 7 at -2 or less over a month in which Brent fell about 17%. The screen leans long in a falling market, the same skew scorer A, scorer B and Bot 17 showed on these headlines; its prompt is written to be symmetric, so this is not shown to be a prompt bias, but it is not shown to be absent. The judge, which is told to look at what is already priced, leans much less (16 up and 1 down at +/-2 or beyond).
 
 3. THE RULES AND THE CHOICE (made on the FIRST half only, 2 to 16 Nov, by bot19.select(), a rule written and committed before the second half was computed)
    Rules: see scripts/bot19.py. Enter at |view| >= bar with medium or high confidence (src.rules.decide); the view is the judge's score on hours the panel was called with tier 1 urgency at or above the urgency floor, else the screen's; stand aside when the judge calls both sides credible and its own confidence is low; leave at the catalyst time plus N hours or the view's horizon (never beyond 72h), on a judge reversal, on the 3%% trailing stop, or at the Friday close; costs through src.rules.trade_pnl; roll layer on.
@@ -167,7 +170,7 @@ per day over the replayed days (30): tier 1 $0.320, tier 2 $0.372 (live cap $1.5
 
 9. WHAT THIS ADDS UP TO
    Out of sample (17 Nov onward) the chosen Bot 19 ended at $100.02 from $100 on 1 trades; buy and hold $108.58. Judged hours: the judge was right on direction on 7 of 14 against tier 1's 8 of 19 on the same hours.
-   On those hours the judge's mean 24h move captured minus tier 1's: -0.29 points. The panel shows no clear gain over the screen in this sample.
+   On those hours the judge's mean 24h move captured minus tier 1's: -0.29 points. Tier 2 adds nothing measurable over tier 1 in this sample (the judge was behind the screen).
    One month, a handful of trades and a configuration picked from 108 candidates on the first half: this cannot show that the panel has an edge, and it cannot show that it has none.
 
 PROMPTS AS RUN (sha256 label b19v1:46effcda65d6)
