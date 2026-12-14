@@ -12,13 +12,14 @@ LIMITS OF THIS BACKTEST, stated plainly:
   5. Escalations are capped at 6 a day and USD 1.50 of tier 2 a day, as live. The urgency floor 2 was the loosest tried; higher floors are subsets chosen after the fact (a higher floor under the daily cap could in principle have admitted a later hour the loose run had already used up its cap on).
 
 COST AND CAPS
-model calls (from the counter file): 1195 of 2500; usage cost from the logged tokens: $23.05 of $40.00; new NewsAPI.ai requests: 0
+model calls (from the counter file): 1550 of 2500; usage cost from the logged tokens: $27.74 of $40.00; new NewsAPI.ai requests: 0
 this prompt version, by kind (answers ok / asked, total cost, mean cost per answer):
   extract17   200 ok of  200  $  2.298  mean $0.0115  mean tokens in 4189 out 311  cache read tokens 0
   tier1       712 ok of  712  $  9.591  mean $0.0135  mean tokens in 5068 out 300  cache read tokens 1156797
   bull         94 ok of   94  $  3.349  mean $0.0356  mean tokens in 5306 out 703  cache read tokens 77850
   bear         94 ok of   94  $  3.325  mean $0.0354  mean tokens in 5307 out 690  cache read tokens 77850
   judge        94 ok of   94  $  4.487  mean $0.0477  mean tokens in 8261 out 710  cache read tokens 108180
+  tier1_solo  354 ok of  354  $  4.686  mean $0.0132  mean tokens in 4950 out 301  cache read tokens 577585
 tier 1 mean cost per hour $0.0135; per escalation (bull + bear + judge) $0.119 over 94 panels
 per day over the replayed days (30): tier 1 $0.320, tier 2 $0.372 (live cap $1.50 a day), extraction for hours Bot 17's backtest never reached $0.077 (live: Bot 17 already pays for its own log; Bot 19 reads it)
 
@@ -147,7 +148,10 @@ per day over the replayed days (30): tier 1 $0.320, tier 2 $0.372 (live cap $1.5
 
 7. ABLATION: THE SECOND HALF WITHOUT THE PANEL (tier 1 alone)
    (a) counterfactual on the SAME screen answers (panel views ignored, the screen's score and confidence used on every hour): $100.34, 2 trades, 0 winners; with the panel: $100.02, 1 trades, 0 winners
-   (b) the screen re-run alone in its own world: not run (see --ablation)
+   (b) the screen re-run alone in its own world (kind tier1_solo, position made only by its own trades, no panel), 354 hours: $99.81, 3 trades, 1 winners
+  Solo screen next 1h  move: n=236  r=-0.051  circular shift p=0.607  indistinguishable from chance
+  Solo screen next 4h  move: n=227  r=-0.093  circular shift p=0.448  indistinguishable from chance
+  Solo screen next 24h move: n=178  r=-0.272  circular shift p=0.299  indistinguishable from chance
    (c) judged hours of the second half, next 24h direction: judge right 7 of 14 (mean captured +0.02%); tier 1 on the same hours right 8 of 19 (mean captured +0.31%)
 
 8. NO LOOKAHEAD CHECK
