@@ -646,7 +646,7 @@ def build_report(res: Replay, rows_in: List[dict], cache: CallCache, calls_used:
     w("3. THE RULES AND THE CHOICE (made on the FIRST half only, 2 to 16 Nov, by bot19.select(), a rule written and committed before the second half was computed)")
     w("   Rules: see scripts/bot19.py. Enter at |view| >= bar with medium or high confidence (src.rules.decide); the view is the judge's score on hours the panel was called with tier 1 urgency "
       "at or above the urgency floor, else the screen's; stand aside when the judge calls both sides credible and its own confidence is low; leave at the catalyst time plus N hours or the "
-      "view's horizon (never beyond 72h), on a judge reversal, on the 3%% trailing stop, or at the Friday close; costs through src.rules.trade_pnl; roll layer on.")
+      "view's horizon (never beyond 72h), on a judge reversal, on the 3% trailing stop, or at the Friday close; costs through src.rules.trade_pnl; roll layer on.")
     w("   Grid: bar %s; hours after catalyst %s; urgency floor %s; stand aside %s (%d configurations). Selection: among configurations with at least %d first half trades, the highest first half ending "
       "balance, ties to the higher bar, then higher urgency, then the stricter stand aside, then the larger margin; none qualifies: %s."
       % (bot19.BARS, bot19.AFTERS, bot19.URGENCIES, bot19.STANDS, len(table), bot19.MIN_TRADES_TO_CHOOSE, bot19.DEFAULT))
