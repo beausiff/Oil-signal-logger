@@ -562,7 +562,7 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
     second = b17.race_view(rows, SPLIT, None)
     chosen, table, why = bot18.select(first)
     w("2. THE THRESHOLDS: CHOSEN ON THE FIRST HALF ONLY (2 to 16 Nov), BY A RULE WRITTEN BEFORE THE SECOND HALF WAS COMPUTED")
-    w("   Rules: Bot 17's (enter at |score| of the bar with the confidence filter, leave 2 hours after the stated catalyst or at the horizon, 3%% trailing stop, "
+    w("   Rules: Bot 17's (enter at |score| of the bar with the confidence filter, leave 2 hours after the stated catalyst or at the horizon, 3% trailing stop, "
       "Friday close, no reversal exit, costs through src.rules.trade_pnl, roll layer on) plus the contrarian rule: do not enter in the direction of a move "
       "already made when the prior 24 hour move in that direction is at least the threshold; with fade on the opposite side is entered instead.")
     w("   Candidates: bar %s, minimum confidence %s, contrarian threshold %s percent over 24h (off, 1.5, 3.0), fade off or on (fade only exists with the rule on): %d configurations."
@@ -582,7 +582,7 @@ def build_report(res: Replay, rows_in: List[dict], headlines: Dict[str, List[dic
         w("     across the %d qualifying configurations: median $%.2f, best $%.2f, worst $%.2f" % (len(vals_b), statistics.median(vals_b), max(vals_b), min(vals_b)))
     same_bar = [t for t in table if t["bar"] == chosen["bar"] and t["min_confidence"] == chosen["min_confidence"] and t["contrarian_pct"] is None]
     if same_bar:
-        w("     same bar and confidence with the contrarian rule OFF: $%.2f, %d trades" % (same_bar[0]["balance"], same_bar[0]["trades"]))
+        w("     same bar and confidence with the contrarian rule OFF: $%.2f, %d closed trades (an open position is counted at the last price)" % (same_bar[0]["balance"], same_bar[0]["trades"]))
     fade_rows = [t for t in table if t["trades"] >= bot18.MIN_TRADES_TO_CHOOSE and t["fade"]]
     skip_rows = [t for t in table if t["trades"] >= bot18.MIN_TRADES_TO_CHOOSE and t["contrarian_pct"] is not None and not t["fade"]]
     if fade_rows and skip_rows:

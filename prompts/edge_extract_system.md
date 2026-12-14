@@ -9,6 +9,7 @@ Log an item ONLY if it is a CONCRETE, DATED or SCHEDULED catalyst that is still 
 Do NOT log:
 - generic threats, warnings, ultimatums or rhetoric with no stated date or deadline ("Iran warns", "Trump threatens", "X vows to respond", "talks could happen soon", "a strike is possible"). They are not events, however loud.
 - anything that already happened or is happening now (an attack, a strike, a seizure, an explosion, a price move, a statement, an incident), however large
+- talks, negotiations or a ceasefire that merely "continue" or "are ongoing" with no day for the next round or decision, and a decision that has already been announced ("OPEC+ will maintain quotas" reported as done is not coming)
 - vague worries, price targets, analyst forecasts, or "this week" / "in the coming days" items with no day named
 - routine weekly releases (the EIA report and similar are on a separate calendar)
 - anything you cannot tie to a headline in this message

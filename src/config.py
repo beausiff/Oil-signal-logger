@@ -198,7 +198,7 @@ BOT17_STALE_HOURS = 72
 # track record and a stricter event extraction (its own prompts, its own event tab bot18_events).
 # Strictly fail soft: any failure leaves its _b18 columns blank. It never reads or changes scorer A,
 # scorer B, Bot 1's decision, Bot 17, or the OANDA mirror, and it is never mirrored to OANDA.
-BOT18_ENABLED = False
+BOT18_ENABLED = True
 BOT18_MAX_TOKENS = 3000
 BOT18_BUDGET_SECONDS = 100
 # Lean prompts (cost target under 3 cents an hour): the nearest events only, compact blocks.
