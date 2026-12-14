@@ -562,7 +562,7 @@ reading often marks a top or a bottom (Bot 6 "Opposite" leads the race). It is n
   floor and the stand aside rule were chosen on the first half of the banked month only (2 to 16 Nov) by `bot19.select()`, a rule committed before the second half was computed.
 * **Columns** (appended at the END of `signals`, after the `_b18` columns): `score_b19`, `confidence_b19`, `direction_b19`, `horizon_b19`, `driver_event_b19`,
   `expected_timing_b19`, `reasoning_b19`, `scorer_b19_version`, `b19_notes`, `tier_b19` (1 or 2), `escalate_reason_b19`, `urgency_b19`, `tier1_score_b19`,
-  `tier1_conf_b19`, `priced_b19` (the judge's "already priced"), `cost_b19` (USD for the hour), `credible_b19` (bull and bear credible as two digits).
+  `tier1_conf_b19`, `priced_b19` (the judge's "already priced"), `cost_b19` (USD for the hour), `credible_b19` (the judge's call on both sides, `B1R1` = bull and bear both credible; letters so a sheet cannot turn it into a number).
 * **Failure**: strictly fail soft (`panel19.live_fields` never raises): any failure leaves the columns blank, which means no view that hour, and nothing else changes.
   Off switch `BOT19_ENABLED` in `src/config.py`.
 * **Backtest** on the banked month: `backtest/bot19_30d_report.txt` (workflow `backtest_bot19`, the one off queue `oil-pilot`, at most 2,500 model calls and USD 40,

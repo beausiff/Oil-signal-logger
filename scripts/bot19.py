@@ -71,7 +71,7 @@ def view(row: dict, cfg: dict) -> Tuple[Optional[int], Optional[str], bool]:
         raw = to_float(row.get(SCORE))
         conf = (row.get(CONF) or "").strip() or None
         score = int(raw) if raw is not None else None
-        if score is not None and str(row.get("credible_b19", "")) == "11" and conf == "low":
+        if score is not None and str(row.get("credible_b19", "")) == "B1R1" and conf == "low":
             if cfg["stand"] == "zero":
                 score = 0
             elif cfg["stand"] == "clip1":

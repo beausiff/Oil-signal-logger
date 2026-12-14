@@ -60,7 +60,7 @@ SCHEMAS: Dict[str, List[str]] = {
         "score_b19", "confidence_b19", "direction_b19", "horizon_b19", "driver_event_b19",
         "expected_timing_b19", "reasoning_b19", "scorer_b19_version", "b19_notes",
         "tier_b19", "escalate_reason_b19", "urgency_b19", "tier1_score_b19", "tier1_conf_b19",
-        "priced_b19", "cost_b19", "credible_b19",
+        "priced_b19", "cost_b19", "credible_b19",   # credible_b19 is B<bull>R<bear> (B1R1: both sides credible), not digits a sheet would turn into a number
     ],
     TRADES: [
         "trade_id", "side", "entry_utc", "entry_price", "entry_score", "exit_utc",

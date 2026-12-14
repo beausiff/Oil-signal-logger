@@ -568,7 +568,7 @@ def columns(res: HourResult) -> dict:
         cols.update({"score_b19": j.score, "confidence_b19": j.confidence, "direction_b19": j.direction, "horizon_b19": j.horizon_hours,
                      "driver_event_b19": j.driver_event, "expected_timing_b19": j.expected_timing, "reasoning_b19": j.reasoning,
                      "tier_b19": "2", "priced_b19": j.already_priced,
-                     "credible_b19": "%d%d" % (int(j.bull_credible), int(j.bear_credible))})
+                     "credible_b19": "B%dR%d" % (int(j.bull_credible), int(j.bear_credible))})
     else:
         cols.update({"score_b19": q.score, "confidence_b19": q.confidence, "direction_b19": q.direction, "horizon_b19": q.horizon_hours,
                      "driver_event_b19": q.driver_event, "expected_timing_b19": q.expected_timing, "reasoning_b19": q.reasoning,

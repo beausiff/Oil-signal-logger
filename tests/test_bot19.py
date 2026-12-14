@@ -23,20 +23,20 @@ CFG = {"bar": 3, "after": 2.0, "urgency": 2, "stand": "zero"}
 
 
 def test_the_view_is_the_judges_on_a_panel_hour_and_the_screens_otherwise():
-    r = row(0, 80, score=-5, tier="2", urgency=3, credible="01", t1=1)
+    r = row(0, 80, score=-5, tier="2", urgency=3, credible="B0R1", t1=1)
     assert bot19.view(r, CFG) == (-5, "medium", True)
     assert bot19.view(r, dict(CFG, urgency=4)) == (1, "medium", False)       # urgency below the floor: the screen's view
     assert bot19.view(row(0, 80, score=4, tier="1"), CFG) == (4, "medium", False)
 
 
 def test_stand_aside_zero_clip_and_off_when_both_sides_are_credible_and_confidence_is_low():
-    r = row(0, 80, score=6, conf="low", tier="2", urgency=3, credible="11", t1=1)
+    r = row(0, 80, score=6, conf="low", tier="2", urgency=3, credible="B1R1", t1=1)
     assert bot19.view(r, CFG)[0] == 0
     assert bot19.view(r, dict(CFG, stand="clip1"))[0] == 1
     assert bot19.view(r, dict(CFG, stand="off"))[0] == 6
-    sure = row(0, 80, score=6, conf="medium", tier="2", urgency=3, credible="11", t1=1)
+    sure = row(0, 80, score=6, conf="medium", tier="2", urgency=3, credible="B1R1", t1=1)
     assert bot19.view(sure, CFG)[0] == 6                                         # confidence not low: no stand aside
-    one_sided = row(0, 80, score=6, conf="low", tier="2", urgency=3, credible="10", t1=1)
+    one_sided = row(0, 80, score=6, conf="low", tier="2", urgency=3, credible="B1R0", t1=1)
     assert bot19.view(one_sided, CFG)[0] == 6
 
 

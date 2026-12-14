@@ -133,7 +133,7 @@ def test_an_escalation_runs_bull_bear_then_the_judge_and_the_judges_view_is_logg
     kinds = [k for k, _ in ask.log]
     assert kinds[0] == "tier1" and sorted(kinds[1:3]) == ["bear", "bull"] and kinds[3] == "judge"
     c = res.cols
-    assert res.escalated and c["tier_b19"] == "2" and c["score_b19"] == 4 and c["tier1_score_b19"] == 3 and c["credible_b19"] == "10"
+    assert res.escalated and c["tier_b19"] == "2" and c["score_b19"] == 4 and c["tier1_score_b19"] == 3 and c["credible_b19"] == "B1R0"
     assert c["priced_b19"] == "half of it" and c["escalate_reason_b19"] == "news_break" and c["urgency_b19"] == 4
     assert "bull_in=3000" in c["b19_notes"] and "playbook=" in c["b19_notes"] and c["scorer_b19_version"] == panel19.prompt_label()
 

@@ -63,7 +63,7 @@ def run_hour(wired, monkeypatch, score=2):
 def test_a_live_run_logs_the_b19_columns_with_the_panel_view(wired, monkeypatch, b19_on):
     row = run_hour(wired, monkeypatch)
     assert row["tier_b19"] == 2 or str(row["tier_b19"]) == "2"
-    assert row["score_b19"] == -4 and row["tier1_score_b19"] == 3 and row["priced_b19"] == "half of it" and row["credible_b19"] in ("01", 1, "1")
+    assert row["score_b19"] == -4 and row["tier1_score_b19"] == 3 and row["priced_b19"] == "half of it" and row["credible_b19"] == "B0R1"
     assert row["escalate_reason_b19"] == "news_break" and row["scorer_b19_version"] == panel19.prompt_label()
     assert "cost_usd=" in row["b19_notes"] and "bull_in=3000" in row["b19_notes"] and float(row["cost_b19"]) > 0.05
     assert b19_on.kinds[0] == "tier1" and b19_on.kinds.count("debater") == 2 and b19_on.kinds[-1] == "judge"
@@ -146,7 +146,7 @@ def r19(day, hour, price, score=None, conf="high", tier="1", urgency="", month=9
 
 def race19(n_before=6, n_after=6):
     rows = [r19(14, 8 + i, 100.0 + i * 0.1) for i in range(n_before)]
-    rows += [r19(15, 8 + i, 101.0 + i * 0.1, score=(5 if i == 1 else 1), tier="2", urgency=3, credible_b19="10") for i in range(n_after)]
+    rows += [r19(15, 8 + i, 101.0 + i * 0.1, score=(5 if i == 1 else 1), tier="2", urgency=3, credible_b19="B1R0") for i in range(n_after)]
     return rows
 
 

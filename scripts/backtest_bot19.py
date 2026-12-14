@@ -595,11 +595,11 @@ def build_report(res: Replay, rows_in: List[dict], cache: CallCache, calls_used:
         lowc = sum(1 for r in esc if r["confidence_b19"] == "low")
         w("   entries need medium or high confidence: the judge gave low confidence on %d of %d panels, so a panel view could open a trade on at most %d of them (and at the bar, fewer). "
           "Standing aside is the judge's usual answer here, as the prompt asks." % (lowc, len(esc), len(esc) - lowc))
-        both = [r for r in esc if r.get("credible_b19") == "11"]
+        both = [r for r in esc if r.get("credible_b19") == "B1R1"]
         w("   the judge called both sides credible on %d of %d judged hours; of those, confidence low on %d (the stand aside rule bites there: zero under 'zero', clipped to +/-1 under 'clip1')"
           % (len(both), len(esc), sum(1 for r in both if r["confidence_b19"] == "low")))
         w("   stand aside, by what the judge said: bull credible only %d, bear credible only %d, neither %d" % (
-            sum(1 for r in esc if r.get("credible_b19") == "10"), sum(1 for r in esc if r.get("credible_b19") == "01"), sum(1 for r in esc if r.get("credible_b19") == "00")))
+            sum(1 for r in esc if r.get("credible_b19") == "B1R0"), sum(1 for r in esc if r.get("credible_b19") == "B0R1"), sum(1 for r in esc if r.get("credible_b19") == "B0R0")))
     chosen_floor = bot19.CHOSEN["urgency"]
     n_floor = sum(1 for r in asked if (outcomes.to_float(r.get("urgency_b19")) or 0) >= chosen_floor)
     w("   live escalation floor (the chosen urgency %d): panels at or above it in this month: %d, about %.2f a day; each costs about $%.3f, so about $%.2f a day on top of tier 1 at about $%.2f a day. "
