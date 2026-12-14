@@ -657,20 +657,25 @@ def test_ensure_columns_appends_only_the_missing_header_cells_and_grows_the_grid
     ws = FakeWorksheet(old, cols=25)
     client, _ = make_client(ws)
     changes = client.ensure_columns(SIGNALS)
-    assert ws.resized == len(SCHEMAS[SIGNALS]) == 51
-    assert ws.updates == [("Z1:AY1", [["context_version", "vol20_pct", "ma200", "event_flags",
+    assert ws.resized == len(SCHEMAS[SIGNALS]) == 68
+    assert ws.updates == [("Z1:BP1", [["context_version", "vol20_pct", "ma200", "event_flags",
                                        "score_b2", "confidence_b2", "reasoning_b2", "scorer_b2_version",
                                        "score_b17", "confidence_b17", "direction_b17", "horizon_b17",
                                        "driver_event_b17", "expected_timing_b17", "reasoning_b17",
                                        "scorer_b17_version", "b17_notes",
                                        "score_b18", "confidence_b18", "direction_b18", "horizon_b18",
                                        "driver_event_b18", "expected_timing_b18", "reasoning_b18",
-                                       "scorer_b18_version", "b18_notes"]])]
+                                       "scorer_b18_version", "b18_notes",
+                                       "score_b19", "confidence_b19", "direction_b19", "horizon_b19",
+                                       "driver_event_b19", "expected_timing_b19", "reasoning_b19",
+                                       "scorer_b19_version", "b19_notes", "tier_b19", "escalate_reason_b19",
+                                       "urgency_b19", "tier1_score_b19", "tier1_conf_b19", "priced_b19",
+                                       "cost_b19", "credible_b19"]])]
     assert changes and "context_version" in changes[0]
 
 
 def test_ensure_columns_is_a_no_op_on_a_current_or_foreign_header():
-    current = FakeWorksheet(SCHEMAS[SIGNALS], cols=51)
+    current = FakeWorksheet(SCHEMAS[SIGNALS], cols=68)
     client, _ = make_client(current)
     assert client.ensure_columns(SIGNALS) == []
     assert current.updates == []
