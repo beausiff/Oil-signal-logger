@@ -634,8 +634,9 @@ def build_report(res: Replay, rows_in: List[dict], cache: CallCache, calls_used:
         up2, dn2 = sum(1 for v in t1v if v >= 2), sum(1 for v in t1v if v <= -2)
         w("   long skew: tier 1 has %d hours at +2 or more and %d at -2 or less over a month in which Brent fell about 17%%. %s"
           % (up2, dn2, "The screen leans long in a falling market, the same skew scorer A, scorer B and Bot 17 showed on these headlines; its prompt is written to be symmetric, "
-             "so this is not shown to be a prompt bias, but it is not shown to be absent. The judge, which is told to look at what is already priced, leans much less "
-             "(%d up and %d down at +/-2 or beyond)." % (sum(1 for v in jv if v >= 2), sum(1 for v in jv if v <= -2)) if up2 > 4 * max(1, dn2) else "No strong skew."))
+             "so this is not shown to be a prompt bias, but it is not shown to be absent. The judge's views lean the same way, only smaller: "
+             "on its %d judged hours %d are at +2 or more and %d at -2 or less, and none reaches +4 (its confidence is almost always low)."
+             % (len(jv), sum(1 for v in jv if v >= 2), sum(1 for v in jv if v <= -2)) if up2 > 4 * max(1, dn2) else "No strong skew."))
     w("")
 
     # ---------------------------------------------------------------- selection
