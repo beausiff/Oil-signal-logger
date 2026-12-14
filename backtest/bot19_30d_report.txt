@@ -2,9 +2,9 @@ BOT 19 PANEL ON THE BANKED MONTH
 ====================================================================================================
 
 WHAT THIS IS
-A rebuild of what Bot 19 would have viewed and done, hour by hour, over 24 of the 712 hours of the feed B backtest (2026-11-02T02:05 to 2026-11-03T01:05 UTC) (PARTIAL). It runs the live code (src/panel19.run_hour): a cheap screen every hour (tier 1, model claude-sonnet-5 effort low, the same as the other scorers) and, when the screen escalates, a panel (tier 2, model claude-opus-5-5: a bull and a bear argue, a judge decides) with three precedent episodes from data/playbook.md and the desk's own graded calls. Inputs are the banked NewsAPI.ai headlines (zero new NewsAPI.ai requests), saved prices (roll layer applied), Bot 17's event log rebuilt from its cached extraction answers, the weekly USNI pages published before each hour, and the banked prediction market, OVX and self grading history, each limited to what was known at the hour. It is not a record of anything that happened.
+A rebuild of what Bot 19 would have viewed and done, hour by hour, over 358 of the 712 hours of the feed B backtest (2026-11-02T02:05 to 2026-11-16T23:05 UTC) (PARTIAL). It runs the live code (src/panel19.run_hour): a cheap screen every hour (tier 1, model claude-sonnet-5 effort low, the same as the other scorers) and, when the screen escalates, a panel (tier 2, model claude-opus-5-5: a bull and a bear argue, a judge decides) with three precedent episodes from data/playbook.md and the desk's own graded calls. Inputs are the banked NewsAPI.ai headlines (zero new NewsAPI.ai requests), saved prices (roll layer applied), Bot 17's event log rebuilt from its cached extraction answers, the weekly USNI pages published before each hour, and the banked prediction market, OVX and self grading history, each limited to what was known at the hour. It is not a record of anything that happened.
 ONE MONTH, AND FEW TRADES, IS FAR TOO LITTLE TO PROVE ANYTHING. Nothing below is evidence that Bot 19 works or does not work. A balance difference of a few dollars from three to ten trades is noise; the circular shift tests and the escalated hour comparison below are the more honest readings, and they are small samples too.
-THE RUN STOPPED: no cached answer for 2026-11-03T02:05:00+00:00 tier1 and scoring is off.
+THE RUN STOPPED: no cached answer for 2026-11-17T00:05:00+00:00 tier1 and scoring is off.
 LIMITS OF THIS BACKTEST, stated plainly:
   1. The screen saw an open position block, made with a fixed configuration (bar 3, exit 2h after the catalyst, urgency 2, stand aside zero) chosen before any answer was seen. The selection below tries other configurations on the SAME answers; their positions would have shown the screen different position blocks and could have changed its escalations. Not controlled.
   2. Bot 17's event log here is Bot 17's own backtest log (the stale event rule off); live reads Bot 17's live log (open events stale after 72 hours, nearest 10 shown).
@@ -13,69 +13,78 @@ LIMITS OF THIS BACKTEST, stated plainly:
   5. Escalations are capped at 6 a day and USD 1.50 of tier 2 a day, as live. The urgency floor 2 was the loosest tried; higher floors are subsets chosen after the fact (a higher floor under the daily cap could in principle have admitted a later hour the loose run had already used up its cap on).
 
 COST AND CAPS
-model calls (from the counter file): 39 of 2500; usage cost from the logged tokens: $0.90 of $40.00; new NewsAPI.ai requests: 0
+model calls (from the counter file): 499 of 2500; usage cost from the logged tokens: $10.43 of $40.00; new NewsAPI.ai requests: 0
 this prompt version, by kind (answers ok / asked, total cost, mean cost per answer):
-  tier1        24 ok of   24  $  0.319  mean $0.0133  mean tokens in 4809 out 318  cache read tokens 37421
-  bull          5 ok of    5  $  0.181  mean $0.0363  mean tokens in 5413 out 682  cache read tokens 3460
-  bear          5 ok of    5  $  0.179  mean $0.0358  mean tokens in 5414 out 655  cache read tokens 3460
-  judge         5 ok of    5  $  0.222  mean $0.0443  mean tokens in 7874 out 572  cache read tokens 4808
-tier 1 mean cost per hour $0.0133; per escalation (bull + bear + judge) $0.116 over 5 panels
-per day over the replayed days (2): tier 1 $0.159, tier 2 $0.291 (live cap $1.50 a day), extraction for hours Bot 17's backtest never reached $0.000 (live: Bot 17 already pays for its own log; Bot 19 reads it)
+  tier1       358 ok of  358  $  4.902  mean $0.0137  mean tokens in 5136 out 308  cache read tokens 579212
+  bull         47 ok of   47  $  1.654  mean $0.0352  mean tokens in 5271 out 683  cache read tokens 38060
+  bear         47 ok of   47  $  1.638  mean $0.0348  mean tokens in 5272 out 666  cache read tokens 38060
+  judge        47 ok of   47  $  2.234  mean $0.0475  mean tokens in 8112 out 723  cache read tokens 52888
+tier 1 mean cost per hour $0.0137; per escalation (bull + bear + judge) $0.118 over 47 panels
+per day over the replayed days (15): tier 1 $0.327, tier 2 $0.368 (live cap $1.50 a day), extraction for hours Bot 17's backtest never reached $0.000 (live: Bot 17 already pays for its own log; Bot 19 reads it)
 
 1. ESCALATIONS
-   hours with a tier 1 view: 24 of 24; the screen flagged 5 hours (reason named); the panel was called on 5; a judge decision came back on 5
-   panels by reason: odds_or_price_move 3, news_break 2
-   panels by tier 1 urgency: 2: 1, 3: 4
-   panels per day: max 5, mean 5.00 over 1 days with at least one; days at the cap of 6: 0
-   flagged hours that tier 1 had to decide alone because of a cap: 0; because a debater or the judge failed or the time budget ran out: 0; flagged but not allowed (reason or urgency): 0
-   on the 5 judged hours: judge score mean -0.20 (sd 0.40), tier 1 score on the same hours mean -1.80; judge moved the score by at least 2 points from tier 1 on 3 of them; judge confidence low 5, medium 0, high 0
-   the judge called both sides credible on 0 of 5 judged hours; of those, confidence low on 0 (the stand aside rule bites there: zero under 'zero', clipped to +/-1 under 'clip1')
-   stand aside, by what the judge said: bull credible only 0, bear credible only 1, neither 4
+   hours with a tier 1 view: 358 of 358; the screen flagged 62 hours (reason named); the panel was called on 47; a judge decision came back on 47
+   panels by reason: news_break 34, odds_or_price_move 7, catalyst_24h 3, open_position 3
+   panels by tier 1 urgency: 2: 5, 3: 36, 4: 6
+   panels per day: max 6, mean 3.92 over 12 days with at least one; days at the cap of 6: 3
+   flagged hours that tier 1 had to decide alone because of a cap: 15; because a debater or the judge failed or the time budget ran out: 0; flagged but not allowed (reason or urgency): 0
+   on the 47 judged hours: judge score mean +0.81 (sd 1.16), tier 1 score on the same hours mean +1.91; judge moved the score by at least 2 points from tier 1 on 19 of them; judge confidence low 42, medium 5, high 0
+   the judge called both sides credible on 9 of 47 judged hours; of those, confidence low on 9 (the stand aside rule bites there: zero under 'zero', clipped to +/-1 under 'clip1')
+   stand aside, by what the judge said: bull credible only 19, bear credible only 3, neither 16
 
 2. SCORE DISTRIBUTIONS (tier 1 against tier 2, -10 to +10)
-   tier 1, every hour with a view (24 hours): mean -1.04 sd 0.61 min -2 max +0
-   counts: -2:5  -1:15  +0:4
-   tier 1 at or beyond +/-2:   5 hours (0 up, 5 down)
-   tier 1 at or beyond +/-3:   0 hours (0 up, 0 down)
-   tier 1 at or beyond +/-4:   0 hours (0 up, 0 down)
-   tier 1 at or beyond +/-5:   0 hours (0 up, 0 down)
-   tier 2 (the judge), judged hours only (5): mean -0.20 sd 0.40 min -1 max +0
-   counts: -1:1  +0:4
-   judge at or beyond +/-2:   0 hours (0 up, 0 down)
-   judge at or beyond +/-3:   0 hours (0 up, 0 down)
+   tier 1, every hour with a view (358 hours): mean +0.66 sd 1.37 min -2 max +6
+   counts: -2:6  -1:78  +0:72  +1:125  +2:49  +3:14  +4:9  +5:4  +6:1
+   tier 1 at or beyond +/-2:  83 hours (77 up, 6 down)
+   tier 1 at or beyond +/-3:  28 hours (28 up, 0 down)
+   tier 1 at or beyond +/-4:  14 hours (14 up, 0 down)
+   tier 1 at or beyond +/-5:   5 hours (5 up, 0 down)
+   tier 2 (the judge), judged hours only (47): mean +0.81 sd 1.16 min -2 max +3
+   counts: -2:1  -1:4  +0:14  +1:17  +2:6  +3:5
+   judge at or beyond +/-2:  12 hours (11 up, 1 down)
+   judge at or beyond +/-3:   5 hours (5 up, 0 down)
    judge at or beyond +/-4:   0 hours (0 up, 0 down)
    judge at or beyond +/-5:   0 hours (0 up, 0 down)
-   tier 1 on the same judged hours: mean -1.80, counts -2:4  -1:1
-   symmetry: at +/-4 or beyond the judge has 0 up and 0 down; tier 1 over every hour has 0 up and 0 down. Brent fell from about 111 to about 92 over the month, so a long bias would show as almost all positive. Scorer A on these hours at +/-4 or beyond: 0 up, 0 down.
+   tier 1 on the same judged hours: mean +1.91, counts -2:4  -1:1  +0:1  +1:5  +2:20  +3:11  +4:4  +5:1
+   symmetry: at +/-4 or beyond the judge has 0 up and 0 down; tier 1 over every hour has 14 up and 0 down. Brent fell from about 111 to about 92 over the month, so a long bias would show as almost all positive. Scorer A on these hours at +/-4 or beyond: 19 up, 0 down.
 
 3. THE RULES AND THE CHOICE (made on the FIRST half only, 2 to 16 Nov, by bot19.select(), a rule written and committed before the second half was computed)
    Rules: see scripts/bot19.py. Enter at |view| >= bar with medium or high confidence (src.rules.decide); the view is the judge's score on hours the panel was called with tier 1 urgency at or above the urgency floor, else the screen's; stand aside when the judge calls both sides credible and its own confidence is low; leave at the catalyst time plus N hours or the view's horizon (never beyond 72h), on a judge reversal, on the 3%% trailing stop, or at the Friday close; costs through src.rules.trade_pnl; roll layer on.
    Grid: bar (2, 3, 4, 5); hours after catalyst (0.0, 2.0, 4.0); urgency floor (2, 3, 4); stand aside ('zero', 'clip1', 'off') (108 configurations). Selection: among configurations with at least 3 first half trades, the highest first half ending balance, ties to the higher bar, then higher urgency, then the stricter stand aside, then the larger margin; none qualifies: {'bar': 3, 'after': 2.0, 'urgency': 3, 'stand': 'zero'}.
-   configurations with enough first half trades: 0 of 108. The best ten of those by first half balance:
-   Chosen: bar 3, exit 2 hours after the catalyst, urgency floor 3, stand aside 'zero' (no configuration had 3 or more first half trades, so the default is used).
-   Registered in scripts/bot19.py CHOSEN: {'bar': 3, 'after': 2.0, 'urgency': 3, 'stand': 'zero'} -> AGREES with select()
+   configurations with enough first half trades: 9 of 108. The best ten of those by first half balance:
+     bar 2 after 2h urgency>=4 stand zero : $105.78, 3 trades, 2 winners
+     bar 2 after 2h urgency>=4 stand clip1: $105.78, 3 trades, 2 winners
+     bar 2 after 2h urgency>=4 stand off  : $105.78, 3 trades, 2 winners
+     bar 2 after 0h urgency>=4 stand zero : $105.06, 3 trades, 2 winners
+     bar 2 after 0h urgency>=4 stand clip1: $105.06, 3 trades, 2 winners
+     bar 2 after 0h urgency>=4 stand off  : $105.06, 3 trades, 2 winners
+     bar 2 after 4h urgency>=4 stand zero : $104.63, 3 trades, 2 winners
+     bar 2 after 4h urgency>=4 stand clip1: $104.63, 3 trades, 2 winners
+     bar 2 after 4h urgency>=4 stand off  : $104.63, 3 trades, 2 winners
+   Chosen: bar 2, exit 2 hours after the catalyst, urgency floor 4, stand aside 'zero' (the highest first half ending balance among the 9 of 108 configurations with 3 or more trades).
+   Registered in scripts/bot19.py CHOSEN: {'bar': 3, 'after': 2.0, 'urgency': 3, 'stand': 'zero'} -> DOES NOT AGREE with select() (CHOSEN has not been updated yet)
    Caution: 108 configurations were compared on a few trades, so the best of them is likely to look better in sample than it is. Treat the first half result as optimistic by construction.
 
 4. IN SAMPLE AND OUT OF SAMPLE (second half 17 Nov to 1 Dec: started flat, never used for any choice)
-   FIRST HALF (in sample): 2026-11-02T02:05 to 2026-11-03T01:05, 24 hours
+   FIRST HALF (in sample): 2026-11-02T02:05 to 2026-11-16T23:05, 358 hours
                                             $100 is now  trades winners
-   Bot 19 Panel (chosen)                       100.00       0       0
-     same rows, screen only (no panel views)    100.00       0       0
-   Bot 1 rules on scorer B (live)              100.00       0       0
-   Bot 6 Opposite on scorer B                  100.00       0       0
-   Bot 17 Anticipation (bar 2)                 104.93       0       0
-   Bot 18 Edge (as registered)                 100.00       0       0
-   Buy and hold (roll adjusted)                 93.90       -       -
+   Bot 19 Panel (chosen)                       105.78       3       2
+     same rows, screen only (no panel views)    105.78       3       2
+   Bot 1 rules on scorer B (live)              100.68       1       1
+   Bot 6 Opposite on scorer B                   99.16       1       0
+   Bot 17 Anticipation (bar 2)                 102.88      11       5
+   Bot 18 Edge (as registered)                 111.21       8       5
+   Buy and hold (roll adjusted)                 82.47       -       -
 
-   WHOLE REPLAYED MONTH (for the record, one run from $100): 2026-11-02T02:05 to 2026-11-03T01:05, 24 hours
+   WHOLE REPLAYED MONTH (for the record, one run from $100): 2026-11-02T02:05 to 2026-11-16T23:05, 358 hours
                                             $100 is now  trades winners
-   Bot 19 Panel (chosen)                       100.00       0       0
-     same rows, screen only (no panel views)    100.00       0       0
-   Bot 1 rules on scorer B (live)              100.00       0       0
-   Bot 6 Opposite on scorer B                  100.00       0       0
-   Bot 17 Anticipation (bar 2)                 104.93       0       0
-   Bot 18 Edge (as registered)                 100.00       0       0
-   Buy and hold (roll adjusted)                 93.90       -       -
+   Bot 19 Panel (chosen)                       105.78       3       2
+     same rows, screen only (no panel views)    105.78       3       2
+   Bot 1 rules on scorer B (live)              100.68       1       1
+   Bot 6 Opposite on scorer B                   99.16       1       0
+   Bot 17 Anticipation (bar 2)                 102.88      11       5
+   Bot 18 Edge (as registered)                 111.21       8       5
+   Buy and hold (roll adjusted)                 82.47       -       -
 
    Every configuration on the second half, for transparency only (NOT used to choose anything): best five and the registered one:
      bar 2 after 0h urgency>=2 stand zero : $100.00, 0 trades
@@ -86,28 +95,39 @@ per day over the replayed days (2): tier 1 $0.159, tier 2 $0.291 (live cap $1.50
      median over the 108 configurations: $100.00; share of configurations ending above $100: 0%
 
 5. EVERY TRADE AT THE CHOSEN CONFIGURATION (whole replayed month, one run from $100), with the driver and the judge's 'already priced' note
-   no trades
+   2026-11-02T13:05 SHORT in 110.05 (score -2, tier 2) out 107.01 (2026-11-03T09:05, stop) +2.70% after costs, held 20.0h  [first half]
+      driver: Iran's conditional two-day Hormuz reopening offer and the Doha draft deal; US response pending around midterms | stated time: none | horizon 24h
+      already priced (judge): Headlines report Brent already fell 3-4% on the Doha draft and Iran's conditional Hormuz offer. The flat feed at 110.05 is stale, so the true level is unverified, but the easing news is largely in.
+      reasoning: The 3-4% drop has already absorbed the diplomacy news. Prediction markets have not confirmed it: ceasefire and Hormuz odds are roughly flat over 4h. The offer is conditional and the rhetoric remains hostile, so a snapback is possible, but nothing new is timed 
+   2026-11-12T09:05 LONG  in 92.89 (score 3, tier 2) out 96.84 (2026-11-13T14:05, catalyst) +4.18% after costs, held 29.0h  [first half]
+      driver: Possible Friday US-Iran deal signing in Switzerland against an unconfirmed IRGC claim of tanker explosions in Hormuz | stated time: 2026-11-13T12:00:00+00:00 | horizon 24h
+      already priced (judge): Brent rose 1.8% off the 91.24 low over 4h on geopolitical risk, then gave back 0.4% as the IRGC tanker claims spread. Deal and Hormuz odds are flat, so the tanker news is largely absorbed or discounted.
+      reasoning: The tanker claim rests on the IRGC alone, and Brent faded after it. A similar IRGC tanker claim on 8 Nov was followed by a 3% drop. The desk's recent calls have run about 4 points too bullish. The Friday deal signing (p=0.40) leans down, while the Sunday cabin
+   2026-11-15T23:05 LONG  in 96.29 (score 4, tier 1) out 95.30 (2026-11-16T02:05, catalyst) -1.13% after costs, held 3.0h  [first half]
+      driver: New tanker mine strike near Hormuz plus Houthi control of Red Sea strait, Israeli cabinet meeting on Iran strike | stated time: 2026-11-15T23:59:00+00:00 | horizon 24h
+      already priced (judge): n/a (screen only)
+      reasoning: Fresh Hormuz mine incident and Houthi strait takeover add real supply risk; price flat despite escalation, so risk not yet priced; cabinet decision pending.
 
 6. DOES THE SCORE PREDICT THE NEXT MOVE? (market open rows with a fresh quote; circular shift test as in the live analysis)
-  Tier 1    next 1h  move: n=12, too few to test
-  Tier 1    next 4h  move: n=9, too few to test
-  Tier 1    next 24h move: n=14, too few to test
-  Final     next 1h  move: n=12, too few to test
-  Final     next 4h  move: n=9, too few to test
-  Final     next 24h move: n=14, too few to test
+  Tier 1    next 1h  move: n=230  r=+0.039  circular shift p=0.566  indistinguishable from chance
+  Tier 1    next 4h  move: n=221  r=+0.107  circular shift p=0.359  indistinguishable from chance
+  Tier 1    next 24h move: n=196  r=-0.007  circular shift p=0.987  indistinguishable from chance
+  Final     next 1h  move: n=230  r=+0.038  circular shift p=0.650  indistinguishable from chance
+  Final     next 4h  move: n=221  r=+0.104  circular shift p=0.518  indistinguishable from chance
+  Final     next 24h move: n=196  r=-0.045  circular shift p=0.868  indistinguishable from chance
    Escalated hours only (judged hours):
-  Judge     next 1h  move: n=1, too few to test
-  Judge     next 4h  move: n=1, too few to test
-  Judge     next 24h move: n=1, too few to test
-  Tier1 same next 1h  move: n=1, too few to test
-  Tier1 same next 4h  move: n=1, too few to test
-  Tier1 same next 24h move: n=1, too few to test
+  Judge     next 1h  move: n=22, too few to test
+  Judge     next 4h  move: n=22, too few to test
+  Judge     next 24h move: n=20, too few to test
+  Tier1 same next 1h  move: n=22, too few to test
+  Tier1 same next 4h  move: n=22, too few to test
+  Tier1 same next 24h move: n=20, too few to test
    Direction hits and mean move captured (sign of the score times the next 24h move, calls of 1 or more) on the judged hours:
-     judge                      calls   0, right   0 (0%), mean move captured +0.00%
-     tier 1 on the same hours   calls   1, right   1 (100%), mean move captured +2.75%
-     tier 1                     calls  10, right   9 (90%), mean move captured +2.84%  (every hour)
-     scorer A                   calls  12, right   7 (58%), mean move captured +0.78%  (every hour)
-   Bot 19 after +3 or more: n=0 mean next 24h move n/a; after -3 or less: n=0 mean n/a
+     judge                      calls  15, right   4 (27%), mean move captured -0.73%
+     tier 1 on the same hours   calls  19, right   8 (42%), mean move captured -0.48%
+     tier 1                     calls 140, right  63 (45%), mean move captured -0.17%  (every hour)
+     scorer A                   calls 175, right  81 (46%), mean move captured -0.19%  (every hour)
+   Bot 19 after +3 or more: n=1 mean next 24h move -4.67%; after -3 or less: n=0 mean n/a
    Several tests are run here; a lone p below 0.05 would not be a finding.
 
 7. ABLATION: THE SECOND HALF WITHOUT THE PANEL (tier 1 alone)
@@ -116,7 +136,7 @@ per day over the replayed days (2): tier 1 $0.159, tier 2 $0.291 (live cap $1.50
    (c) judged hours of the second half, next 24h direction: judge right 0 of 0 (mean captured +0.00%); tier 1 on the same hours right 0 of 0 (mean captured +0.00%)
 
 8. NO LOOKAHEAD CHECK
-   hours checked: 24
+   hours checked: 358
    hours whose newest prediction market point was logged after the hour: 0
    hours whose OVX value was dated or known after the hour: 0
    hours whose self grading track record used a grade completed after the hour: 0
