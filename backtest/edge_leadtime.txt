@@ -1,5 +1,5 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-14T04:07:22+00:00
-fast items logged: 314 (with a publish time: 314); main and feed B headlines compared: 20691
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-14T05:07:31+00:00
+fast items logged: 314 (with a publish time: 314); main and feed B headlines compared: 20733
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
@@ -7,15 +7,14 @@ Most fast items are about things the mainstream feed never covers, so a low matc
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                     71 |           11     55.1   -32.7   820.7      54.5% |            17       47      70.6%
 jpost_front                114 |            7     18.4     7.8   388.4      71.4% |             9      9.2      66.7%
-mehr_en                     63 |           17     95.3    -1.8   335.5      70.6% |            10    368.6        90%
+mehr_en                     63 |           17     95.3    -1.8   335.5      70.6% |            11    223.5      90.9%
 trump_truth_archive         53 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           6 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings         7 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 36 of 314, median lead 95.3 min, fast source first in 66.7%; feed B matched 37 of 314, median lead 63.1 min, first in 75.7%
+ALL SOURCES: main feed matched 36 of 314, median lead 95.3 min, fast source first in 66.7%; feed B matched 38 of 314, median lead 63.1 min, first in 76.3%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-13T03:57 main=83.5 feedB=None | Yemen launches five strikes on Saudi targets || Yemen Says Five Operations Hit Saudi Targets, Reports Fires,
   irna_en              2026-12-13T05:43 main=None feedB=300.6 | Iran FM visits Libya after 17 years as part of African tour || Iran FM Visits Libya as Part of African Tour - Al-Manar TV L
   jpost_front          2026-12-13T08:42 main=7.8 feedB=4.4 | Iran says three tankers hit naval mines in Strait of Hormuz || Iran says 3 oil tankers caught fire after hitting naval mine
   mehr_en              2026-12-13T09:03 main=-13.3 feedB=-16.8 | 3 violating tankers burned in Hormuz after hitting naval mine || Iran says 3 oil tankers caught fire after hitting naval mine
@@ -30,3 +29,4 @@ Examples (newest 15 matched):
   irna_en              2026-12-13T19:17 main=55.1 feedB=51.3 | IRGC says it shoots down 21st US MQ-1 drone south of Qeshm Island || Iran says it shot down US military drone south of Qeshm Isla
   irna_en              2026-12-13T19:33 main=None feedB=63.1 | Iran bans entry of Azerbaijani nationals linked to anti-Iran activitie || Iran bans entry of several Azerbaijani citizens
   jpost_front          2026-12-14T01:01 main=-4.8 feedB=None | Trump says choice on Iran strikes is up to Israel, sees hope for Abrah || Trump: Resuming strikes on Iran up to Israel
+  mehr_en              2026-12-14T03:33 main=None feedB=25.1 | IRGC pounds US drone guidance center in Kuwait || Iran's IRGC claims to have targeted US drone communication c
