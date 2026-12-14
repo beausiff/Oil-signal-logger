@@ -1,10 +1,10 @@
 {
  "benchmark": {
-  "balance_now": 96.7985,
+  "balance_now": 97.2428,
   "first_price": 87.77,
-  "last_price": 84.96,
-  "pct": -3.2015,
-  "usd": -2.81
+  "last_price": 85.35,
+  "pct": -2.7572,
+  "usd": -2.42
  },
  "bots": [
   {
@@ -106,11 +106,11 @@
  ],
  "cohort2": {
   "benchmark": {
-   "balance_now": 96.4687,
+   "balance_now": 96.9115,
    "first_price": 88.07,
-   "last_price": 84.96,
-   "pct": -3.5313,
-   "usd": -3.11
+   "last_price": 85.35,
+   "pct": -3.0885,
+   "usd": -2.72
   },
   "bots": [
    {
@@ -299,7 +299,7 @@
    },
    {
     "balance": 102.1159,
-    "balance_now": 101.4514,
+    "balance_now": 100.9801,
     "blocked_entries": {},
     "cohort": 2,
     "key": "trend_only",
@@ -312,7 +312,7 @@
      "entry_price": 84.51,
      "entry_utc": "2026-12-13T23:05:37.938660+00:00",
      "side": "short",
-     "unrealised_usd": -0.55
+     "unrealised_usd": -0.94
     },
     "scorer": "A",
     "state": "running",
@@ -345,18 +345,18 @@
    "winners": 0,
    "worst_usd": -2.9334
   },
-  "rows": 441,
+  "rows": 442,
   "start_utc": "2026-11-25T14:05:36.903684+00:00",
   "started": true,
   "state": "running"
  },
  "cohort3": {
   "benchmark": {
-   "balance_now": 100.0943,
+   "balance_now": 100.5537,
    "first_price": 84.88,
-   "last_price": 84.96,
-   "pct": 0.0943,
-   "usd": 0.08
+   "last_price": 85.35,
+   "pct": 0.5537,
+   "usd": 0.47
   },
   "bot": {
    "balance": 100.0,
@@ -393,13 +393,13 @@
    "worst_usd": 0
   },
   "note": "Bot 17 starts late, at its first logged forecast, so it is compared only with Bot 1 and buy and hold over the same hours. It is not part of the race result. A few weeks of rows cannot show whether it works.",
-  "rows": 62,
+  "rows": 63,
   "start_utc": "2026-12-11T11:05:35.330232+00:00",
   "started": true,
   "state": "running"
  },
- "generated_utc": "2026-12-14T00:05:35.830755+00:00",
- "race_rows": 516,
+ "generated_utc": "2026-12-14T01:05:35.493658+00:00",
+ "race_rows": 517,
  "race_start": "2026-11-22T10:17:37.658952+00:00",
  "scorer_b_switch_utc": "2026-12-02T15:05:38.107302+00:00",
  "started": true
