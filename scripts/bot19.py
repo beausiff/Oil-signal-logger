@@ -47,7 +47,10 @@ MIN_TRADES_TO_CHOOSE = 3
 DEFAULT = {"bar": 3, "after": 2.0, "urgency": 3, "stand": "zero"}
 # What the live leaderboard and the live escalation threshold use. Copied from select() on the first half after the
 # backtest; the report says whether select() still returns exactly this.
-CHOSEN = dict(DEFAULT)
+# select() on the first half (2 to 16 Nov, 358 hours of model answers, backtest/bot19_30d_report.txt of run 49378492541) returned
+# bar 2, 2 hours after the catalyst, urgency floor 4, stand aside "zero" (3 trades, $105.78). Copied here by hand, and committed
+# BEFORE any second half model answer was computed.
+CHOSEN = {"bar": 2, "after": 2.0, "urgency": 4, "stand": "zero"}
 STAND_RANK = {"zero": 2, "clip1": 1, "off": 0}
 
 
