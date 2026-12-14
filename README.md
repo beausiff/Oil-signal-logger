@@ -529,3 +529,41 @@ part of the race (not in `BOTS`, `NEW_BOTS`, `ALL_BOTS` or `SCORER_B_BOTS`), nev
   Off switch `BOT18_ENABLED` in `src/config.py`.
 * **Backtest** on the banked month: `backtest/bot18_30d_report.txt` (workflow `backtest_bot18`, one off queue `oil-pilot`, at most 2,000 model calls and
   USD 40, zero NewsAPI.ai requests). One month cannot prove an edge.
+
+
+## Bot 19: Panel (cohort 5, paper only, starts late)
+
+Bot 19 is a two stage desk built on the owner's observation that the news scorers read the news after traders have acted, so a strong
+reading often marks a top or a bottom (Bot 6 "Opposite" leads the race). It is not part of the race (not in `BOTS`, `NEW_BOTS`, `ALL_BOTS` or
+`SCORER_B_BOTS`), never ranks against Bots 1 to 16, and is never mirrored to OANDA.
+
+* **Tier 1, every hour** (`src/panel19.py`, `prompts/panel_tier1_system.md`): the same model and effort as the existing scorers
+  (`claude-sonnet-5`, effort low) reads the Bot 17 style inputs (new headlines, Bot 17's event log read only from its `bot17_events` tab, a seven day
+  trend, carrier positions, the price path) and the Bot 18 leading indicators (prediction market odds and their moves, OVX, the room to run measure,
+  the self grading record, fresh fast feed items), plus its open paper position and its own last views. It gives a quick view and an escalate flag
+  with a reason (a likely catalyst within 24 hours, a big move in the odds or in Brent, a sharp news break, or an open position that needs a
+  decision) and an urgency from 1 to 5. Most hours do not escalate.
+* **Tier 2, only on escalation** (`prompts/panel_debater_system.md`, `prompts/panel_judge_system.md`): `claude-opus-5-5` (the strongest suitable model;
+  no Fable model). A Bull and a Bear (the same debater prompt, the side named at the end of the message, effort low, run side by side) each argue the
+  next 24 hours citing the dossier; a Judge (effort medium) reads both, three precedent episodes, the scorers' track record and the desk's own graded
+  calls, and decides score, confidence, horizon, driver event and what is already priced. If both sides are credible and the judge's confidence is low
+  the trading rule stands aside (score 0). Static system prompts carry a cache breakpoint. At most 6 panels a UTC day and USD 1.50 a day of tier 2; over
+  either, tier 1 decides alone and says so in `b19_notes`. Each call has its own timeout and the whole step has a 150 second budget; Bot 19 is skipped
+  when the hourly run is already 5 minutes old.
+* **Playbook** (`data/playbook.md`, `src/playbook.py`): past oil market episodes with what Brent did over 1 to 5 days and the lesson (Abqaiq 2019, the 2019 tanker
+  attacks, Soleimani 2020, the 2022 invasion, OPEC+ cuts, April and October 2024, June 2025, war powers votes and others; sizes are approximate and marked so)
+  plus episodes from the bot's own log (`python -m scripts.playbook_build --write`: runs of strong calls with the roll adjusted move that followed, such as the
+  7 December top and the 11 December bottom). The judge gets the 3 best matches by keyword (no model call); an own log episode is only shown once its 72 hour outcome
+  was complete. Refresh the generated block with the script now and then.
+* **Own record** (`panel19.own_record`): the desk's last 10 graded calls (24 hours later), hits, typical error and up to three lessons computed from them (never
+  written by hand), point in time.
+* **Trading rules** (`scripts/bot19.py`): enter at |view| >= bar with medium or high confidence; leave at the catalyst time plus N hours or the view's horizon (never
+  beyond 72 hours); a judge reversal, the 3% trailing stop and the Friday close; costs through `rules.trade_pnl`; the contract roll layer. The bar, N, the escalation urgency
+  floor and the stand aside rule were chosen on the first half of the banked month only (2 to 16 Nov) by `bot19.select()`, a rule committed before the second half was computed.
+* **Columns** (appended at the END of `signals`, after the `_b18` columns): `score_b19`, `confidence_b19`, `direction_b19`, `horizon_b19`, `driver_event_b19`,
+  `expected_timing_b19`, `reasoning_b19`, `scorer_b19_version`, `b19_notes`, `tier_b19` (1 or 2), `escalate_reason_b19`, `urgency_b19`, `tier1_score_b19`,
+  `tier1_conf_b19`, `priced_b19` (the judge's "already priced"), `cost_b19` (USD for the hour), `credible_b19` (bull and bear credible as two digits).
+* **Failure**: strictly fail soft (`panel19.live_fields` never raises): any failure leaves the columns blank, which means no view that hour, and nothing else changes.
+  Off switch `BOT19_ENABLED` in `src/config.py`.
+* **Backtest** on the banked month: `backtest/bot19_30d_report.txt` (workflow `backtest_bot19`, the one off queue `oil-pilot`, at most 2,500 model calls and USD 40,
+  zero NewsAPI.ai requests). One month cannot prove an edge.

@@ -48,8 +48,10 @@ def test_signals_columns_are_appended_in_the_agreed_order():
     assert columns[33:42] == ["score_b17", "confidence_b17", "direction_b17", "horizon_b17", "driver_event_b17",
                               "expected_timing_b17", "reasoning_b17", "scorer_b17_version", "b17_notes"]
     # then the Bot 18 columns, appended at the very end (src/edge18.py)
-    assert columns[42:] == ["score_b18", "confidence_b18", "direction_b18", "horizon_b18", "driver_event_b18",
-                            "expected_timing_b18", "reasoning_b18", "scorer_b18_version", "b18_notes"]
+    assert columns[42:51] == ["score_b18", "confidence_b18", "direction_b18", "horizon_b18", "driver_event_b18",
+                              "expected_timing_b18", "reasoning_b18", "scorer_b18_version", "b18_notes"]
+    # then the Bot 19 columns, appended at the very end (src/panel19.py)
+    assert columns[51] == "score_b19" and columns[-1] == "credible_b19" and len(columns) == 68
 
 
 def test_the_context_tab_exists_is_keyed_by_run_utc_and_is_backed_up():

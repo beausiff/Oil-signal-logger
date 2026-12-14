@@ -218,7 +218,7 @@ BOT18_MAX_WINDOW_HOURS = 72
 # next 24 hours and a Judge decides, with three precedent episodes from data/playbook.md and the desk's own graded
 # calls. Strictly fail soft: any failure leaves its _b19 columns blank. It never reads or changes scorer A, scorer B,
 # Bot 1's decision, Bots 17 or 18, or the OANDA mirror, and it is never mirrored to OANDA.
-BOT19_ENABLED = False
+BOT19_ENABLED = True
 BOT19_TIER2_MODEL = "claude-opus-5-5"
 BOT19_DEBATER_EFFORT = "low"
 BOT19_JUDGE_EFFORT = "medium"
@@ -235,9 +235,13 @@ BOT19_JUDGE_NEEDS_SECONDS = 62
 # Escalation caps (UTC day): at most this many panels a day and this many tier 2 dollars; over either, tier 1 decides alone.
 BOT19_ESCALATIONS_PER_DAY = 6
 BOT19_TIER2_BUDGET_USD_PER_DAY = 1.50
-# Tier 1 urgency (1 to 5) needed to escalate. Chosen on the first half of the banked month, see scripts/bot19.py.
-BOT19_MIN_URGENCY = 2
+# Tier 1 urgency (1 to 5) needed to escalate. Chosen on the first half of the banked month (bot19.select(), 2 to 16 Nov), see
+# scripts/bot19.py CHOSEN: urgency floor 4. The backtest ran the panel from urgency 2 (the loosest) to be able to choose.
+BOT19_MIN_URGENCY = 4
 BOT19_MAX_HEADLINES = 40
 BOT19_NEAR_EVENTS_MAX = 8
 BOT19_LATER_EVENTS_MAX = 3
 BOT19_MAX_WINDOW_HOURS = 72
+# Bot 19 is skipped (blank columns, a note) when the hourly run is already this old when its turn comes, so the
+# 10 minute job limit is never at risk from it.
+BOT19_SKIP_IF_RUN_OLDER_THAN_SECONDS = 300

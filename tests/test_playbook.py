@@ -18,7 +18,7 @@ def test_the_committed_playbook_parses_and_has_the_named_history():
 
 
 def test_no_em_dashes_in_the_playbook():
-    assert "—" not in playbook.PLAYBOOK_PATH.read_text(encoding="utf-8")
+    assert chr(0x2014) not in playbook.PLAYBOOK_PATH.read_text(encoding="utf-8")
 
 
 def test_keyword_match_picks_the_obvious_episodes():

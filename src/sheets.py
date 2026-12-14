@@ -54,6 +54,13 @@ SCHEMAS: Dict[str, List[str]] = {
         # prediction market odds, OVX, a contrarian rule and a stricter event log. Blank when off or failed.
         "score_b18", "confidence_b18", "direction_b18", "horizon_b18", "driver_event_b18",
         "expected_timing_b18", "reasoning_b18", "scorer_b18_version", "b18_notes",
+        # Appended after b18_notes, same rule. Bot 19 "Panel" (src/panel19.py): a cheap screen every hour and, on
+        # escalation only, a bull, bear and judge panel. score_b19 is the judge's score on a panel hour (tier_b19 "2")
+        # and the screen's otherwise; tier1_score_b19 is always the screen's. Blank when off or failed.
+        "score_b19", "confidence_b19", "direction_b19", "horizon_b19", "driver_event_b19",
+        "expected_timing_b19", "reasoning_b19", "scorer_b19_version", "b19_notes",
+        "tier_b19", "escalate_reason_b19", "urgency_b19", "tier1_score_b19", "tier1_conf_b19",
+        "priced_b19", "cost_b19", "credible_b19",
     ],
     TRADES: [
         "trade_id", "side", "entry_utc", "entry_price", "entry_score", "exit_utc",

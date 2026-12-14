@@ -705,8 +705,11 @@ def live_fields(client, now_utc: datetime, fresh: Sequence, all_signals: Sequenc
         if not config.BOT19_ENABLED:
             return dict(BLANK)
         from . import rolls
-        started = started if started is not None else time.monotonic()
         t0 = time.monotonic()
+        if started is not None and t0 - started > config.BOT19_SKIP_IF_RUN_OLDER_THAN_SECONDS:
+            cols = dict(BLANK)       # the hourly job has a 10 minute limit: a slow run gives up Bot 19 first
+            cols["b19_notes"] = "skipped:run_already_%ds" % int(t0 - started)
+            return cols
         rows = list(all_signals)
         try:
             rows = rolls.adjust_rows(rows)

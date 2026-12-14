@@ -97,6 +97,6 @@ def test_bot_17_and_bot_18_run_side_by_side_and_keep_their_own_columns(wired, mo
 def test_the_signals_layout_keeps_every_earlier_column_in_place():
     from src.sheets import SCHEMAS
     cols = SCHEMAS[SIGNALS]
-    assert cols[41] == "b17_notes" and cols[42] == "score_b18" and cols[-1] == "b18_notes" and len(cols) == 51
+    assert cols[41] == "b17_notes" and cols[42] == "score_b18" and cols[50] == "b18_notes"      # Bot 19 columns follow, see test_live_bot19
     from src import feed_b
     assert feed_b.SIGNALS_B_SCHEMA == cols[:25] + ["feed"]                      # signals_b is pinned to the first 25 columns

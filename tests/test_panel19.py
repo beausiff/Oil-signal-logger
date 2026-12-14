@@ -258,3 +258,10 @@ def test_live_fields_is_off_by_default_and_never_raises(monkeypatch):
 def test_every_logged_column_is_in_the_blank_template():
     res = hour(scripted())
     assert set(res.cols) == set(panel19.BLANK)
+
+
+def test_a_slow_hourly_run_skips_bot_19_instead_of_risking_the_job_limit(monkeypatch):
+    import time
+    monkeypatch.setattr(config, "BOT19_ENABLED", True)
+    cols = panel19.live_fields(object(), NOW, [], [], 90.0, 90, True, started=time.monotonic() - 400)
+    assert cols["score_b19"] == "" and cols["b19_notes"].startswith("skipped:run_already_")
