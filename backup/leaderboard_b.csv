@@ -1,12 +1,12 @@
 rank,bot,$100 is now,trades,winners,total_usd,total_pct,worst_usd,open_side,open_entry,open_unrealised_usd
-1,Bot 6B: Opposite,100.0006,1,0,-2.8787,-3.087,-2.8787,short,85.62,2.7279
+1,Bot 6B: Opposite,99.5026,1,0,-2.8787,-3.087,-2.8787,short,85.62,2.2879
 2,Bot 1B: Original,97.5735,2,1,-2.0194,-2.4095,-2.5521,flat,,
 3,Bot 2B: Hold longer,97.5735,2,1,-2.0194,-2.4095,-2.5521,flat,,
 4,Bot 3B: Lower bar,91.8006,5,1,-7.5494,-8.4388,-2.6521,flat,,
 5,Bot 4B: Lower bar + hold longer,91.8006,5,1,-7.5494,-8.4388,-2.6521,flat,,
-6,Bot 5B: Calendar only,90.3175,3,1,-5.8055,-6.227,-8.5101,long,85.62,-2.9121
+6,Bot 5B: Calendar only,90.798,3,1,-5.8055,-6.227,-8.5101,long,85.62,-2.4721
 ,,,,,,,,,,
-benchmark,Buy and hold,94.7802,,,-4.56,-5.2198,,,,
+benchmark,Buy and hold,95.2839,,,-4.12,-4.7161,,,,
 ,,,,,,,,,,
 paired comparison over the common period (rows in both feeds),,,,,,,,,,
 pair,main bot,B bot,main $100 is now,B $100 is now,B minus main,main trades,B trades,,,
@@ -14,8 +14,8 @@ pair,main bot,B bot,main $100 is now,B $100 is now,B minus main,main trades,B tr
 2 vs 2B,Bot 2: Hold longer,Bot 2B: Hold longer,96.8184,97.5735,0.7551,1,2,,,
 3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,98.0622,91.8006,-6.2616,6,5,,,
 4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,98.0622,91.8006,-6.2616,6,5,,,
-5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,90.3175,90.3175,0,3,3,,,
-6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,105.9612,100.0006,-5.9606,1,1,,,
-common_rows,467,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-15T17:05:33.603931+00:00,,,,,
+5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,90.798,90.798,0,3,3,,,
+6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,105.9612,99.5026,-6.4586,1,1,,,
+common_rows,468,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-15T18:05:37.240409+00:00,,,,,
 feed_b_start,2026-11-25T13:05:38.492742+00:00,,,,,,,,,
-updated_utc,2026-12-15T17:06:58.476030+00:00,,,,,,,,,
+updated_utc,2026-12-15T18:06:56.932223+00:00,,,,,,,,,
