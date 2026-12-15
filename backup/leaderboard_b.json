@@ -1,10 +1,10 @@
 {
  "benchmark": {
-  "balance_now": 95.1923,
+  "balance_now": 94.7802,
   "first_price": 87.36,
-  "last_price": 83.16,
-  "pct": -4.8077,
-  "usd": -4.2
+  "last_price": 82.8,
+  "pct": -5.2198,
+  "usd": -4.56
  },
  "bots": [
   {
@@ -73,7 +73,7 @@
   },
   {
    "balance": 93.4975,
-   "balance_now": 90.7106,
+   "balance_now": 90.3175,
    "cohort": 1,
    "key": "calendar",
    "label": "Bot 5B: Calendar only",
@@ -83,7 +83,7 @@
     "entry_price": 85.62,
     "entry_utc": "2026-12-14T06:05:35.498295+00:00",
     "side": "long",
-    "unrealised_usd": -2.5521
+    "unrealised_usd": -2.9121
    },
    "scorer": "A",
    "total_pct": -6.227,
@@ -94,7 +94,7 @@
   },
   {
    "balance": 96.913,
-   "balance_now": 99.5932,
+   "balance_now": 100.0006,
    "cohort": 1,
    "key": "opposite",
    "label": "Bot 6B: Opposite",
@@ -104,7 +104,7 @@
     "entry_price": 85.62,
     "entry_utc": "2026-12-14T06:05:35.498295+00:00",
     "side": "short",
-    "unrealised_usd": 2.3679
+    "unrealised_usd": 2.7279
    },
    "scorer": "A",
    "total_pct": -3.087,
@@ -436,10 +436,10 @@
   "state": "not started"
  },
  "feed_b_start": "2026-11-25T13:05:38.492742+00:00",
- "generated_utc": "2026-12-15T16:05:35.700744+00:00",
+ "generated_utc": "2026-12-15T17:05:33.603931+00:00",
  "paired": {
-  "common_end": "2026-12-15T16:05:35.700744+00:00",
-  "common_rows": 466,
+  "common_end": "2026-12-15T17:05:33.603931+00:00",
+  "common_rows": 467,
   "common_start": "2026-11-25T13:05:38.492742+00:00",
   "pairs": [
    {
@@ -487,21 +487,21 @@
     "number": 4
    },
    {
-    "b_balance": 90.7106,
+    "b_balance": 90.3175,
     "b_label": "Bot 5B: Calendar only",
     "b_trades": 3,
     "diff": 0.0,
     "key": "calendar",
-    "main_balance": 90.7106,
+    "main_balance": 90.3175,
     "main_label": "Bot 5: Calendar only",
     "main_trades": 3,
     "number": 5
    },
    {
-    "b_balance": 99.5932,
+    "b_balance": 100.0006,
     "b_label": "Bot 6B: Opposite",
     "b_trades": 1,
-    "diff": -6.368,
+    "diff": -5.9606,
     "key": "opposite",
     "main_balance": 105.9612,
     "main_label": "Bot 6: Opposite",
@@ -510,7 +510,7 @@
    }
   ]
  },
- "race_rows": 466,
+ "race_rows": 467,
  "race_start": "2026-11-25T13:05:38.492742+00:00",
  "scorer_b_switch_utc": "",
  "started": true
