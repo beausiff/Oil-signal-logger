@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-16T11:08:14+00:00
-fast items logged: 524 (with a publish time: 524); main and feed B headlines compared: 22509
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-16T12:07:38+00:00
+fast items logged: 528 (with a publish time: 528); main and feed B headlines compared: 22547
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    122 |           22    142.5     -17   820.7      68.2% |            29       47      75.9%
-jpost_front                219 |           15     18.4     1.3   387.1      73.3% |            19     72.9      73.7%
+irna_en                    122 |           23    129.2   -14.5   820.7      69.6% |            29       47      75.9%
+jpost_front                223 |           15     18.4     1.3   387.1      73.3% |            19     72.9      73.7%
 mehr_en                    110 |           28     98.1     2.3   587.4        75% |            19    216.4      84.2%
 trump_truth_archive         54 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        11 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 66 of 524, median lead 85.3 min, fast source first in 72.7%; feed B matched 68 of 524, median lead 72.0 min, first in 77.9%
+ALL SOURCES: main feed matched 67 of 528, median lead 85.3 min, fast source first in 73.1%; feed B matched 68 of 528, median lead 72.0 min, first in 77.9%
 
 Examples (newest 15 matched):
-  irna_en              2026-12-15T05:32 main=225.1 feedB=224.9 | Two tankers hit sea mines in Strait of Hormuz: IRGC Navy || Iran says 2 oil tankers hit sea mines, catch fire near Strai
   irna_en              2026-12-15T08:55 main=None feedB=1285.3 | Iran, Niger stress formation of joint energy working group || Iran, Niger urge set up joint working group in energy sector
   irna_en              2026-12-15T10:46 main=None feedB=1230.8 | Mine blasts set two violating tankers ablaze in north of Khasab, east  || Yet another oil tanker hits mine east of Strait of Hormuz
   jpost_front          2026-12-15T11:37 main=None feedB=739.5 | Saudi Arabia hopes to use G20 summit to bring attention to Houthi thre || Saudi Arabia will host G20 summit in 2030
@@ -30,3 +29,4 @@ Examples (newest 15 matched):
   irna_en              2026-12-16T08:01 main=None feedB=116.3 | IRGC Navy says it seized third US unmanned surface vessel in Strait of || IRGC Reports Seizure Of US Unmanned Naval Vessel As Helicopt
   jpost_front          2026-12-16T08:14 main=43.1 feedB=None | Iran announces operations to break US naval blockade, Rezaei threatens || Iran says efforts underway to break US naval blockade
   irna_en              2026-12-16T08:37 main=-14.5 feedB=26.0 | Tanker catches fire after striking sea mine near Strait of Hormuz || Tanker Catches Fire in Strait of Hormuz
+  irna_en              2026-12-16T09:38 main=129.2 feedB=None | Blockade-breaking plans ready, to be implemented when due: Iran’s offi || Iran to withhold details of US blockade-breaking operation: 
