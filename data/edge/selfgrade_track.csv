@@ -1539,3 +1539,6 @@ graded_utc,run_utc,source,topics,score,confidence,move_24h_pct,hit,edge_pct
 2026-12-16T10:05:35+00:00,2026-12-15T10:05:35+00:00,live_B2,hormuz_shipping|strikes_attacks|demand_macro,3.0,medium,-0.3456,0,-0.3456
 2026-12-16T11:05:39+00:00,2026-12-15T11:05:39+00:00,live_A,hormuz_shipping|strikes_attacks|supply_opec|demand_macro,1.0,low,0.6347,1,0.6347
 2026-12-16T11:05:39+00:00,2026-12-15T11:05:39+00:00,live_B2,hormuz_shipping|strikes_attacks|supply_opec|demand_macro,1.0,low,0.6347,1,0.6347
+2026-12-16T12:05:35+00:00,2026-12-15T12:05:35+00:00,live_B2,hormuz_shipping|strikes_attacks|demand_macro,1.0,low,0.3335,1,0.3335
+2026-12-16T13:05:32+00:00,2026-12-15T13:05:32+00:00,live_A,hormuz_shipping|demand_macro,2.0,low,0.7121,1,0.7121
+2026-12-16T13:05:32+00:00,2026-12-15T13:05:32+00:00,live_B2,hormuz_shipping|demand_macro,2.0,low,0.7121,1,0.7121
