@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-16T20:06:46+00:00
-fast items logged: 572 (with a publish time: 572); main and feed B headlines compared: 22862
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-16T21:07:36+00:00
+fast items logged: 575 (with a publish time: 575); main and feed B headlines compared: 22891
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                    129 |           23    129.2   -14.5   820.7      69.6% |            30     51.3      76.7%
-jpost_front                242 |           16     23.4     1.3   200.4        75% |            20     90.5        75%
+jpost_front                245 |           16     23.4     1.3   200.4        75% |            20     90.5        75%
 mehr_en                    120 |           30     98.1     2.3   587.4      76.7% |            20    216.4        85%
 trump_truth_archive         61 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        12 |            0        -       -       -         -% |             0        -         -%
 
-ALL SOURCES: main feed matched 70 of 572, median lead 95.3 min, fast source first in 74.3%; feed B matched 71 of 572, median lead 72.0 min, first in 78.9%
+ALL SOURCES: main feed matched 70 of 575, median lead 95.3 min, fast source first in 74.3%; feed B matched 71 of 575, median lead 72.0 min, first in 78.9%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-15T13:12 main=12.8 feedB=None | Iran has no problem selling oil: Acting oil minister || Iran’s Acting Oil Minister Says Country Still Selling Oil de
