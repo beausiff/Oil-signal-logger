@@ -1,10 +1,10 @@
 {
  "benchmark": {
-  "balance_now": 95.6591,
+  "balance_now": 95.5338,
   "first_price": 87.77,
-  "last_price": 83.96,
-  "pct": -4.3409,
-  "usd": -3.81
+  "last_price": 83.85,
+  "pct": -4.4662,
+  "usd": -3.92
  },
  "bots": [
   {
@@ -73,7 +73,7 @@
   },
   {
    "balance": 92.7315,
-   "balance_now": 90.7882,
+   "balance_now": 90.669,
    "cohort": 1,
    "key": "calendar",
    "label": "Bot 5: Calendar only",
@@ -83,7 +83,7 @@
     "entry_price": 85.62,
     "entry_utc": "2026-12-14T06:05:35.498295+00:00",
     "side": "long",
-    "unrealised_usd": -1.7942
+    "unrealised_usd": -1.9042
    },
    "scorer": "A",
    "total_pct": -7.0723,
@@ -111,11 +111,11 @@
  ],
  "cohort2": {
   "benchmark": {
-   "balance_now": 95.3333,
+   "balance_now": 95.2084,
    "first_price": 88.07,
-   "last_price": 83.96,
-   "pct": -4.6667,
-   "usd": -4.11
+   "last_price": 83.85,
+   "pct": -4.7916,
+   "usd": -4.22
   },
   "bots": [
    {
@@ -304,7 +304,7 @@
    },
    {
     "balance": 102.1159,
-    "balance_now": 102.6189,
+    "balance_now": 102.7517,
     "blocked_entries": {},
     "cohort": 2,
     "key": "trend_only",
@@ -317,7 +317,7 @@
      "entry_price": 84.51,
      "entry_utc": "2026-12-13T23:05:37.938660+00:00",
      "side": "short",
-     "unrealised_usd": 0.4162
+     "unrealised_usd": 0.5262
     },
     "scorer": "A",
     "state": "running",
@@ -350,18 +350,18 @@
    "winners": 0,
    "worst_usd": -2.9334
   },
-  "rows": 493,
+  "rows": 494,
   "start_utc": "2026-11-25T14:05:36.903684+00:00",
   "started": true,
   "state": "running"
  },
  "cohort3": {
   "benchmark": {
-   "balance_now": 98.9161,
+   "balance_now": 98.7865,
    "first_price": 84.88,
-   "last_price": 83.96,
-   "pct": -1.0839,
-   "usd": -0.92
+   "last_price": 83.85,
+   "pct": -1.2135,
+   "usd": -1.03
   },
   "bot": {
    "balance": 97.6216,
@@ -398,18 +398,18 @@
    "worst_usd": 0
   },
   "note": "Bot 17 starts late, at its first logged forecast, so it is compared only with Bot 1 and buy and hold over the same hours. It is not part of the race result. A few weeks of rows cannot show whether it works.",
-  "rows": 114,
+  "rows": 115,
   "start_utc": "2026-12-11T11:05:35.330232+00:00",
   "started": true,
   "state": "running"
  },
  "cohort4": {
   "benchmark": {
-   "balance_now": 98.7068,
+   "balance_now": 98.5775,
    "first_price": 85.06,
-   "last_price": 83.96,
-   "pct": -1.2932,
-   "usd": -1.1
+   "last_price": 83.85,
+   "pct": -1.4225,
+   "usd": -1.21
   },
   "bot": {
    "balance": 98.395,
@@ -463,18 +463,18 @@
    "worst_usd": -1.385
   },
   "note": "Bot 18 starts late, at its first logged forecast, so it is compared only with Bot 1, Bot 17 and buy and hold over the same hours. It is not part of the race result. A few weeks of rows cannot show whether it works.",
-  "rows": 33,
+  "rows": 34,
   "start_utc": "2026-12-14T20:05:36.064586+00:00",
   "started": true,
   "state": "running"
  },
  "cohort5": {
   "benchmark": {
-   "balance_now": 99.2318,
+   "balance_now": 99.1018,
    "first_price": 84.61,
-   "last_price": 83.96,
-   "pct": -0.7682,
-   "usd": -0.65
+   "last_price": 83.85,
+   "pct": -0.8982,
+   "usd": -0.76
   },
   "bot": {
    "balance": 100.0,
@@ -545,13 +545,13 @@
    "worst_usd": -1.3569
   },
   "note": "Bot 19 starts late, at its first logged view, so it is compared only with Bot 1, Bot 17, Bot 18 and buy and hold over the same hours. It is not part of the race result. A few weeks of rows cannot show whether it works.",
-  "rows": 31,
+  "rows": 32,
   "start_utc": "2026-12-14T22:05:39.267195+00:00",
   "started": true,
   "state": "running"
  },
- "generated_utc": "2026-12-16T04:05:39.628203+00:00",
- "race_rows": 568,
+ "generated_utc": "2026-12-16T05:05:40.188720+00:00",
+ "race_rows": 569,
  "race_start": "2026-11-22T10:17:37.658952+00:00",
  "scorer_b_switch_utc": "2026-12-02T15:05:38.107302+00:00",
  "started": true
