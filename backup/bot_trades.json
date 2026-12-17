@@ -1,11 +1,11 @@
 {
- "cohort2_rows": 517,
+ "cohort2_rows": 518,
  "cohort2_state": "running",
- "cohort3_rows": 138,
+ "cohort3_rows": 139,
  "cohort3_state": "running",
- "cohort4_rows": 57,
+ "cohort4_rows": 58,
  "cohort4_state": "running",
- "cohort5_rows": 55,
+ "cohort5_rows": 56,
  "cohort5_state": "running",
  "columns": [
   "bot",
@@ -31,8 +31,8 @@
   "roll_gap_applied",
   "driver_event"
  ],
- "generated_utc": "2026-12-17T04:05:36.949937+00:00",
- "race_rows": 592,
+ "generated_utc": "2026-12-17T05:05:43.214275+00:00",
+ "race_rows": 593,
  "trades": [
   {
    "bot": "original",
@@ -453,7 +453,7 @@
    "exit_price": 88.0,
    "exit_reason": "open",
    "exit_utc": "",
-   "hours_held": 70.0,
+   "hours_held": 71.0,
    "ma200": 101.66,
    "mae_pct": -3.2936,
    "mfe_pct": 2.7797,
@@ -765,7 +765,7 @@
    "exit_price": 88.0,
    "exit_reason": "open",
    "exit_utc": "",
-   "hours_held": 77.0,
+   "hours_held": 78.0,
    "ma200": 101.62,
    "mae_pct": -4.1297,
    "mfe_pct": 2.0234,
@@ -861,7 +861,7 @@
    "exit_price": 88.0,
    "exit_reason": "open",
    "exit_utc": "",
-   "hours_held": 9.0,
+   "hours_held": 10.0,
    "ma200": 101.68,
    "mae_pct": 0.0,
    "mfe_pct": 1.8401,
