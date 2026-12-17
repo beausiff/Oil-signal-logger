@@ -58,11 +58,45 @@ LEARNED = [
 HOW_IT_RUNS = [
     ("When", "Runs every hour, triggered by cron-job.org"),
     ("News", "Reads every headline since the last run"),
-    ("Scoring", "Scores with Claude, about $7 a month"),
+    ("Scoring", "Scorers A and B score every hour, about $7 a month each. Bots 17 to 19 add about $1 a day"),
     ("Prices", "Prices from OilPriceAPI"),
-    ("Data", "All data in the Oil Signal Log Google Sheet, backed up weekly to GitHub"),
-    ("Money", "Bot 1's trades are copied to an OANDA practice account. Fake money, real prices"),
+    ("Data", "All data in the Oil Signal Log Google Sheet, backed up hourly to GitHub"),
+    ("Rolls", "Month end contract switches are detected and removed, so they never count as a gain, loss or stop"),
+    ("Money", "Bot 1's trades on scorer B are copied to an OANDA practice account. Fake money, real prices"),
 ]
+
+# Where the project stands overall. Hand written; update when a new test lands.
+STANDING_AS_OF = "16 Dec 2026"
+STANDING_POINTS = [
+    "No bot has shown a real edge yet. Every scorer, from the cheapest model to the strongest, "
+    "fails to predict the next move on one month of data.",
+    "They all lean long and react late: the +6 on 7 Dec came at a top, the \u22124 on 11 Dec came at a bottom.",
+    "Betting against the news (Bot 6) leads the race, but on a single trade. That is a clue, not proof.",
+    "The next step is a 6 to 12 month replay on paid news history, to separate skill from luck.",
+]
+# Replays on November 2026 news. First half (2 to 16 Nov) was used to pick settings;
+# second half (17 Nov to 1 Dec) is the honest test. $100 start.
+BACKTESTS = [
+    ("Bot 17: Anticipation", "$102.88", "$98.99", "Second half covers 17 to 23 Nov only"),
+    ("Bot 18: Edge", "$111.09", "$93.67", "Best of 40 settings, so the first half flatters it"),
+    ("Bot 19: Panel", "$105.78", "$100.02", "Strongest model debate added nothing over a cheap screen"),
+    ("Just holding oil", "$82.47", "$108.58", ""),
+]
+
+
+def standing_html() -> str:
+    pts = "".join("<li>%s</li>" % esc(p) for p in STANDING_POINTS)
+    rows = "".join('<tr%s><td class="bot">%s</td><td class="n">%s</td><td class="n">%s</td><td>%s</td></tr>'
+                   % (' class="bench"' if a.startswith("Just") else "", esc(a), esc(b), esc(c), esc(d))
+                   for a, b, c, d in BACKTESTS)
+    return ('<section id="standing" class="verdict" style="margin-top:0;margin-bottom:2.4rem">\n'
+            '<h2>Where we stand</h2>\n<p class="note" style="margin-top:0">As of %s.</p>\n'
+            '<ul style="padding-left:1.1rem;max-width:64ch">%s</ul>\n'
+            '<h3>Bots 17 to 19 on last month\'s news</h3>\n<div class="tablebox"><table>\n'
+            '<thead><tr><th>Bot</th><th class="n">First half, used to tune</th>'
+            '<th class="n">Second half, honest test</th><th>Note</th></tr></thead>\n<tbody>%s</tbody></table></div>\n'
+            '</section>' % (esc(STANDING_AS_OF), pts, rows))
+
 
 # The refresh button fires this scheduled task (run on demand only) through the
 # viewer's Claude Code Remote connector. A fresh Claude session then backs up
@@ -800,6 +834,7 @@ def build(rows: List[dict], simulate_race: int = 0, rows_b: Optional[List[dict]]
         '<div class="wrap">',
         header_html(rows, race, table, simulate_race),
         REFRESH_HTML,
+        standing_html(),
         scoreboard_html(table, race),
         race_chart_html(race),
         bot_cards_html(race, table, by_run),
