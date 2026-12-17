@@ -1,10 +1,10 @@
 {
  "benchmark": {
-  "balance_now": 100.3777,
+  "balance_now": 100.2175,
   "first_price": 87.36,
-  "last_price": 87.69,
-  "pct": 0.3777,
-  "usd": 0.33
+  "last_price": 87.55,
+  "pct": 0.2175,
+  "usd": 0.19
  },
  "bots": [
   {
@@ -41,7 +41,7 @@
   },
   {
    "balance": 91.8006,
-   "balance_now": 93.8603,
+   "balance_now": 93.7104,
    "cohort": 1,
    "key": "lower_bar",
    "label": "Bot 3B: Lower bar",
@@ -51,7 +51,7 @@
     "entry_price": 85.7,
     "entry_utc": "2026-12-16T17:05:37.150701+00:00",
     "side": "long",
-    "unrealised_usd": 1.9229
+    "unrealised_usd": 1.7829
    },
    "scorer": "A",
    "total_pct": -8.4388,
@@ -62,7 +62,7 @@
   },
   {
    "balance": 91.8006,
-   "balance_now": 93.8603,
+   "balance_now": 93.7104,
    "cohort": 1,
    "key": "lower_bar_hold",
    "label": "Bot 4B: Lower bar + hold longer",
@@ -72,7 +72,7 @@
     "entry_price": 85.7,
     "entry_utc": "2026-12-16T17:05:37.150701+00:00",
     "side": "long",
-    "unrealised_usd": 1.9229
+    "unrealised_usd": 1.7829
    },
    "scorer": "A",
    "total_pct": -8.4388,
@@ -83,7 +83,7 @@
   },
   {
    "balance": 93.4975,
-   "balance_now": 95.62,
+   "balance_now": 95.4671,
    "cohort": 1,
    "key": "calendar",
    "label": "Bot 5B: Calendar only",
@@ -93,7 +93,7 @@
     "entry_price": 85.62,
     "entry_utc": "2026-12-14T06:05:35.498295+00:00",
     "side": "long",
-    "unrealised_usd": 1.9436
+    "unrealised_usd": 1.8036
    },
    "scorer": "A",
    "total_pct": -6.227,
@@ -441,10 +441,10 @@
   "state": "not started"
  },
  "feed_b_start": "2026-11-25T13:05:38.492742+00:00",
- "generated_utc": "2026-12-17T08:05:59.052026+00:00",
+ "generated_utc": "2026-12-17T09:05:41.639753+00:00",
  "paired": {
-  "common_end": "2026-12-17T08:05:59.052026+00:00",
-  "common_rows": 506,
+  "common_end": "2026-12-17T09:05:41.639753+00:00",
+  "common_rows": 507,
   "common_start": "2026-11-25T13:05:38.492742+00:00",
   "pairs": [
    {
@@ -470,10 +470,10 @@
     "number": 2
    },
    {
-    "b_balance": 93.8603,
+    "b_balance": 93.7104,
     "b_label": "Bot 3B: Lower bar",
     "b_trades": 5,
-    "diff": -4.2019,
+    "diff": -4.3518,
     "key": "lower_bar",
     "main_balance": 98.0622,
     "main_label": "Bot 3: Lower bar",
@@ -481,10 +481,10 @@
     "number": 3
    },
    {
-    "b_balance": 93.8603,
+    "b_balance": 93.7104,
     "b_label": "Bot 4B: Lower bar + hold longer",
     "b_trades": 5,
-    "diff": -4.2019,
+    "diff": -4.3518,
     "key": "lower_bar_hold",
     "main_balance": 98.0622,
     "main_label": "Bot 4: Lower bar + hold longer",
@@ -492,12 +492,12 @@
     "number": 4
    },
    {
-    "b_balance": 95.62,
+    "b_balance": 95.4671,
     "b_label": "Bot 5B: Calendar only",
     "b_trades": 3,
     "diff": 0.0,
     "key": "calendar",
-    "main_balance": 95.62,
+    "main_balance": 95.4671,
     "main_label": "Bot 5: Calendar only",
     "main_trades": 3,
     "number": 5
@@ -515,7 +515,7 @@
    }
   ]
  },
- "race_rows": 506,
+ "race_rows": 507,
  "race_start": "2026-11-25T13:05:38.492742+00:00",
  "scorer_b_switch_utc": "",
  "started": true
