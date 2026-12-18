@@ -1,5 +1,5 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-18T22:07:29+00:00
-fast items logged: 715 (with a publish time: 715); main and feed B headlines compared: 24341
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-18T22:56:08+00:00
+fast items logged: 715 (with a publish time: 715); main and feed B headlines compared: 24350
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
