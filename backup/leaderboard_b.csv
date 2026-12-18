@@ -1,21 +1,21 @@
 rank,bot,$100 is now,trades,winners,total_usd,total_pct,worst_usd,open_side,open_entry,open_unrealised_usd
-1,Bot 5B: Calendar only,98.5716,3,1,-5.8055,-6.227,-8.5101,long,85.62,4.6465
+1,Bot 5B: Calendar only,97.9382,3,1,-5.8055,-6.227,-8.5101,long,85.62,4.0665
 2,Bot 1B: Original,97.5735,2,1,-2.0194,-2.4095,-2.5521,flat,,
 3,Bot 2B: Hold longer,97.5735,2,1,-2.0194,-2.4095,-2.5521,flat,,
 4,Bot 6B: Opposite,96.9591,2,1,-2.8379,-3.0394,-2.8787,flat,,
-5,Bot 3B: Lower bar,96.7556,5,1,-7.5494,-8.4388,-2.6521,long,85.7,4.6257
-6,Bot 4B: Lower bar + hold longer,96.7556,5,1,-7.5494,-8.4388,-2.6521,long,85.7,4.6257
+5,Bot 3B: Lower bar,96.1343,5,1,-7.5494,-8.4388,-2.6521,long,85.7,4.0457
+6,Bot 4B: Lower bar + hold longer,96.1343,5,1,-7.5494,-8.4388,-2.6521,long,85.7,4.0457
 ,,,,,,,,,,
-benchmark,Buy and hold,103.4913,,,3.05,3.4913,,,,
+benchmark,Buy and hold,102.8274,,,2.47,2.8274,,,,
 ,,,,,,,,,,
 paired comparison over the common period (rows in both feeds),,,,,,,,,,
 pair,main bot,B bot,main $100 is now,B $100 is now,B minus main,main trades,B trades,,,
 1 vs 1B,Bot 1: Original,Bot 1B: Original,96.8184,97.5735,0.7551,1,2,,,
 2 vs 2B,Bot 2: Hold longer,Bot 2B: Hold longer,96.8184,97.5735,0.7551,1,2,,,
-3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,98.0622,96.7556,-1.3066,6,5,,,
-4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,98.0622,96.7556,-1.3066,6,5,,,
-5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,98.5716,98.5716,0,3,3,,,
+3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,98.0622,96.1343,-1.9279,6,5,,,
+4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,98.0622,96.1343,-1.9279,6,5,,,
+5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,97.9382,97.9382,0,3,3,,,
 6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,105.9612,96.9591,-9.0021,1,2,,,
-common_rows,538,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-18T16:05:42.075350+00:00,,,,,
+common_rows,539,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-18T17:05:43.316986+00:00,,,,,
 feed_b_start,2026-11-25T13:05:38.492742+00:00,,,,,,,,,
-updated_utc,2026-12-18T16:07:07.956797+00:00,,,,,,,,,
+updated_utc,2026-12-18T17:07:25.230530+00:00,,,,,,,,,
