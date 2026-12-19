@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-19T10:07:35+00:00
-fast items logged: 745 (with a publish time: 745); main and feed B headlines compared: 24552
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-19T11:07:36+00:00
+fast items logged: 749 (with a publish time: 749); main and feed B headlines compared: 24568
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    161 |           31     94.5   -14.5   269.2        71% |            41     63.1        78%
-jpost_front                325 |           22     23.4    -4.8   381.7      72.7% |            25     35.6        68%
-mehr_en                    147 |           42     92.5     4.8   335.5      78.6% |            29    216.4      82.8%
+irna_en                    162 |           31     94.5   -14.5   269.2        71% |            41     63.1        78%
+jpost_front                327 |           23     18.4    -4.8   381.7      69.6% |            26     35.6      65.4%
+mehr_en                    148 |           42     92.5     4.8   335.5      78.6% |            29    216.4      82.8%
 trump_truth_archive         88 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        16 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 97 of 745, median lead 85.3 min, fast source first in 75.3%; feed B matched 96 of 745, median lead 80.3 min, first in 77.1%
+ALL SOURCES: main feed matched 98 of 749, median lead 85.3 min, fast source first in 74.5%; feed B matched 97 of 749, median lead 72.9 min, first in 76.3%
 
 Examples (newest 15 matched):
-  jpost_front          2026-12-18T07:05 main=-56.0 feedB=-6.3 | Iran's economy is under siege, but resisting collapse for now - analys || Analysis-Iran's economy is under siege, but resisting collap
   irna_en              2026-12-18T07:18 main=-19.8 feedB=None | No serious negotiations underway between Iran and US: Araghchi || Iran sees no serious US negotiations as tanker strikes inten
   mehr_en              2026-12-18T07:45 main=76.7 feedB=None | Four violating tankers in Hormuz explode in one single day || Four Tankers Hit in Hormuz as Iran Challenges US Security Gu
   irna_en              2026-12-18T07:58 main=None feedB=235.9 | Baqaei: US relocation of troops to hotels in Persian Gulf states viola || Iran Says US Troop Relocation to Gulf Hotels Violates Intern
@@ -30,3 +29,4 @@ Examples (newest 15 matched):
   irna_en              2026-12-19T07:28 main=94.5 feedB=80.3 | Second violating tanker catches fire in Strait of Hormuz: Iranian Navy || Two oil tankers catch fire in Strait of Hormuz: Iranian navy
   mehr_en              2026-12-19T08:28 main=-11.2 feedB=-35.2 | VIDEO: Moment when 2 oil tankers catch fire in Hormuz Strait || Iran says 2 oil tankers catch fire after hitting naval mines
   irna_en              2026-12-19T08:45 main=13.8 feedB=-52.8 | IRGC Navy sternly warns violating vessels in Strait of Hormuz || IRGC Navy Warns against Use of Unauthorized Routes in Hormuz
+  jpost_front          2026-12-19T09:39 main=-21.9 feedB=-11.7 | US Treasury lifts Iran-related sanctions on six companies, nine tanker || US Treasury lifts sanctions on six companies and nine tanker
