@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-19T13:08:00+00:00
-fast items logged: 758 (with a publish time: 758); main and feed B headlines compared: 24612
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-19T13:35:57+00:00
+fast items logged: 761 (with a publish time: 761); main and feed B headlines compared: 24612
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    164 |           31     94.5   -14.5   269.2        71% |            42     65.9      78.6%
+irna_en                    165 |           31     94.5   -14.5   269.2        71% |            42     65.9      78.6%
 jpost_front                329 |           23     18.4    -4.8   381.7      69.6% |            26     35.6      65.4%
-mehr_en                    152 |           42     92.5     4.8   335.5      78.6% |            29    216.4      82.8%
+mehr_en                    154 |           42     92.5     4.8   335.5      78.6% |            29    216.4      82.8%
 trump_truth_archive         89 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        16 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 98 of 758, median lead 85.3 min, fast source first in 74.5%; feed B matched 98 of 758, median lead 80.3 min, first in 76.5%
+ALL SOURCES: main feed matched 98 of 761, median lead 85.3 min, fast source first in 74.5%; feed B matched 98 of 761, median lead 80.3 min, first in 76.5%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-18T07:45 main=76.7 feedB=None | Four violating tankers in Hormuz explode in one single day || Four Tankers Hit in Hormuz as Iran Challenges US Security Gu
