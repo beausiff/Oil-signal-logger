@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-19T19:07:43+00:00
-fast items logged: 777 (with a publish time: 777); main and feed B headlines compared: 24748
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-19T20:07:42+00:00
+fast items logged: 779 (with a publish time: 779); main and feed B headlines compared: 24767
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    169 |           31     94.5   -14.5   269.2        71% |            44       72      79.5%
+irna_en                    169 |           32    129.2   -14.5   268.1      71.9% |            44       72      79.5%
 jpost_front                337 |           24     23.4    -4.8   331.3      70.8% |            26     35.6      65.4%
 mehr_en                    158 |           44     92.5     6.4   335.5      79.5% |            31    179.6      83.9%
-trump_truth_archive         89 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
+trump_truth_archive         91 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        16 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 101 of 777, median lead 85.3 min, fast source first in 75.2%; feed B matched 102 of 777, median lead 83.8 min, first in 77.5%
+ALL SOURCES: main feed matched 102 of 779, median lead 92.5 min, fast source first in 75.5%; feed B matched 102 of 779, median lead 83.8 min, first in 77.5%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-18T11:28 main=37.6 feedB=None | Iran will never forgive or forget US attack on Minab school || Iran's Araghchi says 'will never forgive nor forget' US-Isra
   irna_en              2026-12-18T13:51 main=None feedB=859.1 | Tehran calls for transparency on US war crimes in Iran, citing Epstein || Epstein Case Deserves Transparency, So Does Minab Massacre':
   jpost_front          2026-12-18T22:12 main=123.8 feedB=50.4 | Trump says US needs defense bill to ‘finish the job’ with Iran, plans  || Need Congress to pass defence bill to finish 'the job with I
   mehr_en              2026-12-19T04:48 main=92.5 feedB=240.7 | Yet another violating oil tanker catches fire in east Hormuz || Oil Tanker Catches Fire After Striking Mine East of Strait o
@@ -29,4 +28,5 @@ Examples (newest 15 matched):
   jpost_front          2026-12-19T12:48 main=331.3 feedB=None | Trump pushed for early Eisenkot meeting as Iran, Gaza, Saudi normaliza || Trump Pressed Eisenkot To Meet Earlier, With Iran And Gaza O
   irna_en              2026-12-19T13:19 main=None feedB=118.0 | Iran, Kenya agree to establish joint committee to expand IT cooperatio || Iran and Kenya agree to expand IT cooperation
   mehr_en              2026-12-19T13:23 main=None feedB=147.2 | Yemeni strikes 3 power plants in south of Saudi Arabia || Houthis Report Attacks on Power Plants in Saudi Arabia
+  irna_en              2026-12-19T16:52 main=170.3 feedB=None | IRGC says two more violating vessels hit naval mines in Strait of Horm || Iran's IRGC warns of "greater seriousness" against vessels i
   mehr_en              2026-12-19T17:00 main=14.6 feedB=11.7 | Two more tankers explode in the Hormuz Strait: IRGC Navy || 2 more oil tankers rocked by explosions in eastern Strait of
