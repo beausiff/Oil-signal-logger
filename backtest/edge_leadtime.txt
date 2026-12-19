@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-19T22:21:59+00:00
-fast items logged: 785 (with a publish time: 785); main and feed B headlines compared: 24798
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-19T23:07:33+00:00
+fast items logged: 793 (with a publish time: 793); main and feed B headlines compared: 24798
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                    169 |           32    129.2   -14.5   268.1      71.9% |            44       72      79.5%
-jpost_front                339 |           24     23.4    -4.8   331.3      70.8% |            26     35.6      65.4%
+jpost_front                344 |           24     23.4    -4.8   331.3      70.8% |            26     35.6      65.4%
 mehr_en                    158 |           44     92.5     6.4   335.5      79.5% |            31    179.6      83.9%
-trump_truth_archive         95 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
+trump_truth_archive         98 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        16 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 102 of 785, median lead 92.5 min, fast source first in 75.5%; feed B matched 102 of 785, median lead 83.8 min, first in 77.5%
+ALL SOURCES: main feed matched 102 of 793, median lead 92.5 min, fast source first in 75.5%; feed B matched 102 of 793, median lead 83.8 min, first in 77.5%
 
 Examples (newest 15 matched):
   irna_en              2026-12-18T13:51 main=None feedB=859.1 | Tehran calls for transparency on US war crimes in Iran, citing Epstein || Epstein Case Deserves Transparency, So Does Minab Massacre':
