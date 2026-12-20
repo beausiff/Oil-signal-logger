@@ -1,11 +1,11 @@
 {
- "cohort2_rows": 594,
+ "cohort2_rows": 595,
  "cohort2_state": "running",
- "cohort3_rows": 215,
+ "cohort3_rows": 216,
  "cohort3_state": "running",
- "cohort4_rows": 134,
+ "cohort4_rows": 135,
  "cohort4_state": "running",
- "cohort5_rows": 132,
+ "cohort5_rows": 133,
  "cohort5_state": "running",
  "columns": [
   "bot",
@@ -31,8 +31,8 @@
   "roll_gap_applied",
   "driver_event"
  ],
- "generated_utc": "2026-12-20T09:05:43.580058+00:00",
- "race_rows": 669,
+ "generated_utc": "2026-12-20T10:05:58.185095+00:00",
+ "race_rows": 670,
  "trades": [
   {
    "bot": "original",
