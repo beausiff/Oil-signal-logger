@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-20T19:07:39+00:00
-fast items logged: 881 (with a publish time: 881); main and feed B headlines compared: 25205
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-20T20:07:41+00:00
+fast items logged: 892 (with a publish time: 892); main and feed B headlines compared: 25225
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    186 |           37     71.4   -18.5   262.2      67.6% |            48     65.9      77.1%
-jpost_front                389 |           26     23.4   -21.9   331.3      69.2% |            27     35.6      66.7%
-mehr_en                    176 |           50     95.3     6.4   434.3        80% |            33    147.2      84.8%
-trump_truth_archive        106 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
+irna_en                    187 |           37     71.4   -18.5   262.2      67.6% |            49     65.9      77.6%
+jpost_front                394 |           26     23.4   -21.9   331.3      69.2% |            28     50.4      67.9%
+mehr_en                    178 |           50     95.3     6.4   434.3        80% |            34    147.2      82.4%
+trump_truth_archive        109 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        16 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 115 of 881, median lead 83.5 min, fast source first in 73.9%; feed B matched 109 of 881, median lead 80.3 min, first in 77.1%
+ALL SOURCES: main feed matched 115 of 892, median lead 83.5 min, fast source first in 73.9%; feed B matched 112 of 892, median lead 83.8 min, first in 76.8%
 
 Examples (newest 15 matched):
-  irna_en              2026-12-19T13:19 main=None feedB=118.0 | Iran, Kenya agree to establish joint committee to expand IT cooperatio || Iran and Kenya agree to expand IT cooperation
   mehr_en              2026-12-19T13:23 main=None feedB=147.2 | Yemeni strikes 3 power plants in south of Saudi Arabia || Houthis Report Attacks on Power Plants in Saudi Arabia
   irna_en              2026-12-19T16:52 main=170.3 feedB=1466.6 | IRGC says two more violating vessels hit naval mines in Strait of Horm || Iran's IRGC warns of "greater seriousness" against vessels i
   mehr_en              2026-12-19T17:00 main=14.6 feedB=11.7 | Two more tankers explode in the Hormuz Strait: IRGC Navy || 2 more oil tankers rocked by explosions in eastern Strait of
@@ -28,5 +27,6 @@ Examples (newest 15 matched):
   mehr_en              2026-12-20T11:07 main=434.3 feedB=None | US warships have become highly vulnerable: IRGC dep. cmdr. || Iran: US warships 'highly vulnerable'
   jpost_front          2026-12-20T11:49 main=206.0 feedB=None | Iranian media alleges assassination after 'senior expert' killed in ca || Car blast kills two near Tehran in ‘targeted assassination,’
   irna_en              2026-12-20T14:20 main=-45.6 feedB=-46.2 | Two killed in vehicle explosion west of Tehran || 2 killed in car explosion in Iran’s Tehran Province
-  irna_en              2026-12-20T17:22 main=-28.6 feedB=None | Iran capable of targeting US interests beyond West Asia: Army spokesma || Iran Can Target US Interests Beyond West Asia, Army Spokesma
+  irna_en              2026-12-20T17:22 main=-28.6 feedB=92.8 | Iran capable of targeting US interests beyond West Asia: Army spokesma || Iran Can Target US Interests Beyond West Asia, Army Spokesma
   irna_en              2026-12-20T17:49 main=1.9 feedB=-30.0 | Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy || Shafaq News..IRGC: Two oil tankers struck naval mines near H
+  mehr_en              2026-12-20T18:45 main=None feedB=-37.6 | Two more tankers explode in Strait of Hormuz || Iran reports explosions on two oil tankers in Strait of Horm
