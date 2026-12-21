@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-21T15:07:44+00:00
-fast items logged: 968 (with a publish time: 968); main and feed B headlines compared: 25748
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-21T16:07:55+00:00
+fast items logged: 976 (with a publish time: 976); main and feed B headlines compared: 25778
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    202 |           39     55.1     -17   262.2      69.2% |            50       72        78%
-jpost_front                422 |           28     23.4    -4.8   210.9      71.4% |            31     50.4      67.7%
-mehr_en                    190 |           53     92.5     4.8   434.3      77.4% |            36    179.6      83.3%
+irna_en                    203 |           39     55.1     -17   262.2      69.2% |            51     65.9      78.4%
+jpost_front                427 |           28     23.4    -4.8   210.9      71.4% |            31     50.4      67.7%
+mehr_en                    192 |           53     92.5     4.8   434.3      77.4% |            37    179.6      83.8%
 trump_truth_archive        129 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        17 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 122 of 968, median lead 77.1 min, fast source first in 73.8%; feed B matched 118 of 968, median lead 92.8 min, first in 77.1%
+ALL SOURCES: main feed matched 122 of 976, median lead 77.1 min, fast source first in 73.8%; feed B matched 120 of 976, median lead 92.8 min, first in 77.5%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-20T11:07 main=434.3 feedB=None | US warships have become highly vulnerable: IRGC dep. cmdr. || Iran: US warships 'highly vulnerable'
@@ -25,8 +25,8 @@ Examples (newest 15 matched):
   jpost_front          2026-12-21T01:27 main=210.9 feedB=-9.9 | Two ships struck by unknown projectiles in Strait of Hormuz, fires rep || Two Ships Hit by Unknown Projectiles in Strait of Hormuz...
   irna_en              2026-12-21T05:31 main=1.8 feedB=None | Violating tanker catches fire east of Strait of Hormuz: Iranian Army || Second Oil Tanker Catches Fire After Striking Naval Mine in 
   jpost_front          2026-12-21T06:20 main=None feedB=256.7 | From Iran to Saudi Arabia: Which issues will shape Eisenkot's first me || Iran war, Gaza peace plan: Issues likely to shape new Israel
-  mehr_en              2026-12-21T07:16 main=-38.0 feedB=None | Iran bars warships, military equipment from Strait of Hormuz || No Warships, Military Equipment Allowed to Pass through Horm
+  mehr_en              2026-12-21T07:16 main=-38.0 feedB=432.0 | Iran bars warships, military equipment from Strait of Hormuz || No Warships, Military Equipment Allowed to Pass through Horm
   irna_en              2026-12-21T08:35 main=None feedB=133.4 | Baqaei: UAE faces greater international responsibility over admission  || Baqaei: UAE Faces Greater International Responsibility over 
   mehr_en              2026-12-21T08:48 main=-11.4 feedB=None | Pezeshkian approves Hamid Bovard as oil minister || Iran Appoints Hamid Bovard as Oil Minister Amid Production R
   jpost_front          2026-12-21T13:19 main=10.3 feedB=None | Netanyahu claims Eisenkot, Liberman canceled planned major strike agai || Netanyahu Claims Eisenkot Nixed Iran Strike He Ordered Day B
-  irna_en              2026-12-21T14:26 main=0.9 feedB=None | Iran Army shoots down US MQM-170 drone over Strait of Hormuz || Iran says it downed US drone in western Strait of Hormuz
+  irna_en              2026-12-21T14:26 main=0.9 feedB=1.3 | Iran Army shoots down US MQM-170 drone over Strait of Hormuz || Iran says it downed US drone in western Strait of Hormuz
