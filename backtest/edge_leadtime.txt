@@ -1,25 +1,25 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-21T21:07:07+00:00
-fast items logged: 1001 (with a publish time: 1001); main and feed B headlines compared: 25935
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-21T22:07:39+00:00
+fast items logged: 1003 (with a publish time: 1003); main and feed B headlines compared: 25951
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    204 |           40     71.4     -17   225.1        70% |            51     65.9      78.4%
+irna_en                    204 |           40     71.4     -17   225.1        70% |            52       72      78.8%
 jpost_front                445 |           28     23.4    -4.8   210.9      71.4% |            33     50.4      66.7%
 mehr_en                    197 |           54     92.5     2.3   434.3      75.9% |            39    179.6      82.1%
 trump_truth_archive        130 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
-whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
-whitehouse_briefings        17 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
+whitehouse_actions           9 |            0        -       -       -         -% |             0        -         -%
+whitehouse_briefings        18 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 124 of 1001, median lead 77.1 min, fast source first in 73.4%; feed B matched 124 of 1001, median lead 92.8 min, first in 76.6%
+ALL SOURCES: main feed matched 124 of 1003, median lead 77.1 min, fast source first in 73.4%; feed B matched 125 of 1003, median lead 92.8 min, first in 76.8%
 
 Examples (newest 15 matched):
   irna_en              2026-12-20T17:49 main=1.9 feedB=-30.0 | Two more oil tankers hit mines west of Strait of Hormuz: IRGC Navy || Shafaq News..IRGC: Two oil tankers struck naval mines near H
   mehr_en              2026-12-20T18:45 main=None feedB=-37.6 | Two more tankers explode in Strait of Hormuz || Iran reports explosions on two oil tankers in Strait of Horm
   mehr_en              2026-12-20T18:55 main=447.1 feedB=493.3 | Iran can target US interests beyond West Asia || Army spokesman: Iran can target US interests beyond West Asi
   jpost_front          2026-12-21T01:27 main=210.9 feedB=-9.9 | Two ships struck by unknown projectiles in Strait of Hormuz, fires rep || Two Ships Hit by Unknown Projectiles in Strait of Hormuz...
-  irna_en              2026-12-21T05:31 main=1.8 feedB=None | Violating tanker catches fire east of Strait of Hormuz: Iranian Army || Second Oil Tanker Catches Fire After Striking Naval Mine in 
+  irna_en              2026-12-21T05:31 main=1.8 feedB=913.9 | Violating tanker catches fire east of Strait of Hormuz: Iranian Army || Second Oil Tanker Catches Fire After Striking Naval Mine in 
   jpost_front          2026-12-21T06:20 main=None feedB=256.7 | From Iran to Saudi Arabia: Which issues will shape Eisenkot's first me || Iran war, Gaza peace plan: Issues likely to shape new Israel
   mehr_en              2026-12-21T07:16 main=-38.0 feedB=432.0 | Iran bars warships, military equipment from Strait of Hormuz || No Warships, Military Equipment Allowed to Pass through Horm
   irna_en              2026-12-21T08:35 main=None feedB=133.4 | Baqaei: UAE faces greater international responsibility over admission  || Baqaei: UAE Faces Greater International Responsibility over 
