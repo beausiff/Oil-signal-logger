@@ -1,5 +1,5 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-21T01:07:51+00:00
-fast items logged: 902 (with a publish time: 902); main and feed B headlines compared: 25309
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-21T02:07:58+00:00
+fast items logged: 903 (with a publish time: 903); main and feed B headlines compared: 25334
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
@@ -10,9 +10,9 @@ jpost_front                396 |           26     23.4   -21.9   331.3      69.2
 mehr_en                    178 |           50     95.3     6.4   434.3        80% |            34    147.2      82.4%
 trump_truth_archive        116 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
-whitehouse_briefings        16 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
+whitehouse_briefings        17 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 115 of 902, median lead 83.5 min, fast source first in 73.9%; feed B matched 112 of 902, median lead 83.8 min, first in 76.8%
+ALL SOURCES: main feed matched 115 of 903, median lead 83.5 min, fast source first in 73.9%; feed B matched 112 of 903, median lead 83.8 min, first in 76.8%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-19T13:23 main=None feedB=147.2 | Yemeni strikes 3 power plants in south of Saudi Arabia || Houthis Report Attacks on Power Plants in Saudi Arabia
