@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-21T08:07:27+00:00
-fast items logged: 931 (with a publish time: 931); main and feed B headlines compared: 25508
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-21T09:07:34+00:00
+fast items logged: 935 (with a publish time: 935); main and feed B headlines compared: 25547
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    193 |           38     71.4   -18.5   262.2      68.4% |            49     65.9      77.6%
-jpost_front                401 |           27     23.4    -4.8   331.3      70.4% |            29     35.6      65.5%
-mehr_en                    184 |           52     95.3     6.4   434.3      78.8% |            36    179.6      83.3%
+irna_en                    194 |           38     71.4   -18.5   262.2      68.4% |            49     65.9      77.6%
+jpost_front                402 |           27     23.4    -4.8   331.3      70.4% |            29     35.6      65.5%
+mehr_en                    186 |           53     92.5     4.8   434.3      77.4% |            36    179.6      83.3%
 trump_truth_archive        128 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           8 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        17 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 119 of 931, median lead 83.5 min, fast source first in 73.9%; feed B matched 115 of 931, median lead 83.8 min, first in 76.5%
+ALL SOURCES: main feed matched 120 of 935, median lead 83.5 min, fast source first in 73.3%; feed B matched 115 of 935, median lead 83.8 min, first in 76.5%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-20T06:57 main=-7.9 feedB=104.5 | Iran’s oil exports to continue via alternative routes || Pezeshkian: Iran Will Develop Alternative Routes for Oil Exp
   jpost_front          2026-12-20T07:31 main=-44.3 feedB=125.7 | Iran bans Grand Theft Auto VI over depictions of violence, sex, and dr || Iran bans GTA VI over violence, nudity: Regulator
   mehr_en              2026-12-20T07:53 main=65.5 feedB=47.9 | Iran's parliament approves 'Hamid Bovard' as new oil minister || Iran’s Parliament Approves Hamid Bovard as Oil Minister - AS
   irna_en              2026-12-20T08:40 main=18.4 feedB=0.9 | Parliament approves Hamid Bovard as new oil minister || Iran’s Parliament Approves Hamid Bovard as Oil Minister - AS
@@ -30,3 +29,4 @@ Examples (newest 15 matched):
   jpost_front          2026-12-21T01:27 main=210.9 feedB=-9.9 | Two ships struck by unknown projectiles in Strait of Hormuz, fires rep || Two Ships Hit by Unknown Projectiles in Strait of Hormuz...
   irna_en              2026-12-21T05:31 main=1.8 feedB=None | Violating tanker catches fire east of Strait of Hormuz: Iranian Army || Second Oil Tanker Catches Fire After Striking Naval Mine in 
   mehr_en              2026-12-21T07:16 main=-38.0 feedB=None | Iran bars warships, military equipment from Strait of Hormuz || No Warships, Military Equipment Allowed to Pass through Horm
+  mehr_en              2026-12-21T08:48 main=-11.4 feedB=None | Pezeshkian approves Hamid Bovard as oil minister || Iran Appoints Hamid Bovard as Oil Minister Amid Production R
