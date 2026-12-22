@@ -1,25 +1,24 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-22T10:07:14+00:00
-fast items logged: 1041 (with a publish time: 1041); main and feed B headlines compared: 26316
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-22T11:06:54+00:00
+fast items logged: 1044 (with a publish time: 1044); main and feed B headlines compared: 26352
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    210 |           42     71.4     -17   225.1      71.4% |            54     65.9      77.8%
-jpost_front                467 |           33     23.4     1.3   210.9      75.8% |            40     50.4      72.5%
-mehr_en                    202 |           58     95.3     2.3   447.1      75.9% |            43    216.4      81.4%
+irna_en                    211 |           44     77.1   -14.5     198      72.7% |            54     65.9      77.8%
+jpost_front                469 |           33     23.4     1.3   210.9      75.8% |            40     50.4      72.5%
+mehr_en                    202 |           59     95.3     4.8   587.4      76.3% |            43    216.4      81.4%
 trump_truth_archive        135 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           9 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        18 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 135 of 1041, median lead 83.5 min, fast source first in 74.8%; feed B matched 138 of 1041, median lead 92.8 min, first in 77.5%
+ALL SOURCES: main feed matched 138 of 1044, median lead 92.5 min, fast source first in 75.4%; feed B matched 138 of 1044, median lead 92.8 min, first in 77.5%
 
 Examples (newest 15 matched):
-  jpost_front          2026-12-21T15:35 main=None feedB=-23.2 | Trump says Iran 'desperate for deal,' accuses Democrats of undermining || Trump accuses Democrats of obstructing US efforts against Ir
   irna_en              2026-12-21T16:30 main=115.0 feedB=None | Iran to refer UAE to UN Security Council over role in US-Israeli war:  || Iran to purse UAE in UN Security Council over role in US war
   jpost_front          2026-12-21T17:00 main=None feedB=670.1 | Eisenkot heads to US for Trump summit focused on Iran's nuclear progra || Iran Nuclear Threat, Gaza Peace Plan In Focus As Israeli PM 
   mehr_en              2026-12-21T19:04 main=-1.3 feedB=-3.0 | Iran Army shoots down second US drone on Monday || Iran says it shot down 2nd US drone near Strait of Hormuz on
-  mehr_en              2026-12-21T19:59 main=None feedB=579.4 | Iran condemns attack on Pakistani nationals in southeast || Iran says it is investigating attack that claimed lives of 4
+  mehr_en              2026-12-21T19:59 main=860.6 feedB=579.4 | Iran condemns attack on Pakistani nationals in southeast || Iran condemns ‘US attack’ in Iraq that killed three Iranians
   jpost_front          2026-12-22T03:08 main=370.2 feedB=0.8 | US approves possible sale to Saudi of ballistic missile warning, satel || US approves sale to Saudi Arabia of $12 billion missile warn
   jpost_front          2026-12-22T03:57 main=191.2 feedB=145.6 | Netanyahu planned two versions of Iran strike before leaving office, E || How did Netanyahu’s order to strike in Iran unfold, and when
   jpost_front          2026-12-22T05:14 main=95.8 feedB=37.7 | Gaza strikes, Iran threat at forefront as Eisenkot departs for first m || Trump, Israel's Eisenkot to meet for first time, with Iran a
@@ -29,4 +28,5 @@ Examples (newest 15 matched):
   mehr_en              2026-12-22T06:56 main=-20.5 feedB=-19.1 | A tanker hit by 2 unidentified projectiles SE Iraq: UKMTO || Tanker struck by unknown projectiles off coast of Iraq, UKMT
   jpost_front          2026-12-22T06:59 main=20.2 feedB=38.0 | Iran vows 'painful revenge' after deadly explosion, accuses enemies of || Iran security chief vows revenge for ‘assassinations’
   irna_en              2026-12-22T07:23 main=47.5 feedB=None | Iran targets US Patriot system in Kuwait in response to US aggression  || Iran says it targeted US Patriot missile system at Kuwait ai
-  irna_en              2026-12-22T08:09 main=None feedB=45.7 | Iran strongly condemns attack on Pakistani nationals || Iran condemns deadly 'US attack' on its nationals in Iraq
+  irna_en              2026-12-22T08:09 main=131.3 feedB=45.7 | Iran strongly condemns attack on Pakistani nationals || Iran condemns ‘US attack’ in Iraq that killed three Iranians
+  irna_en              2026-12-22T09:15 main=96.6 feedB=None | Iran’s security chief vows painful retaliation against enemies || Iran vows revenge on 'enemies' responsible for 'assassinatio
