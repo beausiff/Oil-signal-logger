@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-22T08:07:15+00:00
-fast items logged: 1030 (with a publish time: 1030); main and feed B headlines compared: 26229
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-22T09:07:04+00:00
+fast items logged: 1034 (with a publish time: 1034); main and feed B headlines compared: 26270
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    207 |           40     71.4     -17   225.1        70% |            53     65.9      77.4%
-jpost_front                461 |           32     23.4     1.3     206        75% |            39     50.4      71.8%
-mehr_en                    200 |           57     92.5     2.3   447.1      75.4% |            43    216.4      81.4%
+irna_en                    208 |           42     71.4     -17   225.1      71.4% |            53     65.9      77.4%
+jpost_front                463 |           32     23.4     1.3     206        75% |            40     50.4      72.5%
+mehr_en                    201 |           57     92.5     2.3   447.1      75.4% |            43    216.4      81.4%
 trump_truth_archive        135 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           9 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        18 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 131 of 1030, median lead 77.1 min, fast source first in 74.0%; feed B matched 136 of 1030, median lead 104.5 min, first in 77.2%
+ALL SOURCES: main feed matched 133 of 1034, median lead 77.1 min, fast source first in 74.4%; feed B matched 137 of 1034, median lead 92.8 min, first in 77.4%
 
 Examples (newest 15 matched):
-  jpost_front          2026-12-21T13:19 main=10.3 feedB=113.1 | Netanyahu claims Eisenkot, Liberman canceled planned major strike agai || Netanyahu Claims Eisenkot Nixed Iran Strike He Ordered Day B
   mehr_en              2026-12-21T13:36 main=None feedB=370.2 | Iran air defense shoots down yet another US drone || Iran announces it has shot down another US drone over Strait
   irna_en              2026-12-21T14:26 main=0.9 feedB=1.3 | Iran Army shoots down US MQM-170 drone over Strait of Hormuz || Iran says it downed US drone in western Strait of Hormuz
   jpost_front          2026-12-21T15:35 main=None feedB=-23.2 | Trump says Iran 'desperate for deal,' accuses Democrats of undermining || Trump accuses Democrats of obstructing US efforts against Ir
@@ -26,7 +25,8 @@ Examples (newest 15 matched):
   jpost_front          2026-12-22T03:08 main=None feedB=0.8 | US approves possible sale to Saudi of ballistic missile warning, satel || $12 billion shield: US approves sale of ballistic missile wa
   jpost_front          2026-12-22T03:57 main=191.2 feedB=145.6 | Netanyahu planned two versions of Iran strike before leaving office, E || How did Netanyahu’s order to strike in Iran unfold, and when
   jpost_front          2026-12-22T05:14 main=95.8 feedB=37.7 | Gaza strikes, Iran threat at forefront as Eisenkot departs for first m || Trump, Israel's Eisenkot to meet for first time, with Iran a
-  irna_en              2026-12-22T05:32 main=None feedB=-17.4 | Three violating tankers catch fire in Strait of Hormuz || 2 more violating tankers catch fire in Hormuz after mines hi
+  irna_en              2026-12-22T05:32 main=148.9 feedB=-17.4 | Three violating tankers catch fire in Strait of Hormuz || US Drone Shot Down As Violating Tanker Catches Fire in Strai
   jpost_front          2026-12-22T06:35 main=8.4 feedB=20.5 | Tanker struck by unknown projectiles off coast of Iraq, UKMTO announce || Tanker Hit Off the Coast of Iraq
   mehr_en              2026-12-22T06:56 main=-20.5 feedB=-19.1 | A tanker hit by 2 unidentified projectiles SE Iraq: UKMTO || Tanker struck by unknown projectiles off coast of Iraq, UKMT
-  jpost_front          2026-12-22T06:59 main=20.2 feedB=None | Iran vows 'painful revenge' after deadly explosion, accuses enemies of || Iran security chief vows revenge for ‘assassinations’
+  jpost_front          2026-12-22T06:59 main=20.2 feedB=38.0 | Iran vows 'painful revenge' after deadly explosion, accuses enemies of || Iran security chief vows revenge for ‘assassinations’
+  irna_en              2026-12-22T07:23 main=47.5 feedB=None | Iran targets US Patriot system in Kuwait in response to US aggression  || Iran says it targeted US Patriot missile system at Kuwait ai
