@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-22T21:07:06+00:00
-fast items logged: 1097 (with a publish time: 1097); main and feed B headlines compared: 26755
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-22T22:06:57+00:00
+fast items logged: 1097 (with a publish time: 1097); main and feed B headlines compared: 26778
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    218 |           46     77.1   -14.5   225.1      73.9% |            58     65.9      77.6%
+irna_en                    218 |           47     77.1     0.1   262.2      74.5% |            58     65.9      77.6%
 jpost_front                502 |           39     20.2     1.3   210.9      74.4% |            43     37.7      67.4%
-mehr_en                    212 |           60     97.2     4.8   447.1      76.7% |            45    179.6      82.2%
+mehr_en                    212 |           60     97.2     4.8   447.1      76.7% |            46    216.4      82.6%
 trump_truth_archive        138 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions           9 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        18 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 147 of 1097, median lead 85.3 min, fast source first in 75.5%; feed B matched 147 of 1097, median lead 83.8 min, first in 76.2%
+ALL SOURCES: main feed matched 148 of 1097, median lead 92.5 min, fast source first in 75.7%; feed B matched 148 of 1097, median lead 90.5 min, first in 76.4%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-22T06:56 main=-20.5 feedB=-19.1 | A tanker hit by 2 unidentified projectiles SE Iraq: UKMTO || Tanker struck by unknown projectiles off coast of Iraq, UKMT
