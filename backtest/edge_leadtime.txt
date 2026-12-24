@@ -1,24 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-24T06:07:21+00:00
-fast items logged: 1218 (with a publish time: 1218); main and feed B headlines compared: 27774
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-24T07:06:51+00:00
+fast items logged: 1224 (with a publish time: 1224); main and feed B headlines compared: 27805
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    230 |           50     94.5   -14.5   262.2        74% |            63     65.9      77.8%
-jpost_front                560 |           41     23.4     1.3     206      75.6% |            47       38      70.2%
-mehr_en                    225 |           62     98.1     4.8   587.4      77.4% |            47    182.4        83%
+irna_en                    232 |           52     94.5   -14.5   262.2      73.1% |            65     65.9      76.9%
+jpost_front                561 |           41     23.4     1.3     206      75.6% |            47       38      70.2%
+mehr_en                    228 |           62     98.1     4.8   587.4      77.4% |            49    182.4      81.6%
 trump_truth_archive        173 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions          11 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        19 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 155 of 1218, median lead 94.5 min, fast source first in 76.1%; feed B matched 158 of 1218, median lead 92.0 min, first in 77.2%
+ALL SOURCES: main feed matched 157 of 1224, median lead 94.5 min, fast source first in 75.8%; feed B matched 162 of 1224, median lead 92.0 min, first in 76.5%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-22T14:42 main=1081.1 feedB=28.1 | Four oil violating tankers explode in Strait of Hormuz || Iran says 2 oil tankers exploded after hitting sea mines in 
-  irna_en              2026-12-22T15:36 main=325.5 feedB=-53.6 | Four tankers catch fire in Strait of Hormuz, IRGC Navy reports || Iran says 2 tankers catch fire after hitting naval mines in 
-  jpost_front          2026-12-22T15:59 main=-21.5 feedB=-28.2 | US Senate summons Pete Hegseth to testify on handling of Iran war, cos || Senate committee orders Hegseth to testify about Iran war in
-  jpost_front          2026-12-22T15:59 main=3.8 feedB=-2.1 | States must act 'right now' to protect ICC from US sanctions, top cour || EXCLUSIVE: States must act 'right now' to protect ICC from U
   jpost_front          2026-12-22T18:35 main=None feedB=389.5 | Trump: Netanyahu is ‘certainly trying to sabotage' gov’t, says he look || Trump Says Netanyahu Trying To Sabotage Eisenkot Government 
   jpost_front          2026-12-22T18:42 main=-5.1 feedB=-58.0 | Iran, Gaza to top agenda as Eisenkot prepares for first meeting with T || Trump and Israel's Eisenkot to discuss Iran, Gaza and Syria 
   jpost_front          2026-12-23T00:46 main=None feedB=92.0 | US agencies find Nvidia chips inside AI-guided Iranian drones used to  || Iran used smuggled Nvidia chips in drones to attack US force
@@ -27,6 +23,10 @@ Examples (newest 15 matched):
   irna_en              2026-12-23T06:17 main=None feedB=15.8 | Third violating tanker catches fire in Strait of Hormuz: Iranian Navy || Second violating oil tanker catches fire east of Hormuz
   irna_en              2026-12-23T07:56 main=None feedB=344.4 | Iran, Afghanistan discuss strengthening mutual ties || Iran, Afghanistan officials discuss bilateral ties in Kabul
   irna_en              2026-12-23T09:07 main=193.0 feedB=192.5 | Two more violating tankers catch fire in Strait of Hormuz: IRGC Navy || Iran says 3 more oil tankers catch fire after striking sea m
+  mehr_en              2026-12-23T09:54 main=None feedB=1198.8 | Two oil tankers hit mines near Khasab, east of Musandam || Four more oil tankers hit mines near Strait of Hormuz
   mehr_en              2026-12-23T11:59 main=375.8 feedB=182.4 | Iran army destroys US MQ-1 drone east of Strait of Hormuz || Iran says 2 more oil tankers hit mines in Strait of Hormuz
   irna_en              2026-12-23T12:48 main=-27.9 feedB=-28.4 | Three more violating tankers catch fire east of Strait of Hormuz || Iran says 3 more oil tankers catch fire after striking sea m
   jpost_front          2026-12-23T13:53 main=None feedB=1.5 | Britain formally accuses Iran of arbitrary detention of British couple || Iran detention 'arbitrary', Foreign Office says
+  irna_en              2026-12-23T20:59 main=519.6 feedB=533.4 | Two more oil tankers catch fire after hitting sea mines in Strait of H || Four More Tankers Strike Sea Mines in Strait of Hormuz
+  irna_en              2026-12-24T06:15 main=-36.7 feedB=-22.9 | More tankers catch fire after striking sea mines in Strait of Hormuz:  || Four More Tankers Strike Sea Mines in Strait of Hormuz
+  mehr_en              2026-12-24T06:47 main=None feedB=-54.5 | Four more violating tankers explode in Strait of Hormuz || Four more oil tankers hit mines near Strait of Hormuz
