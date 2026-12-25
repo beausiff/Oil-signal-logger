@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-25T07:07:03+00:00
-fast items logged: 1303 (with a publish time: 1303); main and feed B headlines compared: 28469
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-25T08:07:11+00:00
+fast items logged: 1304 (with a publish time: 1304); main and feed B headlines compared: 28502
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    248 |           56     94.5   -14.5   262.2      73.2% |            70     65.9      74.3%
-jpost_front                607 |           43     20.2     3.8     206      76.7% |            51       38      68.6%
-mehr_en                    241 |           71    119.5    14.6     755      80.3% |            54    216.4      83.3%
+irna_en                    248 |           58     94.5   -14.5   268.1      74.1% |            70     65.9      74.3%
+jpost_front                607 |           44     23.4     3.8   200.4      77.3% |            51       38      68.6%
+mehr_en                    242 |           71    119.5    14.6     755      80.3% |            54    216.4      83.3%
 trump_truth_archive        175 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions          12 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        20 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 172 of 1303, median lead 95.8 min, fast source first in 77.3%; feed B matched 176 of 1303, median lead 90.5 min, first in 75.6%
+ALL SOURCES: main feed matched 175 of 1304, median lead 95.8 min, fast source first in 77.7%; feed B matched 176 of 1304, median lead 90.5 min, first in 75.6%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-24T07:00 main=18.1 feedB=148.0 | Iran destroys US GARC USV in Strait of Hormuz || Iran says it destroyed US unmanned vessel in Strait of Hormu
   irna_en              2026-12-24T08:41 main=1323.3 feedB=78.3 | Iran, Uzbekistan foreign ministers sign cooperation program || Iran, Uzbekistan Weigh Plans for Security Cooperation
   mehr_en              2026-12-24T08:41 main=None feedB=7.8 | Saudi Arabia, Pakistan FMs discuss regional developments || China and Saudi Arabia discuss defence ties
   irna_en              2026-12-24T09:26 main=113.9 feedB=-58.9 | IRGC: Fourth US unmanned surface vessel destroyed in Strait of Hormuz || Iran says it destroyed US unmanned vessel in Strait of Hormu
@@ -26,7 +25,8 @@ Examples (newest 15 matched):
   jpost_front          2026-12-24T15:03 main=None feedB=48.5 | Shin Bet: Iran exploiting right-wing protests to incite violence, deep || Iran using Israeli protests to secretly incite violence, spy
   mehr_en              2026-12-24T17:40 main=188.2 feedB=None | Iran brings down US MQ-9 Drone onto Persian Gulf || Iran says electronic warfare operation brought down US drone
   irna_en              2026-12-24T20:07 main=41.9 feedB=None | Iran brings down US MQ-9 Drone over Persian Gulf || Iran says electronic warfare operation brought down US drone
-  irna_en              2026-12-24T23:07 main=None feedB=385.7 | Iran Army shoots down US MQM-170 drone over Strait of Hormuz || Iranian army says it shot down US drone near Strait of Hormu
+  irna_en              2026-12-24T23:07 main=481.8 feedB=385.7 | Iran Army shoots down US MQM-170 drone over Strait of Hormuz || Iranian army says it shot down US drone near Strait of Hormu
   jpost_front          2026-12-25T00:28 main=14.1 feedB=-52.5 | Ukrainian front-line soldiers welcome holiday ceasefire but call it a  || Ukrainian front-line soldiers welcome holiday ceasefire but 
+  jpost_front          2026-12-25T04:13 main=159.8 feedB=None | BBC appeals to UN over Iranian military threats, death threats against || ‘BBC’ appeals to UN after Iran threatens journalists as ‘mil
   mehr_en              2026-12-25T05:54 main=63.4 feedB=None | Two more violating tankers catch fire in Strait of Hormuz || Iran: 7 'violating' oil tankers caught fire after hitting mi
-  irna_en              2026-12-25T06:44 main=None feedB=-49.8 | Three oil tankers catch fire in eastern Strait of Hormuz: Iranian Army || Two more violating tankers catch fire in Strait of Hormuz
+  irna_en              2026-12-25T06:44 main=24.6 feedB=-49.8 | Three oil tankers catch fire in eastern Strait of Hormuz: Iranian Army || Iranian army says it shot down US drone near Strait of Hormu
