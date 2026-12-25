@@ -72,24 +72,19 @@
    "worst_usd": -2.6521
   },
   {
-   "balance": 98.4772,
-   "balance_now": 98.6766,
+   "balance": 98.5903,
+   "balance_now": 98.5903,
    "cohort": 1,
    "key": "calendar",
    "label": "Bot 5B: Calendar only",
    "luck_note": "n/a, reads no news",
    "luck_p": null,
-   "open": {
-    "entry_price": 90.26,
-    "entry_utc": "2026-12-21T06:05:59.374922+00:00",
-    "side": "long",
-    "unrealised_usd": 0.1828
-   },
+   "open": null,
    "scorer": "A",
-   "total_pct": -0.901,
-   "total_usd": -1.2454,
-   "trades": 4,
-   "winners": 2,
+   "total_pct": -0.7862,
+   "total_usd": -1.1418,
+   "trades": 5,
+   "winners": 3,
    "worst_usd": -8.5101
   },
   {
@@ -431,10 +426,10 @@
   "state": "not started"
  },
  "feed_b_start": "2026-11-25T13:05:38.492742+00:00",
- "generated_utc": "2026-12-25T20:05:42.151781+00:00",
+ "generated_utc": "2026-12-25T21:05:54.547490+00:00",
  "paired": {
-  "common_end": "2026-12-25T20:05:42.151781+00:00",
-  "common_rows": 709,
+  "common_end": "2026-12-25T21:05:54.547490+00:00",
+  "common_rows": 710,
   "common_start": "2026-11-25T13:05:38.492742+00:00",
   "pairs": [
    {
@@ -482,14 +477,14 @@
     "number": 4
    },
    {
-    "b_balance": 98.6766,
+    "b_balance": 98.5903,
     "b_label": "Bot 5B: Calendar only",
-    "b_trades": 4,
+    "b_trades": 5,
     "diff": 0.0,
     "key": "calendar",
-    "main_balance": 98.6766,
+    "main_balance": 98.5903,
     "main_label": "Bot 5: Calendar only",
-    "main_trades": 4,
+    "main_trades": 5,
     "number": 5
    },
    {
@@ -505,7 +500,7 @@
    }
   ]
  },
- "race_rows": 709,
+ "race_rows": 710,
  "race_start": "2026-11-25T13:05:38.492742+00:00",
  "scorer_b_switch_utc": "",
  "started": true
