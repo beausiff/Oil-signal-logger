@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-25T10:06:51+00:00
-fast items logged: 1309 (with a publish time: 1309); main and feed B headlines compared: 28562
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-25T11:06:54+00:00
+fast items logged: 1315 (with a publish time: 1315); main and feed B headlines compared: 28580
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    250 |           58     94.5   -14.5   268.1      74.1% |            70     65.9      74.3%
-jpost_front                608 |           44     23.4     3.8   200.4      77.3% |            51       38      68.6%
+irna_en                    251 |           59     77.1   -14.5   268.1      72.9% |            70     65.9      74.3%
+jpost_front                612 |           44     23.4     3.8   200.4      77.3% |            51       38      68.6%
 mehr_en                    244 |           72    119.5    12.8   685.8      79.2% |            55    182.4      83.6%
-trump_truth_archive        175 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
+trump_truth_archive        176 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions          12 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        20 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 176 of 1309, median lead 95.8 min, fast source first in 77.3%; feed B matched 177 of 1309, median lead 90.5 min, first in 75.7%
+ALL SOURCES: main feed matched 177 of 1315, median lead 95.3 min, fast source first in 76.8%; feed B matched 177 of 1315, median lead 90.5 min, first in 75.7%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-24T08:41 main=None feedB=7.8 | Saudi Arabia, Pakistan FMs discuss regional developments || China and Saudi Arabia discuss defence ties
   irna_en              2026-12-24T09:26 main=113.9 feedB=-58.9 | IRGC: Fourth US unmanned surface vessel destroyed in Strait of Hormuz || Iran says it destroyed US unmanned vessel in Strait of Hormu
   irna_en              2026-12-24T09:49 main=-21.3 feedB=-21.3 | Three tankers hit naval mines in Strait of Hormuz: IRGC || Four oil tankers hit mines and catch fire in Strait of Hormu
   mehr_en              2026-12-24T09:59 main=1245.0 feedB=None | Iran, Uzbekistan ink 2027-2029 cooperation program || Iran, Uzbekistan Weigh Plans for Security Cooperation
@@ -30,3 +29,4 @@ Examples (newest 15 matched):
   mehr_en              2026-12-25T05:54 main=63.4 feedB=177.3 | Two more violating tankers catch fire in Strait of Hormuz || Iran: 7 'violating' oil tankers caught fire after hitting mi
   irna_en              2026-12-25T06:44 main=24.6 feedB=-49.8 | Three oil tankers catch fire in eastern Strait of Hormuz: Iranian Army || Iranian army says it shot down US drone near Strait of Hormu
   mehr_en              2026-12-25T09:55 main=-59.8 feedB=None | Two tankers explode near the Strait of Hormuz || Two Tankers Explode Near the Strait of Hormuz
+  irna_en              2026-12-25T10:20 main=-55.8 feedB=None | Two tankers catch fire in Strait of Hormuz, north of Ghanam Island: IR || Two Tankers Hit Sea Mines in Strait of Hormuz
