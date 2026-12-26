@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-26T20:06:49+00:00
-fast items logged: 1429 (with a publish time: 1429); main and feed B headlines compared: 29289
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-26T20:13:32+00:00
+fast items logged: 1429 (with a publish time: 1429); main and feed B headlines compared: 29293
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                    283 |           65     71.4   -14.5   262.2      72.3% |            78     65.9      74.4%
-jpost_front                658 |           48     23.4     1.3   200.4        75% |            55       38      67.3%
+jpost_front                658 |           48     23.4     1.3   200.4        75% |            56     40.1      67.9%
 mehr_en                    270 |           79     97.2     6.4   621.2      77.2% |            61    198.8      85.2%
 trump_truth_archive        185 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions          12 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        21 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 194 of 1429, median lead 83.5 min, fast source first in 75.3%; feed B matched 195 of 1429, median lead 92.0 min, first in 75.9%
+ALL SOURCES: main feed matched 194 of 1429, median lead 83.5 min, fast source first in 75.3%; feed B matched 196 of 1429, median lead 92.6 min, first in 76.0%
 
 Examples (newest 15 matched):
-  jpost_front          2026-12-25T16:32 main=488.2 feedB=1364.6 | Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel st || 1 killed in Saudi airstrikes on Yemen's Ras Issa port: Houth
   mehr_en              2026-12-25T20:37 main=8.7 feedB=None | Iraqi Katayib Hezbollah attacks U.S. base in Kuwait || Iran-backed Iraqi militia claims attack on US base in Kuwait
   jpost_front          2026-12-25T20:38 main=-6.2 feedB=-6.4 | Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over ' || Iran-backed Iraq militia says it attacked US base in Kuwait
   jpost_front          2026-12-26T01:03 main=-7.6 feedB=-51.8 | Kyiv mayor says missiles struck city moments after Christmas ceasefire || Kyiv mayor says city hit by missiles after Christmas ceasefi
@@ -24,6 +23,7 @@ Examples (newest 15 matched):
   mehr_en              2026-12-26T05:52 main=-33.2 feedB=198.8 | 4 non-compliant oil tankers explode in Hormuz after mines hit || Two tankers hit naval mines in western part of Hormuz, IRGC 
   mehr_en              2026-12-26T07:34 main=109.7 feedB=None | IRGC Aviation Protection Corps foiled 228 hijacking attempts || Iran Says It Foiled 228 Hijacking Attempts Over 42 Years
   irna_en              2026-12-26T07:39 main=104.0 feedB=None | IRGC Aviation Protection Corps has foiled 228 hijacking attempts in 42 || Iran Says It Foiled 228 Hijacking Attempts Over 42 Years
+  jpost_front          2026-12-26T09:33 main=None feedB=591.5 | Hezbollah supporters clash with security forces in Beirut after Christ || Beirut Erupts Again! Pro-Iran Group Supporters Block Airport
   irna_en              2026-12-26T10:19 main=42.3 feedB=3.9 | Third violating tanker catches fire in Strait of Hormuz: Iranian Navy || Iran says third tanker on fire after mine strike east of Str
   mehr_en              2026-12-26T10:23 main=-3.1 feedB=3.0 | 3rd violating tanker catches fire in Hormuz after mine hit || Shafaq News..Third oil tanker hit by mine east of Hormuz
   irna_en              2026-12-26T11:58 main=16.6 feedB=-52.7 | Two more violating oil tankers catch fire in Strait of Hormuz: IRGC Na || Two Oil Tankers Explode in Western Strait of Hormuz
