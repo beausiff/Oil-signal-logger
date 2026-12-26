@@ -1,5 +1,5 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-26T15:53:35+00:00
-fast items logged: 1411 (with a publish time: 1411); main and feed B headlines compared: 29156
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-26T16:06:54+00:00
+fast items logged: 1411 (with a publish time: 1411); main and feed B headlines compared: 29203
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
@@ -7,15 +7,14 @@ Most fast items are about things the mainstream feed never covers, so a low matc
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                    279 |           65     71.4   -14.5   262.2      72.3% |            77     65.9        74%
 jpost_front                650 |           48     23.4     1.3   200.4        75% |            54       38      66.7%
-mehr_en                    264 |           78     98.1     4.8   621.2      76.9% |            60    216.4        85%
+mehr_en                    264 |           79     97.2     6.4   621.2      77.2% |            60    216.4        85%
 trump_truth_archive        185 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions          12 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        21 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 193 of 1411, median lead 83.5 min, fast source first in 75.1%; feed B matched 192 of 1411, median lead 92.0 min, first in 75.5%
+ALL SOURCES: main feed matched 194 of 1411, median lead 83.5 min, fast source first in 75.3%; feed B matched 192 of 1411, median lead 92.0 min, first in 75.5%
 
 Examples (newest 15 matched):
-  irna_en              2026-12-25T12:18 main=-23.6 feedB=-41.9 | Iran lists Australian Navy as ‘terrorist organization’ || Iran designates Australian navy as ‘terrorist organization’ 
   irna_en              2026-12-25T14:08 main=None feedB=1112.7 | Iran ready to expand security cooperation with SCO: Deputy FM || Iran ready to expand security coop. with SCO: Gharibabadi
   jpost_front          2026-12-25T16:32 main=488.2 feedB=None | Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel st || 1 killed in Saudi airstrikes on Yemen's Ras Issa port: Houth
   mehr_en              2026-12-25T20:37 main=8.7 feedB=None | Iraqi Katayib Hezbollah attacks U.S. base in Kuwait || Iran-backed Iraqi militia claims attack on US base in Kuwait
@@ -30,3 +29,4 @@ Examples (newest 15 matched):
   mehr_en              2026-12-26T10:23 main=-3.1 feedB=3.0 | 3rd violating tanker catches fire in Hormuz after mine hit || Shafaq News..Third oil tanker hit by mine east of Hormuz
   irna_en              2026-12-26T11:58 main=16.6 feedB=-52.7 | Two more violating oil tankers catch fire in Strait of Hormuz: IRGC Na || Two Oil Tankers Explode in Western Strait of Hormuz
   jpost_front          2026-12-26T12:06 main=79.8 feedB=65.5 | Iraq's Kataib Hezbollah warns residents near US embassy to move away || Iran-Backed Iraqi Militia Warns Residents to Move Away From 
+  mehr_en              2026-12-26T13:44 main=75.1 feedB=None | Yemenis launch missile at Saudi capital || 2 women killed in Saudi capital by debris from an intercepte
