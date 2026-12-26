@@ -1,0 +1,95 @@
+GDELT AS A STAND-IN FOR A PAID NEWS ARCHIVE: FEASIBILITY CHECK
+Run 25-26 Dec 2026 (UTC). No model was called, nothing was scored, no money spent.
+Script: scripts/gdelt_probe.py
+
+VERDICT: NOT USABLE as a stand-in through the only route that works from here.
+
+1. ROUTES
+- api.gdeltproject.org (DOC 2.0, artlist and timelinevolraw, startdatetime/enddatetime): reachable.
+- data.gdeltproject.org (raw GKG / Events 15 minute files): REFUSED by the session proxy,
+  "HTTP 403 (agent proxy: no rule or network setting allows this host)". Not tested, not worked around.
+- Limits seen: artlist max 250 records a call; window must be at least 1 hour ("Timespan is too short");
+  GDELT asks for one request per 5 seconds. In practice 11 calls succeeded against 135 refused
+  (78 HTTP 429, 57 connection resets), even with 20 to 75 seconds between tries. A shared outbound
+  address is a likely cause, not confirmed.
+- The DOC API searches article text, not headlines. In the samples only 14% of returned titles contain
+  one of the bot's search terms. Many results are the same story syndicated (250 rows = 167 to 187 titles).
+
+2. HOW FAR BACK AND HOW STEADY (one daily timeline call, 1 Jan 2025 to 25 Dec 2026, bot's search terms)
+Month     days with data   matches per calendar day
+2025-01       31/31          3630
+2025-02       28/28          3686
+2025-03       31/31          3879
+2025-04       30/30          3664
+2025-05       31/31          3611
+2025-06       14/30          1859   <- nothing 15 Jun to 1 Jul 2025
+2025-07       30/31          3882
+2025-08       31/31          4132
+2025-09       30/30          3614
+2025-10       31/31          4042
+2025-11       30/30          3464
+2025-12       31/31          3568
+2026-01       31/31          4344
+2026-02       28/28          3092
+2026-03       31/31          9073
+2026-04       30/30          7638
+2026-05       31/31          5660
+2026-06       30/30          5323
+2026-07       27/31          4563
+2026-08       31/31          4008
+2026-09       23/30          3099
+2026-10       18/31          1571
+2026-11       27/30           625
+2026-12       23/25           169
+The fall is in GDELT's whole index, not just our topics: all articles monitored per day (median 162,000
+in 2025) is mostly 2,000 to 8,000 in December 2026. Jan 2025 to Aug 2026 looks steady apart from the
+June 2025 hole. Coverage before 2025 was not tested.
+
+3. COMPARISON WITH OUR FEEDS
+Headlines per hour, 2 Nov to 1 Dec:
+  Google News log (backup/headlines.csv)   5,993 rows     8.3 an hour
+  Paid feed (backtest/feedb_archive)      16,961 rows    23.6 an hour
+  GDELT (estimate: 625 a day, text match)                 about 26 an hour, about 4 with a term in the title
+  GDELT in December (169 a day)                           about 7 an hour, about 1 with a term in the title
+  GDELT in a normal month (about 4,000 a day)             about 170 an hour, about 24 with a term in the title
+Nov 24 14:00 to 16:00 returned ZERO articles (two calls), although that day has 1,521 matches in total.
+So the planned article by article comparison inside 2 Nov to 1 Dec could not be made.
+
+Match share and lag were therefore measured on two healthy days outside that window
+(30 Sep and 21 Oct, partial hours between 13:00 and 17:00 UTC). SMALL SAMPLE, indicative only.
+- Share of Google News headlines also in GDELT: 4 of 31 published 13:00-17:00 (13%), matching on
+  normalised title (exact, or 80% word overlap). This is a floor: the 250 cap cut each window to its
+  first 15 to 75 minutes and some hours were never fetched. It is not a reliable coverage figure.
+  URL matching is not possible (Google News links are redirects).
+- GDELT seen time minus publish time, 6 exact title matches: 22, 22, 25, 25, 37, 193 minutes.
+  Median 25. The 90th percentile cannot be estimated from 6 points (the largest was 193).
+- GDELT seen time minus our bot's fetch time: -53, -23, -20, -20, -20, +142 minutes (median about -21).
+  Negative mostly because the bot runs about once an hour, not because GDELT beats the Google feed.
+  For comparison, Google News publish to bot fetch: median 43 minutes, 90th percentile 76.
+- Seen times come in 15 minute steps.
+
+Key events
+- 7 Dec (tanker attacks, Brent above $92): GDELT had 1 article for the Hormuz/tanker attack query and
+  4 for the Brent query for the whole day. The one tanker story was seen 11:45 UTC. Our Google log had
+  "Oil rises over $1 a barrel on supply concerns, tanker attacks" published 05:26 and "Brent tops $92
+  after fresh incidents in the Strait of Hormuz" at 11:26. MISSED in practice.
+- 11 Dec (House war powers vote, Netanyahu ouster, oil down about 5%): GDELT has NO DATA for the day
+  (absent from the timeline; war powers query returned 0). The separate Netanyahu query never got
+  through. Our Google log had the story from 02:10 UTC. MISSED completely.
+
+4. COST OF SCORING 12 MONTHS HOURLY (from backup/signals.csv, not spent)
+Average per call: decision scorer B $0.0096 (last 300 runs), scorer A $0.0090.
+                          every hour (8,760)    market hours only (about 5,980)
+  Scorer B only                 $84                     $57
+  Scorers A and B              $163                    $111
+Headline volume barely matters: a run is capped at 40 headlines, and each headline adds about 52 input
+tokens (about a hundredth of a cent). Even at the cap every hour (today's average is 16) scorer B comes
+to roughly $105 for every hour of a year. More GDELT volume would not change the order of magnitude.
+Relevance would matter more than cost, since GDELT matches body text.
+
+5. WHAT WOULD CHANGE THE ANSWER
+The raw files on data.gdeltproject.org were not testable. If that host is allowed in the environment's
+network settings, check whether the raw files have the days the DOC API is missing (15 Jun to 1 Jul 2025,
+11 Dec 2026, the thin weeks since late October 2026). Unless they do, a 12 month backtest ending now would
+have holes and a thin recent stretch, and there would be no way to validate it against our own feeds for
+November and December.
