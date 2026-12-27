@@ -1,5 +1,5 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-27T02:06:50+00:00
-fast items logged: 1444 (with a publish time: 1444); main and feed B headlines compared: 29370
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-27T03:06:53+00:00
+fast items logged: 1445 (with a publish time: 1445); main and feed B headlines compared: 29382
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
@@ -8,11 +8,11 @@ source                   items | main matched   median     p25     p75 fast firs
 irna_en                    291 |           66     75.9   -14.5   262.2      72.7% |            79     65.9      74.7%
 jpost_front                665 |           48     23.4     1.3   200.4        75% |            56     40.1      67.9%
 mehr_en                    270 |           79     97.2     6.4   621.2      77.2% |            61    198.8      85.2%
-trump_truth_archive        185 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
+trump_truth_archive        186 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions          12 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        21 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 195 of 1444, median lead 79.8 min, fast source first in 75.4%; feed B matched 197 of 1444, median lead 92.0 min, first in 76.1%
+ALL SOURCES: main feed matched 195 of 1445, median lead 79.8 min, fast source first in 75.4%; feed B matched 197 of 1445, median lead 92.0 min, first in 76.1%
 
 Examples (newest 15 matched):
   jpost_front          2026-12-25T20:38 main=-6.2 feedB=-6.4 | Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over ' || Iran-backed Iraq militia says it attacked US base in Kuwait
