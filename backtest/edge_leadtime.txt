@@ -1,21 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-27T10:06:54+00:00
-fast items logged: 1481 (with a publish time: 1481); main and feed B headlines compared: 29506
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-27T11:07:06+00:00
+fast items logged: 1487 (with a publish time: 1487); main and feed B headlines compared: 29537
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    302 |           69       63   -14.5   225.1        71% |            81     65.9      74.1%
-jpost_front                675 |           48     23.4     1.3   200.4        75% |            56     40.1      67.9%
-mehr_en                    285 |           82     97.2     5.3   621.2        78% |            62    198.8      85.5%
+irna_en                    304 |           69       63   -14.5   225.1        71% |            82     65.9      74.4%
+jpost_front                678 |           49     20.2    -4.8   200.4      73.5% |            57       38      66.7%
+mehr_en                    286 |           82     97.2     5.3   621.2        78% |            63    182.4      85.7%
 trump_truth_archive        186 |            1    202.8   202.8   202.8       100% |             1    203.1       100%
 whitehouse_actions          12 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        21 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 201 of 1481, median lead 77.1 min, fast source first in 75.1%; feed B matched 200 of 1481, median lead 92.0 min, first in 76.0%
+ALL SOURCES: main feed matched 202 of 1487, median lead 77.1 min, fast source first in 74.8%; feed B matched 203 of 1487, median lead 90.5 min, first in 75.9%
 
 Examples (newest 15 matched):
-  irna_en              2026-12-26T10:19 main=42.3 feedB=3.9 | Third violating tanker catches fire in Strait of Hormuz: Iranian Navy || Iran says third tanker on fire after mine strike east of Str
   mehr_en              2026-12-26T10:23 main=-3.1 feedB=3.0 | 3rd violating tanker catches fire in Hormuz after mine hit || Shafaq News..Third oil tanker hit by mine east of Hormuz
   irna_en              2026-12-26T11:58 main=16.6 feedB=-52.7 | Two more violating oil tankers catch fire in Strait of Hormuz: IRGC Na || Two Oil Tankers Explode in Western Strait of Hormuz
   jpost_front          2026-12-26T12:06 main=79.8 feedB=65.5 | Iraq's Kataib Hezbollah warns residents near US embassy to move away || Iran-Backed Iraqi Militia Warns Residents to Move Away From 
@@ -26,7 +25,8 @@ Examples (newest 15 matched):
   irna_en              2026-12-26T21:17 main=None feedB=453.1 | President Pezeshkian calls for stronger Iran-Lithuania ties based on i || President Pezeshkian calls for stronger Iran-Lithuania ties
   mehr_en              2026-12-27T05:31 main=None feedB=36.2 | Iran's policy of developing nuclear weapons remain unchanged || Iran's nuclear policy remains unchanged: Araghchi
   irna_en              2026-12-27T05:59 main=63.0 feedB=None | Hezbollah confirms martyrdom of commander in Israeli strike near Beiru || US War on Iran, Day 303: Israel Assassinates Senior Hezbolla
-  mehr_en              2026-12-27T06:52 main=86.0 feedB=None | Iran Army reports more tanker blasts in Strait of Hormuz || Shafaq News..Iranian Navy reports two tanker fires near Stra
+  mehr_en              2026-12-27T06:52 main=86.0 feedB=145.4 | Iran Army reports more tanker blasts in Strait of Hormuz || Shafaq News..Iranian Navy reports two tanker fires near Stra
   irna_en              2026-12-27T07:52 main=-22.2 feedB=-24.3 | Two more offending tanker catch fire in Strait of Hormuz: Iranian Navy || Iran says 2 oil tankers catch fire after striking sea mine n
   mehr_en              2026-12-27T09:06 main=5.3 feedB=None | Iran to unveil up to 25 nuclear achievements until 2028 || Iran Unveils New Nuclear Achievements
-  irna_en              2026-12-27T09:30 main=-5.5 feedB=None | Nuclear chief: Iran’s Atomic Energy Organization will continue its act || Iran to continue nuclear activities ‘stronger than before’, 
+  irna_en              2026-12-27T09:30 main=-5.5 feedB=9.7 | Nuclear chief: Iran’s Atomic Energy Organization will continue its act || Iran to continue nuclear activities ‘stronger than before’, 
+  jpost_front          2026-12-27T09:42 main=-23.8 feedB=-3.1 | Iran to continue nuclear activities 'stronger than before', nuclear ch || Iran denies uranium transfer talks, says nuclear activities 
