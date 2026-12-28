@@ -45650,3 +45650,108 @@ ts_utc,key,value,as_of_utc,source,note
 2026-12-28T19:07:06+00:00,fast:whitehouse_actions:feed_age_h,97.62,2026-12-28T19:07:06+00:00,rss,hours since the newest item was published
 2026-12-28T19:07:06+00:00,fast:trump_truth_archive:new_items,1,2026-12-28T19:07:06+00:00,rss,"feed has 100 items, newest 2026-12-28T18:23:45+00:00"
 2026-12-28T19:07:06+00:00,fast:trump_truth_archive:feed_age_h,0.72,2026-12-28T19:07:06+00:00,rss,hours since the newest item was published
+2026-12-28T20:06:48+00:00,pm:poly:663583,0.0025,2026-12-28T20:06:48+00:00,polymarket,vol=35360233.593529
+2026-12-28T20:06:48+00:00,pm:poly:665374,0.003,2026-12-28T20:06:48+00:00,polymarket,vol=85964598.605725
+2026-12-28T20:06:48+00:00,pm:poly:1469737,0.9955,2026-12-28T20:06:48+00:00,polymarket,vol=7806106.61378
+2026-12-28T20:06:48+00:00,pm:poly:1469755,0.0005,2026-12-28T20:06:48+00:00,polymarket,vol=5251094.626481
+2026-12-28T20:06:48+00:00,pm:poly:1472548,0.0015,2026-12-28T20:06:48+00:00,polymarket,vol=10034962.492307
+2026-12-28T20:06:48+00:00,pm:poly:1535973,0.0045,2026-12-28T20:06:48+00:00,polymarket,vol=7475565.257938
+2026-12-28T20:06:48+00:00,pm:poly:2105977,0.0135,2026-12-28T20:06:48+00:00,polymarket,vol=228924.111695
+2026-12-28T20:06:48+00:00,pm:poly:2106368,0.011,2026-12-28T20:06:48+00:00,polymarket,vol=43661.373037
+2026-12-28T20:06:48+00:00,pm:poly:2126461,0.0005,2026-12-28T20:06:48+00:00,polymarket,vol=3831725.930579
+2026-12-28T20:06:48+00:00,pm:poly:2176270,0.0025,2026-12-28T20:06:48+00:00,polymarket,vol=19938922.196172
+2026-12-28T20:06:48+00:00,pm:poly:2569893,0.009,2026-12-28T20:06:48+00:00,polymarket,vol=13875.102363
+2026-12-28T20:06:48+00:00,pm:poly:2696747,0.0025,2026-12-28T20:06:48+00:00,polymarket,vol=5337298.790614
+2026-12-28T20:06:48+00:00,pm:poly:2771185,0.008,2026-12-28T20:06:48+00:00,polymarket,vol=980870.409927
+2026-12-28T20:06:48+00:00,pm:poly:3128886,0.0055,2026-12-28T20:06:48+00:00,polymarket,vol=8881539.199792
+2026-12-28T20:06:48+00:00,pm:poly:3399468,0.945,2026-12-28T20:06:48+00:00,polymarket,vol=6230575.269617
+2026-12-28T20:06:48+00:00,pm:poly:5087228,0.004,2026-12-28T20:06:48+00:00,polymarket,vol=1083869.817636
+2026-12-28T20:06:48+00:00,pm:poly:5194534,0.075,2026-12-28T20:06:48+00:00,polymarket,vol=738866.22807
+2026-12-28T20:06:48+00:00,pm:poly:5194535,0.155,2026-12-28T20:06:48+00:00,polymarket,vol=718333.07896
+2026-12-28T20:06:48+00:00,pm:poly:5426238,0.045,2026-12-28T20:06:48+00:00,polymarket,vol=1200760.465583
+2026-12-28T20:06:48+00:00,pm:kalshi:KXIRANIMPORTS-27FEB01-T5000000,0.0395,2026-12-28T20:06:48+00:00,kalshi,vol=22243.63
+2026-12-28T20:06:48+00:00,pm:kalshi:KXLEAVEOPEC-27,0.015,2026-12-28T20:06:48+00:00,kalshi,vol=31620.93
+2026-12-28T20:06:48+00:00,pm:kalshi:KXPAHLAVIHEAD-27JAN-RPAH,0.005,2026-12-28T20:06:48+00:00,kalshi,vol=2411112.95
+2026-12-28T20:06:48+00:00,pm:kalshi:KXTRUMPIRAN-27JAN01,0.0015,2026-12-28T20:06:48+00:00,kalshi,vol=629327.35
+2026-12-28T20:06:48+00:00,pm:kalshi:KXTRUMPMOJTABA-26DEC-26DEC,0.01,2026-12-28T20:06:48+00:00,kalshi,vol=19313.65
+2026-12-28T20:06:48+00:00,pm:kalshi:KXTRUMPSUPREMELEADER-27JAN01-JAN01,0.005,2026-12-28T20:06:48+00:00,kalshi,vol=51837.61
+2026-12-28T20:06:48+00:00,pm:kalshi:KXUSAIRANAGREEMENT-27,0.0065,2026-12-28T20:06:48+00:00,kalshi,vol=2435829.68
+2026-12-28T20:06:48+00:00,pm:kalshi:KXUSAIRANAGREEMENT-27-27FEB,0.04,2026-12-28T20:06:48+00:00,kalshi,vol=157533.14
+2026-12-28T20:06:48+00:00,pm:kalshi:KXUSAIRANAGREEMENT-27-27JUL,0.105,2026-12-28T20:06:48+00:00,kalshi,vol=45169.53
+2026-12-28T20:06:48+00:00,pm:kalshi:KXUSAIRANAGREEMENT-27-27MAR,0.055,2026-12-28T20:06:48+00:00,kalshi,vol=169391.23
+2026-12-28T20:06:48+00:00,pm:kalshi:KXUSAIRANAGREEMENT-27-27OCT,0.145,2026-12-28T20:06:48+00:00,kalshi,vol=15289.58
+2026-12-28T20:06:48+00:00,pm:kalshi:KXUSAIRANAGREEMENT-27-28,0.175,2026-12-28T20:06:48+00:00,kalshi,vol=182258.39
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T115,0.0035,2026-12-28T20:06:48+00:00,kalshi,vol=3132498.02
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T120,0.0015,2026-12-28T20:06:48+00:00,kalshi,vol=1379396.92
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T125,0.0025,2026-12-28T20:06:48+00:00,kalshi,vol=892944.27
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T130,0.002,2026-12-28T20:06:48+00:00,kalshi,vol=845019.55
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T135,0.0015,2026-12-28T20:06:48+00:00,kalshi,vol=594459.52
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T140,0.002,2026-12-28T20:06:48+00:00,kalshi,vol=881103.8
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T150,0.003,2026-12-28T20:06:48+00:00,kalshi,vol=1247097.16
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T160,0.002,2026-12-28T20:06:48+00:00,kalshi,vol=866336.73
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T180,0.0025,2026-12-28T20:06:48+00:00,kalshi,vol=1104380.52
+2026-12-28T20:06:48+00:00,pm:kalshi:KXWTIMAX-26DEC31-T200,0.0035,2026-12-28T20:06:48+00:00,kalshi,vol=872148.67
+2026-12-28T20:06:48+00:00,pm:kalshi:KXUSAIRANAGREEMENT-27-29JAN20,0.27,2026-12-28T20:06:48+00:00,kalshi,vol=160550.84
+2026-12-28T20:06:48+00:00,pm:kalshi:KXUSSAUDINUCLEAR-27-27JAN01,0.025,2026-12-28T20:06:48+00:00,kalshi,vol=16143.75
+2026-12-28T20:06:48+00:00,fred:OVXCLS,36.79,2026-12-24T00:00:00+00:00,fred,"daily, published next day"
+2026-12-28T20:06:48+00:00,fred:DCOILBRENTEU,93.05,2026-12-22T00:00:00+00:00,fred,"daily, published next day"
+2026-12-28T20:06:48+00:00,fred:DCOILWTICO,86.64,2026-12-22T00:00:00+00:00,fred,"daily, published next day"
+2026-12-28T20:06:48+00:00,fred:VIXCLS,14.82,2026-12-24T00:00:00+00:00,fred,"daily, published next day"
+2026-12-28T20:06:48+00:00,spread:wti_minus_brent_spot,-6.41,2026-12-22T00:00:00+00:00,fred,EIA daily spot via FRED
+2026-12-28T20:06:48+00:00,yf:ovx_intraday,37.31,2026-12-28T19:30:00+00:00,yahoo,^OVX
+2026-12-28T20:06:48+00:00,yf:brent_front,87.93,2026-12-28T20:00:00+00:00,yahoo,BZ=F
+2026-12-28T20:06:48+00:00,yf:wti_front,79.96,2026-12-28T20:00:00+00:00,yahoo,CL=F
+2026-12-28T20:06:48+00:00,yf:vix,15.65,2026-12-28T20:00:00+00:00,yahoo,^VIX
+2026-12-28T20:06:48+00:00,yf:dollar,106.4,2026-12-28T20:00:00+00:00,yahoo,DX-Y.NYB
+2026-12-28T20:06:48+00:00,yf:gold,3603.5,2026-12-28T20:00:00+00:00,yahoo,GC=F
+2026-12-28T20:06:48+00:00,yf:tanker_FRO,51.86,2026-12-28T19:30:00+00:00,yahoo,FRO
+2026-12-28T20:06:48+00:00,yf:tanker_DHT,24.305,2026-12-28T19:30:00+00:00,yahoo,DHT
+2026-12-28T20:06:48+00:00,yf:tanker_STNG,82.27,2026-12-28T19:30:00+00:00,yahoo,STNG
+2026-12-28T20:06:48+00:00,yf:tanker_TNK,95.7,2026-12-28T19:30:00+00:00,yahoo,TNK
+2026-12-28T20:06:48+00:00,spread:brent_front_minus_BZG27,-2.26,2026-12-28T20:00:00+00:00,yahoo,BZ=F minus BZG27.NYM (continuous roll can distort)
+2026-12-28T20:06:48+00:00,cot:brent_nymex:mm_net,289.0,2026-12-21T00:00:00+00:00,cftc,long=2501 short=2212
+2026-12-28T20:06:48+00:00,cot:wti_nymex:mm_net,9680.0,2026-12-21T00:00:00+00:00,cftc,long=150200 short=140520
+2026-12-28T20:06:48+00:00,cot:ice_brent:mm_net,181970.0,2026-11-03T00:00:00+00:00,ice,ICE Brent Crude Futures and Options - ICE Futures Europe
+2026-12-28T20:06:48+00:00,oilprice:brent_front,87.95,2026-12-28T20:06:14+00:00,oilpriceapi,BRENT_FUTURES_2027_03
+2026-12-28T20:06:48+00:00,oilprice:brent_second,85.96,2026-12-28T20:06:15+00:00,oilpriceapi,BRENT_FUTURES_2027_04
+2026-12-28T20:06:48+00:00,spread:brent_front_minus_second_oilprice,1.99,2026-12-28T20:06:14+00:00,oilpriceapi,BRENT_FUTURES_2027_03 minus BRENT_FUTURES_2027_04
+2026-12-28T20:06:48+00:00,oilprice:quota_remaining,3811.0,2026-12-28T20:06:48+00:00,oilpriceapi,monthly calls left on the shared key
+2026-12-28T20:06:48+00:00,mil:worldwide_total,122,2026-12-28T20:06:48+00:00,adsb.lol,military flagged aircraft with a position fix feed-wide
+2026-12-28T20:06:48+00:00,mil:gulf:total,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:gulf:tanker,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:gulf:aew_isr,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:gulf:bomber,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:gulf:fighter,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:iran_iraq:total,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:iran_iraq:tanker,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:iran_iraq:aew_isr,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:iran_iraq:bomber,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:iran_iraq:fighter,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:levant:total,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:levant:tanker,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:levant:aew_isr,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:levant:bomber,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:levant:fighter,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:red_sea:total,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:red_sea:tanker,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:red_sea:aew_isr,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:red_sea:bomber,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,mil:red_sea:fighter,0,2026-12-28T20:06:48+00:00,adsb.lol,"lower bound, community ADS-B coverage"
+2026-12-28T20:06:48+00:00,airspace:easa_czib_active_total,17,2026-12-28T20:06:48+00:00,easa,35 bulletins listed
+2026-12-28T20:06:48+00:00,airspace:easa_czib_gulf_region,8,2026-12-28T20:06:48+00:00,easa,CZIB-2026-09-R2 Airspace of Saudi Arabia; CZIB-2026-08-R4 Airspace of Jordan; CZIB-2026-07R4 Airspace of the Persian Gulf and Gulf of; CZIB-2026-06-R3 Airspace of Lebanon; CZIB-2026-05-R3 Airspace of Iraq; CZIB-2026-04-R3 Airspace of Iran; CZIB-2017-07R20 Airspace of Yemen – Sana’a Flight Inform; CZIB-2017-03R21 Airspace of Syria
+2026-12-28T20:06:48+00:00,ship:gnews:ukmto_24h,42,2026-12-28T20:06:48+00:00,google_news_rss,"items in feed=42, newest=2026-12-28T18:26:15+00:00"
+2026-12-28T20:06:48+00:00,ship:gnews:war_risk_24h,9,2026-12-28T20:06:48+00:00,google_news_rss,"items in feed=9, newest=2026-12-28T17:42:08+00:00"
+2026-12-28T20:06:48+00:00,ship:gnews:jwc_24h,2,2026-12-28T20:06:48+00:00,google_news_rss,"items in feed=2, newest=2026-12-28T14:37:31+00:00"
+2026-12-28T20:06:48+00:00,ship:gnews:hormuz_attack_24h,48,2026-12-28T20:06:48+00:00,google_news_rss,"items in feed=48, newest=2026-12-28T19:15:24+00:00"
+2026-12-28T20:06:48+00:00,fast:jpost_front:new_items,4,2026-12-28T20:06:48+00:00,rss,"feed has 26 items, newest 2026-12-28T19:26:26+00:00"
+2026-12-28T20:06:48+00:00,fast:jpost_front:feed_age_h,0.67,2026-12-28T20:06:48+00:00,rss,hours since the newest item was published
+2026-12-28T20:06:48+00:00,fast:irna_en:new_items,0,2026-12-28T20:06:48+00:00,rss,"feed has 30 items, newest 2026-12-28T18:45:11+00:00"
+2026-12-28T20:06:48+00:00,fast:irna_en:feed_age_h,1.36,2026-12-28T20:06:48+00:00,rss,hours since the newest item was published
+2026-12-28T20:06:48+00:00,fast:mehr_en:new_items,1,2026-12-28T20:06:48+00:00,rss,"feed has 30 items, newest 2026-12-28T20:01:03+00:00"
+2026-12-28T20:06:48+00:00,fast:mehr_en:feed_age_h,0.1,2026-12-28T20:06:48+00:00,rss,hours since the newest item was published
+2026-12-28T20:06:48+00:00,fast:whitehouse_briefings:new_items,0,2026-12-28T20:06:48+00:00,rss,"feed has 30 items, newest 2026-12-28T17:18:07+00:00"
+2026-12-28T20:06:48+00:00,fast:whitehouse_briefings:feed_age_h,2.81,2026-12-28T20:06:48+00:00,rss,hours since the newest item was published
+2026-12-28T20:06:48+00:00,fast:whitehouse_actions:new_items,0,2026-12-28T20:06:48+00:00,rss,"feed has 30 items, newest 2026-12-24T17:30:00+00:00"
+2026-12-28T20:06:48+00:00,fast:whitehouse_actions:feed_age_h,98.61,2026-12-28T20:06:48+00:00,rss,hours since the newest item was published
+2026-12-28T20:06:48+00:00,fast:trump_truth_archive:new_items,0,2026-12-28T20:06:48+00:00,rss,"feed has 100 items, newest 2026-12-28T18:23:45+00:00"
+2026-12-28T20:06:48+00:00,fast:trump_truth_archive:feed_age_h,1.72,2026-12-28T20:06:48+00:00,rss,hours since the newest item was published
