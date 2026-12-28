@@ -1981,3 +1981,5 @@ graded_utc,run_utc,source,topics,score,confidence,move_24h_pct,hit,edge_pct
 2026-12-28T08:05:47+00:00,2026-12-27T08:05:47+00:00,live_B2,hormuz_shipping|strikes_attacks,4.0,low,1.0376,1,1.0376
 2026-12-28T09:05:44+00:00,2026-12-27T09:05:44+00:00,live_A,hormuz_shipping|strikes_attacks,3.0,low,0.1987,1,0.1987
 2026-12-28T09:05:44+00:00,2026-12-27T09:05:44+00:00,live_B2,hormuz_shipping|strikes_attacks,3.0,low,0.1987,1,0.1987
+2026-12-28T10:05:40+00:00,2026-12-27T10:05:40+00:00,live_A,hormuz_shipping|strikes_attacks,2.0,low,0.3753,1,0.3753
+2026-12-28T10:05:40+00:00,2026-12-27T10:05:40+00:00,live_B2,hormuz_shipping|strikes_attacks,3.0,low,0.3753,1,0.3753
