@@ -1956,5 +1956,11 @@ graded_utc,run_utc,source,topics,score,confidence,move_24h_pct,hit,edge_pct
 2026-12-26T15:05:59+00:00,2026-12-25T15:05:59+00:00,live_B2,strikes_attacks|supply_opec|us_politics,1.0,low,-2.8701,0,-2.8701
 2026-12-26T16:05:41+00:00,2026-12-25T16:05:41+00:00,live_A,hormuz_shipping|strikes_attacks|supply_opec,1.0,low,0.0,,0.0
 2026-12-26T16:05:41+00:00,2026-12-25T16:05:41+00:00,live_B2,hormuz_shipping|strikes_attacks,2.0,low,0.0,,0.0
+2026-12-26T17:05:49+00:00,2026-12-25T17:05:49+00:00,live_A,hormuz_shipping|strikes_attacks|supply_opec|us_politics,1.0,low,0.0,,0.0
+2026-12-26T17:05:49+00:00,2026-12-25T17:05:49+00:00,live_B2,hormuz_shipping|strikes_attacks|supply_opec|us_politics,1.0,low,0.0,,0.0
+2026-12-26T18:06:07+00:00,2026-12-25T18:06:07+00:00,live_A,hormuz_shipping|ceasefire_talks|strikes_attacks|demand_macro,1.0,low,0.0,,0.0
+2026-12-26T18:06:07+00:00,2026-12-25T18:06:07+00:00,live_B2,hormuz_shipping|ceasefire_talks|strikes_attacks|demand_macro,1.0,low,0.0,,0.0
 2026-12-28T00:05:42+00:00,2026-12-27T00:05:42+00:00,live_A,hormuz_shipping|ceasefire_talks|strikes_attacks|supply_opec,2.0,low,-0.5961,0,-0.5961
 2026-12-28T00:05:42+00:00,2026-12-27T00:05:42+00:00,live_B2,hormuz_shipping|ceasefire_talks|strikes_attacks|supply_opec,2.0,low,-0.5961,0,-0.5961
+2026-12-28T01:05:44+00:00,2026-12-27T01:05:44+00:00,live_A,hormuz_shipping|ceasefire_talks|strikes_attacks|supply_opec,2.0,low,-0.9052,0,-0.9052
+2026-12-28T01:05:44+00:00,2026-12-27T01:05:44+00:00,live_B2,hormuz_shipping|ceasefire_talks|strikes_attacks|supply_opec,3.0,low,-0.9052,0,-0.9052
