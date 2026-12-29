@@ -1,32 +1,32 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-29T22:07:19+00:00
-fast items logged: 1732 (with a publish time: 1732); main and feed B headlines compared: 31214
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-29T23:07:05+00:00
+fast items logged: 1736 (with a publish time: 1736); main and feed B headlines compared: 31237
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    351 |           85       63   -14.5   262.2      70.6% |            96     63.1      71.9%
-jpost_front                787 |           54       40     1.3     206      75.9% |            62       38      64.5%
-mehr_en                    337 |           96     92.5     5.3   488.2      77.1% |            77    198.8      88.3%
+irna_en                    353 |           86       63   -14.5   262.2      70.9% |            96     63.1      71.9%
+jpost_front                788 |           55     29.2     3.8     206      76.4% |            62       38      64.5%
+mehr_en                    337 |           99     95.3     6.4   587.4      77.8% |            77    198.8      88.3%
 trump_truth_archive        222 |            2      204   202.8     204       100% |             2    203.1       100%
 whitehouse_actions          12 |            0        -       -       -         -% |             0        -         -%
-whitehouse_briefings        23 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
+whitehouse_briefings        24 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 238 of 1732, median lead 77.1 min, fast source first in 74.8%; feed B matched 237 of 1732, median lead 92.8 min, first in 75.5%
+ALL SOURCES: main feed matched 243 of 1736, median lead 77.1 min, fast source first in 75.3%; feed B matched 237 of 1736, median lead 92.8 min, first in 75.5%
 
 Examples (newest 15 matched):
-  irna_en              2026-12-28T12:42 main=16.8 feedB=-57.0 | Two more offending tankers catch fire in Strait of Hormuz || Tankers Catch Fire in Strait of Hormuz: IRGC Navy
-  jpost_front          2026-12-28T13:51 main=58.0 feedB=1260.7 | Iran rejects Vance, Bessent proposal, says no talks with US unless san || Iran Sets Conditions for US Talks, Demands End to Sanctions 
   irna_en              2026-12-28T15:59 main=1713.7 feedB=173.6 | Iran expresses solidarity with Cuba following US military attack || Cuba weighs ‘military strike against US’ with Iran backing a
   mehr_en              2026-12-28T16:20 main=None feedB=302.9 | Iran expresses solidarity with Cuba following US attack || McEntee says Cuba attack 'makes more sense than Iran'
   mehr_en              2026-12-28T17:59 main=None feedB=107.5 | Iran, Oman FMs discuss regional developments over phone || Turkish, Saudi foreign ministers discuss regional developmen
-  mehr_en              2026-12-28T18:24 main=None feedB=1093.8 | Tanker targeted near Oman’s coast: UKMTO || Projectile explodes near tanker off Iraq's Al-Faw: UKMTO
+  mehr_en              2026-12-28T18:24 main=1643.2 feedB=1093.8 | Tanker targeted near Oman’s coast: UKMTO || Projectile explodes near oil tanker off southern Iraqi coast
   irna_en              2026-12-28T18:45 main=None feedB=62.3 | Iranian, Omani FMs discuss regional developments over phone || Turkish, Saudi foreign ministers discuss regional developmen
   jpost_front          2026-12-28T22:39 main=None feedB=-21.6 | Two tankers struck by projectiles near Oman while transiting Hormuz, U || Two tankers struck by projectiles near Oman while transiting
   jpost_front          2026-12-28T22:59 main=198.8 feedB=811.4 | Houthi-run Saba says at least 15 killed in Saudi strike on Yemen's Moc || Houthi-run Saba says at least 15 killed in Saudi strike on Y
   irna_en              2026-12-29T07:29 main=-1.8 feedB=None | Three oil tankers explode west of Strait of Hormuz, North of Khasab || Iran claims three oil tankers struck mines in Strait of Horm
   mehr_en              2026-12-29T09:52 main=None feedB=145.5 | Trump attacked Cuba to cover his failure in Iran: Tisdall || After The Iran Misadventure, Trump Trains His Guns On Cuba
-  mehr_en              2026-12-29T12:27 main=None feedB=11.2 | ‘Unidentified projectile’ explodes near tanker off Iraq || Projectile explodes near tanker off Iraq's Al-Faw: UKMTO
-  mehr_en              2026-12-29T15:47 main=None feedB=186.5 | Tanker struck by projectile in Strait of Hormuz: UKMTO || Fire breaks out on another oil tanker east of Strait of Horm
+  mehr_en              2026-12-29T12:27 main=560.6 feedB=11.2 | ‘Unidentified projectile’ explodes near tanker off Iraq || Projectile explodes near oil tanker off southern Iraqi coast
+  mehr_en              2026-12-29T15:47 main=392.9 feedB=186.5 | Tanker struck by projectile in Strait of Hormuz: UKMTO || Tanker hit by projectile during Strait of Hormuz transit, UK
   mehr_en              2026-12-29T16:12 main=33.3 feedB=None | Attacking Cuba shows US desperation for escaping Iran war || US attack on Cuba shows ‘desperation’ to end war on Iran, sa
   irna_en              2026-12-29T16:25 main=20.1 feedB=None | Attack on Cuba exposes US desperation over ‘quagmire’ of war on Iran:  || US attack on Cuba shows ‘desperation’ to end war on Iran, sa
+  jpost_front          2026-12-29T21:58 main=27.7 feedB=None | Israeli intelligence told Trump that Cuba received drones from Iran wh || Trump was briefed on Israeli intelligence indicating Iran de
+  irna_en              2026-12-29T22:48 main=10.4 feedB=None | Iran condemns South Korea’s expanded naval mission near Hormuz as comp || South Korean Parliament Approves Expanded Naval Mission Near
