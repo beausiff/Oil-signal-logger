@@ -1,22 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-30T08:07:18+00:00
-fast items logged: 1761 (with a publish time: 1761); main and feed B headlines compared: 31466
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-30T09:07:05+00:00
+fast items logged: 1766 (with a publish time: 1766); main and feed B headlines compared: 31504
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    360 |           86       63   -14.5   262.2      70.9% |           100     65.9        73%
-jpost_front                793 |           56       40     3.8   200.4      76.8% |            65     40.1      66.2%
-mehr_en                    348 |          102     97.2     6.4   587.4      78.4% |            81    216.4      88.9%
+irna_en                    362 |           86       63   -14.5   262.2      70.9% |           102     65.9      73.5%
+jpost_front                795 |           56       40     3.8   200.4      76.8% |            65     40.1      66.2%
+mehr_en                    349 |          102     97.2     6.4   587.4      78.4% |            81    216.4      88.9%
 trump_truth_archive        224 |            2      204   202.8     204       100% |             2    203.1       100%
 whitehouse_actions          12 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        24 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 247 of 1761, median lead 77.1 min, fast source first in 75.7%; feed B matched 248 of 1761, median lead 107.5 min, first in 76.6%
+ALL SOURCES: main feed matched 247 of 1766, median lead 77.1 min, fast source first in 75.7%; feed B matched 250 of 1766, median lead 105.5 min, first in 76.8%
 
 Examples (newest 15 matched):
-  mehr_en              2026-12-29T12:27 main=560.6 feedB=11.2 | ‘Unidentified projectile’ explodes near tanker off Iraq || Projectile explodes near oil tanker off southern Iraqi coast
-  mehr_en              2026-12-29T13:44 main=None feedB=1035.7 | Defense minister vows faster missile, drone production || Iran Vows to Accelerate Missile and Drone Production
   irna_en              2026-12-29T14:20 main=None feedB=999.3 | Iran to accelerate production of drones and missiles: Defense minister || Iran Vows to Accelerate Missile and Drone Production
   jpost_front          2026-12-29T15:36 main=None feedB=833.8 | Iran boosts arms, cash to Iraq's Kataib Hezbollah as terror proxy face || Iran boosts arms and cash to Iraqi militia ally facing gover
   irna_en              2026-12-29T15:40 main=None feedB=864.4 | Iran, UAE FMs discuss bilateral ties, regional developments || Saudi, Qatari FMs Discuss Regional Developments
@@ -30,3 +28,5 @@ Examples (newest 15 matched):
   jpost_front          2026-12-30T00:58 main=66.3 feedB=67.8 | Trump says weapons technology found in Cuba may have come from Iran: ‘ || Trump says Iran could have supplied technology for Cuban wea
   mehr_en              2026-12-30T04:48 main=117.9 feedB=None | Iran slams South Korea’s expanded naval mission near Hormuz || Iran Warns South Korea Over Expanded Naval Mission Near Stra
   mehr_en              2026-12-30T05:07 main=26.0 feedB=25.9 | 2 non-compliant oil tankers catch fire near Hormuz: IRGC Navy || Iran’s Revolutionary Guard Navy says 2 tankers caught fire i
+  irna_en              2026-12-30T05:35 main=None feedB=103.5 | IRGC reports explosions aboard two oil tankers in Strait of Hormuz || IRGC Reports Two Tankers Ablaze Near Strait of Hormuz, Warns
+  irna_en              2026-12-30T07:48 main=None feedB=1.2 | Army vows immediate, decisive response to any threat against Iran || Iran army vows decisive response to any aggression
