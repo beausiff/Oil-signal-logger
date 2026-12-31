@@ -2,20 +2,20 @@ rank,bot,$100 is now,trades,winners,total_usd,total_pct,worst_usd,open_side,open
 1,Bot 1B: Original,97.5735,2,1,-2.0194,-2.4095,-2.5521,flat,,
 2,Bot 2B: Hold longer,97.5735,2,1,-2.0194,-2.4095,-2.5521,flat,,
 3,Bot 6B: Opposite,96.9591,2,1,-2.8379,-3.0394,-2.8787,flat,,
-4,Bot 5B: Calendar only,93.8561,5,3,-1.1418,-0.7862,-8.5101,long,90.68,-4.3544
-5,Bot 3B: Lower bar,93.7223,8,3,-5.6795,-6.0708,-2.7082,long,86.48,-0.1
-6,Bot 4B: Lower bar + hold longer,93.7223,8,3,-5.6795,-6.0708,-2.7082,long,86.48,-0.1
+4,Bot 5B: Calendar only,94.4322,5,3,-1.1418,-0.7862,-8.5101,long,90.68,-3.8244
+5,Bot 3B: Lower bar,94.2973,8,3,-5.6795,-6.0708,-2.7082,long,86.48,0.43
+6,Bot 4B: Lower bar + hold longer,94.2973,8,3,-5.6795,-6.0708,-2.7082,long,86.48,0.43
 ,,,,,,,,,,
-benchmark,Buy and hold,98.9927,,,-0.88,-1.0073,,,,
+benchmark,Buy and hold,99.5994,,,-0.35,-0.4006,,,,
 ,,,,,,,,,,
 paired comparison over the common period (rows in both feeds),,,,,,,,,,
 pair,main bot,B bot,main $100 is now,B $100 is now,B minus main,main trades,B trades,,,
 1 vs 1B,Bot 1: Original,Bot 1B: Original,96.8184,97.5735,0.7551,1,2,,,
 2 vs 2B,Bot 2: Hold longer,Bot 2B: Hold longer,96.8184,97.5735,0.7551,1,2,,,
-3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,98.0622,93.7223,-4.3399,6,8,,,
-4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,98.0622,93.7223,-4.3399,6,8,,,
-5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,93.8561,93.8561,0,5,5,,,
+3 vs 3B,Bot 3: Lower bar,Bot 3B: Lower bar,98.0622,94.2973,-3.7649,6,8,,,
+4 vs 4B,Bot 4: Lower bar + hold longer,Bot 4B: Lower bar + hold longer,98.0622,94.2973,-3.7649,6,8,,,
+5 vs 5B,Bot 5: Calendar only,Bot 5B: Calendar only,94.4322,94.4322,0,5,5,,,
 6 vs 6B,Bot 6: Opposite,Bot 6B: Opposite,105.9612,96.9591,-9.0021,1,2,,,
-common_rows,833,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-31T02:05:43.931792+00:00,,,,,
+common_rows,834,from,2026-11-25T13:05:38.492742+00:00,to,2026-12-31T03:05:45.831947+00:00,,,,,
 feed_b_start,2026-11-25T13:05:38.492742+00:00,,,,,,,,,
-updated_utc,2026-12-31T02:07:05.875181+00:00,,,,,,,,,
+updated_utc,2026-12-31T03:07:18.162506+00:00,,,,,,,,,
