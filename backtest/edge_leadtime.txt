@@ -1,22 +1,20 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-31T09:07:17+00:00
-fast items logged: 1852 (with a publish time: 1852); main and feed B headlines compared: 32290
+FAST SOURCE LEAD TIMES, measured on live data, generated 2026-12-31T11:07:12+00:00
+fast items logged: 1862 (with a publish time: 1862); main and feed B headlines compared: 32348
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
-irna_en                    380 |           88       63   -14.5   234.4      70.5% |           103     63.1      72.8%
-jpost_front                838 |           61       40     1.3   200.4      75.4% |            66     48.5      66.7%
-mehr_en                    364 |          107     95.3     6.4   587.4      77.6% |            86    198.8      88.4%
+irna_en                    382 |           88       63   -14.5   234.4      70.5% |           103     63.1      72.8%
+jpost_front                844 |           62     40.4     1.3   200.4      75.8% |            66     48.5      66.7%
+mehr_en                    366 |          107     95.3     6.4   587.4      77.6% |            87    198.8      88.5%
 trump_truth_archive        228 |            2      204   202.8     204       100% |             2    203.1       100%
 whitehouse_actions          16 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        26 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 259 of 1852, median lead 76.7 min, fast source first in 74.9%; feed B matched 257 of 1852, median lead 104.5 min, first in 76.7%
+ALL SOURCES: main feed matched 260 of 1862, median lead 76.7 min, fast source first in 75.0%; feed B matched 258 of 1862, median lead 105.5 min, first in 76.7%
 
 Examples (newest 15 matched):
-  jpost_front          2026-12-30T00:58 main=66.3 feedB=67.8 | Trump says weapons technology found in Cuba may have come from Iran: ‘ || Trump says Iran could have supplied technology for Cuban wea
-  mehr_en              2026-12-30T04:48 main=117.9 feedB=361.1 | Iran slams South Korea’s expanded naval mission near Hormuz || Iran Warns South Korea Over Expanded Naval Mission Near Stra
   mehr_en              2026-12-30T05:07 main=26.0 feedB=25.9 | 2 non-compliant oil tankers catch fire near Hormuz: IRGC Navy || Iran’s Revolutionary Guard Navy says 2 tankers caught fire i
   irna_en              2026-12-30T05:35 main=234.4 feedB=103.5 | IRGC reports explosions aboard two oil tankers in Strait of Hormuz || Iran Says Two More Oil Tankers Explode Near the Strait of Ho
   mehr_en              2026-12-30T05:36 main=None feedB=195.5 | Saudi Arabia launches 1,054 strikes on Yemen in one week || POS sales in Saudi Arabia hit SAR12.9B last week: SAMA
@@ -24,9 +22,11 @@ Examples (newest 15 matched):
   irna_en              2026-12-30T07:48 main=None feedB=1.2 | Army vows immediate, decisive response to any threat against Iran || Iran army vows decisive response to any aggression
   mehr_en              2026-12-30T11:06 main=-31.9 feedB=None | Iran holds full Hormuz Strait control: Rear Admiral Sayyari || Iran in Full Control of Hormuz Strait: Army General
   jpost_front          2026-12-30T11:56 main=-1.0 feedB=80.5 | Iran accuses Israel of assassinating scientist killed in truck explosi || Iran names second scientist killed in December 20 car bombin
+  mehr_en              2026-12-30T16:06 main=None feedB=975.1 | Navy ops. to expand beyond Hormuz to Oman Sea, Indian Ocean || Iran's Big Naval Plan: Eastern Hormuz, Sea of Oman, Northern
   mehr_en              2026-12-30T20:24 main=14.9 feedB=14.4 | Another tanker hits a naval mine in Hormuz: Iran Navy || Another ‘non-compliant’ oil tanker catches fire in Strait of
   jpost_front          2026-12-31T00:57 main=-22.1 feedB=None | Trump was briefed on Israeli intelligence suggesting Cuba received Ira || Exclusive-Trump was briefed on Israeli intelligence suggesti
   jpost_front          2026-12-31T04:02 main=160.0 feedB=None | Trump weighs renewed Iran offensive as top advisers split over next st || Trump, cabinet officials discuss next steps on Iran
   jpost_front          2026-12-31T06:48 main=52.9 feedB=None | At least 400 Iranian civilians killed in IDF strikes during war with I || Oil prices up over 4% after report that US is weighing new I
   mehr_en              2026-12-31T07:51 main=-43.8 feedB=-59.6 | Seven tankers catch fire after striking mines east of Hormuz || Iran says seven tankers caught fire after hitting naval mine
   irna_en              2026-12-31T07:58 main=-50.5 feedB=-20.4 | Iranian Na: Seven tankers catch fire after striking mines east of Stra || Iran says seven tankers caught fire after hitting naval mine
+  jpost_front          2026-12-31T09:48 main=40.4 feedB=None | 'Locked and loaded to confront aggression': Araghchi warns US against  || Iran 'loaded, locked' against any renewed US strikes, foreig
