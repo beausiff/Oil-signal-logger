@@ -1,18 +1,18 @@
-FAST SOURCE LEAD TIMES, measured on live data, generated 2027-01-01T20:07:22+00:00
-fast items logged: 1965 (with a publish time: 1965); main and feed B headlines compared: 33334
+FAST SOURCE LEAD TIMES, measured on live data, generated 2027-01-01T20:08:08+00:00
+fast items logged: 1965 (with a publish time: 1965); main and feed B headlines compared: 33353
 Lead = first matching story's publisher time minus the fast item's publisher time, minutes. Positive = the fast source was first.
 Matching is by shared significant words (3 or more shared and Jaccard 0.3), so it undercounts: unmatched means 'no similar story found within 36h', not 'late'.
 Most fast items are about things the mainstream feed never covers, so a low matched share is expected. Hourly sampling only affects first_seen, not these leads.
 
 source                   items | main matched   median     p25     p75 fast first | feedB matched   median fast first
 irna_en                    397 |           90     71.4   -14.5   262.2      71.1% |           110       72      74.5%
-jpost_front                904 |           66     43.1     3.8   200.4      77.3% |            74     50.4      70.3%
+jpost_front                904 |           66     43.1     3.8   200.4      77.3% |            75     50.4      70.7%
 mehr_en                    380 |          109     92.5     5.3   560.6      77.1% |            91    198.8      87.9%
 trump_truth_archive        238 |            2      204   202.8     204       100% |             2    203.1       100%
 whitehouse_actions          19 |            0        -       -       -         -% |             0        -         -%
 whitehouse_briefings        27 |            1   1933.9  1933.9  1933.9       100% |             0        -         -%
 
-ALL SOURCES: main feed matched 268 of 1965, median lead 77.1 min, fast source first in 75.4%; feed B matched 277 of 1965, median lead 107.5 min, first in 78.0%
+ALL SOURCES: main feed matched 268 of 1965, median lead 77.1 min, fast source first in 75.4%; feed B matched 278 of 1965, median lead 107.5 min, first in 78.1%
 
 Examples (newest 15 matched):
   mehr_en              2026-12-31T07:51 main=-43.8 feedB=-59.6 | Seven tankers catch fire after striking mines east of Hormuz || Iran says seven tankers caught fire after hitting naval mine
@@ -29,4 +29,4 @@ Examples (newest 15 matched):
   mehr_en              2027-01-01T10:19 main=-53.8 feedB=-55.1 | Iran Navy reports two other tankers catch fire in Hormuz || Iran says 2 oil tankers caught fire after striking naval min
   irna_en              2027-01-01T14:15 main=None feedB=30.9 | Central Bank chief rejects US claim on Iran’s financial situation || Hemmati rejects Bessent's claim on Iran's financial situatio
   jpost_front          2027-01-01T16:09 main=174.8 feedB=3.5 | CENTCOM outlines US naval presence in Middle East as Trump weighs rene || Trump, Eisenkot Discuss Iran As US Weighs Renewed Strikes
-  jpost_front          2027-01-01T17:42 main=82.0 feedB=None | Eisenkot, Trump held New Year’s Eve call to discuss potential strikes  || Trump, Eisenkot Discuss Iran As US Weighs Renewed Strikes
+  jpost_front          2027-01-01T17:42 main=82.0 feedB=105.8 | Eisenkot, Trump held New Year’s Eve call to discuss potential strikes  || Trump, Eisenkot Discuss Iran As US Weighs Renewed Strikes
