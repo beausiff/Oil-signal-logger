@@ -360,7 +360,7 @@
    "winners": 0,
    "worst_usd": -2.9334
   },
-  "rows": 885,
+  "rows": 886,
   "start_utc": "2026-11-25T14:05:36.903684+00:00",
   "started": true,
   "state": "running"
@@ -413,7 +413,7 @@
    "worst_usd": 0
   },
   "note": "Bot 17 starts late, at its first logged forecast, so it is compared only with Bot 1 and buy and hold over the same hours. It is not part of the race result. A few weeks of rows cannot show whether it works.",
-  "rows": 506,
+  "rows": 507,
   "start_utc": "2026-12-11T11:05:35.330232+00:00",
   "started": true,
   "state": "running"
@@ -428,13 +428,18 @@
   },
   "bot": {
    "balance": 100.8341,
-   "balance_now": 100.8341,
+   "balance_now": 100.7782,
    "cohort": 4,
    "key": "edge",
    "label": "Bot 18: Edge",
    "luck_note": "not computed for Bot 18",
    "luck_p": null,
-   "open": null,
+   "open": {
+    "entry_price": 90.26,
+    "entry_utc": "2027-01-01T15:05:43.099781+00:00",
+    "side": "long",
+    "unrealised_usd": -0.05
+   },
    "scorer": "A",
    "state": "running",
    "total_pct": 1.0658,
@@ -483,7 +488,7 @@
    "worst_usd": -3.0381
   },
   "note": "Bot 18 starts late, at its first logged forecast, so it is compared only with Bot 1, Bot 17 and buy and hold over the same hours. It is not part of the race result. A few weeks of rows cannot show whether it works.",
-  "rows": 425,
+  "rows": 426,
   "start_utc": "2026-12-14T20:05:36.064586+00:00",
   "started": true,
   "state": "running"
@@ -554,13 +559,18 @@
   },
   "bot18": {
    "balance": 100.8341,
-   "balance_now": 100.8341,
+   "balance_now": 100.7782,
    "cohort": 5,
    "key": "edge",
    "label": "Bot 18 over the same window",
    "luck_note": "not computed for Bot 18",
    "luck_p": null,
-   "open": null,
+   "open": {
+    "entry_price": 90.26,
+    "entry_utc": "2027-01-01T15:05:43.099781+00:00",
+    "side": "long",
+    "unrealised_usd": -0.05
+   },
    "scorer": "A",
    "state": "running",
    "total_pct": 1.0658,
@@ -570,13 +580,13 @@
    "worst_usd": -2.6682
   },
   "note": "Bot 19 starts late, at its first logged view, so it is compared only with Bot 1, Bot 17, Bot 18 and buy and hold over the same hours. It is not part of the race result. A few weeks of rows cannot show whether it works.",
-  "rows": 423,
+  "rows": 424,
   "start_utc": "2026-12-14T22:05:39.267195+00:00",
   "started": true,
   "state": "running"
  },
- "generated_utc": "2027-01-01T14:05:39.563285+00:00",
- "race_rows": 960,
+ "generated_utc": "2027-01-01T15:05:43.099781+00:00",
+ "race_rows": 961,
  "race_start": "2026-11-22T10:17:37.658952+00:00",
  "scorer_b_switch_utc": "2026-12-02T15:05:38.107302+00:00",
  "started": true
