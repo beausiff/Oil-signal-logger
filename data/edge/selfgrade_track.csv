@@ -2137,3 +2137,5 @@ graded_utc,run_utc,source,topics,score,confidence,move_24h_pct,hit,edge_pct
 2027-01-01T08:05:39+00:00,2026-12-31T08:05:39+00:00,live_B2,hormuz_shipping|strikes_attacks|us_politics,4.0,medium,2.837,1,2.837
 2027-01-01T09:05:44+00:00,2026-12-31T09:05:44+00:00,live_A,hormuz_shipping|strikes_attacks|demand_macro|us_politics,4.0,medium,2.0925,1,2.0925
 2027-01-01T09:05:44+00:00,2026-12-31T09:05:44+00:00,live_B2,hormuz_shipping|strikes_attacks|demand_macro|us_politics,5.0,medium,2.0925,1,2.0925
+2027-01-01T11:05:47+00:00,2026-12-31T11:05:47+00:00,live_A,hormuz_shipping|strikes_attacks,4.0,medium,1.075,1,1.075
+2027-01-01T11:05:47+00:00,2026-12-31T11:05:47+00:00,live_B2,hormuz_shipping|strikes_attacks,5.0,medium,1.075,1,1.075
