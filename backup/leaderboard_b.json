@@ -426,10 +426,10 @@
   "state": "not started"
  },
  "feed_b_start": "2026-11-25T13:05:38.492742+00:00",
- "generated_utc": "2027-01-02T13:05:41.385776+00:00",
+ "generated_utc": "2027-01-02T14:05:40.440656+00:00",
  "paired": {
-  "common_end": "2027-01-02T13:05:41.385776+00:00",
-  "common_rows": 890,
+  "common_end": "2027-01-02T14:05:40.440656+00:00",
+  "common_rows": 891,
   "common_start": "2026-11-25T13:05:38.492742+00:00",
   "pairs": [
    {
@@ -500,7 +500,7 @@
    }
   ]
  },
- "race_rows": 890,
+ "race_rows": 891,
  "race_start": "2026-11-25T13:05:38.492742+00:00",
  "scorer_b_switch_utc": "",
  "started": true
