@@ -282,3 +282,42 @@ def test_financing_per_rollover_and_triple_on_friday():
     assert rules.rollover_nights(_utc(26, 10), _utc(30, 10)) == 1 + 3      # Thu, then Fri x3
     usd, _ = rules.trade_pnl("short", 100.0, 98.0, _utc(24, 10), _utc(26, 10))
     assert usd == pytest.approx(2.0 - 0.05 - 2 * 100.0 * config.FINANCING_PCT_PER_NIGHT / 100.0)
+
+
+# ------------------------------------------------------- holiday closures ----
+
+@pytest.mark.parametrize("when,closed", [
+    (datetime(2026, 12, 31, 15, 59, tzinfo=rules.CHICAGO), False),  # just before
+    (datetime(2026, 12, 31, 16, 0, tzinfo=rules.CHICAGO), True),
+    (datetime(2026, 12, 31, 21, 5, tzinfo=rules.CHICAGO), True),
+    (datetime(2027, 1, 1, 9, 5, tzinfo=rules.CHICAGO), True),
+    (datetime(2027, 1, 1, 23, 59, tzinfo=rules.CHICAGO), True),
+    (datetime(2027, 1, 2, 0, 0, tzinfo=rules.CHICAGO), False),      # just after
+    (datetime(2027, 3, 25, 18, 0, tzinfo=rules.CHICAGO), True),     # Good Friday eve
+    (datetime(2027, 1, 5, 11, 0, tzinfo=rules.CHICAGO), False),     # a normal day
+])
+def test_is_holiday_closed(when, closed):
+    assert rules.is_holiday_closed(when) is closed
+    if closed:
+        assert not rules.entries_allowed(when)
+
+
+def test_holiday_replay_opens_nothing_but_still_exits():
+    from scripts import replay
+
+    def row(utc, score, price):
+        when = datetime.fromisoformat(utc)
+        return {"run_utc": utc, "run_chicago": when.astimezone(rules.CHICAGO).isoformat(),
+                "score": score, "confidence": "high", "brent_price": price}
+
+    frozen = [row("2027-01-01T03:05:00+00:00", "8", "90.26"),
+              row("2027-01-01T15:05:00+00:00", "8", "90.26")]
+    trades, position, _ = replay.replay(frozen)
+    assert trades == [] and not position.is_open
+
+    held = [row("2026-12-31T15:05:00+00:00", "8", "90.00")] + \
+        [row("2027-01-01T03:05:00+00:00", "-8", "90.26")]
+    trades, position, _ = replay.replay(held)
+    assert [t["reason"] for t in trades] == ["reversal"]
+    assert trades[0]["exit_price"] == 90.26
+    assert not position.is_open

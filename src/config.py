@@ -80,6 +80,21 @@ FRIDAY_CLOSE_HOUR = 16
 DAILY_BREAK_START_HOUR = 16
 DAILY_BREAK_END_HOUR = 17
 
+# Full closure holidays for crude, by trade date. No bot opens a trade from the
+# daily break start on the day before until the end of the date (Chicago time,
+# rules.is_holiday_closed). Exits are not affected. Early closes are not listed.
+# NEEDS A YEARLY TOP UP: nothing after 2028-12-25 is covered.
+MARKET_HOLIDAYS = (
+    "2026-01-01",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-03-26",  # Good Friday
+    "2027-12-25",
+    "2028-01-01",
+    "2028-04-14",  # Good Friday
+    "2028-12-25",
+)
+
 # The Friday close is meant to be made by a run inside the 15:00 hour. GitHub
 # delivers only a few runs a day, so that run is often missing; the first run
 # after the 16:00 close then closes the position late (see rules.decide).

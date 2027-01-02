@@ -37,8 +37,21 @@ def is_market_open(now_chicago: datetime) -> bool:
     return not (config.DAILY_BREAK_START_HOUR <= hour < config.DAILY_BREAK_END_HOUR)
 
 
+def is_holiday_closed(now_chicago: datetime) -> bool:
+    """Inside a config.MARKET_HOLIDAYS closure: from the daily break start on the
+    day before (the holiday's session would open that evening) to the end of the
+    holiday date. The price feed is frozen then, so nothing may be opened."""
+    day = now_chicago.date()
+    if day.isoformat() in config.MARKET_HOLIDAYS:
+        return True
+    return (now_chicago.hour >= config.DAILY_BREAK_START_HOUR
+            and (day + timedelta(days=1)).isoformat() in config.MARKET_HOLIDAYS)
+
+
 def entries_allowed(now_chicago: datetime) -> bool:
-    """No new entries after 10:00 Chicago on Friday."""
+    """No new entries after 10:00 Chicago on Friday, or in a holiday closure."""
+    if is_holiday_closed(now_chicago):
+        return False
     if now_chicago.weekday() == FRIDAY and now_chicago.hour >= config.FRIDAY_NO_NEW_ENTRY_HOUR:
         return False
     return True
@@ -239,7 +252,8 @@ def decide(
         return Decision(action="flat", position_after=FLAT, notes="below_entry_threshold")
 
     if not entries_allowed(now_chicago):
-        return Decision(action="flat", position_after=FLAT, notes="friday_no_new_entries")
+        note = "holiday_no_new_entries" if is_holiday_closed(now_chicago) else "friday_no_new_entries"
+        return Decision(action="flat", position_after=FLAT, notes=note)
 
     side = "long" if wants_long else "short"
     opened = Position(
