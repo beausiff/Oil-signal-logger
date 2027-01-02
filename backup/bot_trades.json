@@ -1,11 +1,11 @@
 {
- "cohort2_rows": 904,
+ "cohort2_rows": 905,
  "cohort2_state": "running",
- "cohort3_rows": 525,
+ "cohort3_rows": 526,
  "cohort3_state": "running",
- "cohort4_rows": 444,
+ "cohort4_rows": 445,
  "cohort4_state": "running",
- "cohort5_rows": 442,
+ "cohort5_rows": 443,
  "cohort5_state": "running",
  "columns": [
   "bot",
@@ -31,8 +31,8 @@
   "roll_gap_applied",
   "driver_event"
  ],
- "generated_utc": "2027-01-02T09:05:38.466774+00:00",
- "race_rows": 979,
+ "generated_utc": "2027-01-02T10:05:54.493261+00:00",
+ "race_rows": 980,
  "trades": [
   {
    "bot": "original",
@@ -1211,30 +1211,6 @@
    "vol20_pct": 4.05
   },
   {
-   "bot": "anticipation",
-   "cohort": 3,
-   "driver_event": "Trump says strikes 'not imminent' but Iran 'misbehaving'; Vance-Israel talks ongoing",
-   "entry_price": 90.26,
-   "entry_score": 2,
-   "entry_utc": "2027-01-01T03:05:39.885270+00:00",
-   "event_flags": "",
-   "exit_price": 90.26,
-   "exit_reason": "friday",
-   "exit_utc": "2027-01-01T21:05:40.607758+00:00",
-   "hours_held": 18.0,
-   "ma200": 101.54,
-   "mae_pct": 0.0,
-   "mfe_pct": 0.0,
-   "pnl_pct": -0.1708,
-   "pnl_pct_sized": -0.1708,
-   "roll_gap_applied": 0,
-   "side": "long",
-   "size": 1.0,
-   "status": "closed",
-   "stop_pct": 3.0,
-   "vol20_pct": 3.98
-  },
-  {
    "bot": "edge",
    "cohort": 4,
    "driver_event": "Iran strike on US forces in Kuwait after Hengam Island attack; direct US-Iran clash escalation",
@@ -1545,30 +1521,6 @@
    "status": "closed",
    "stop_pct": 3.0,
    "vol20_pct": 3.94
-  },
-  {
-   "bot": "edge",
-   "cohort": 4,
-   "driver_event": "Trump weighing new Iran strikes, Araghchi 'ready for war', tanker mine strikes in Hormuz, high shipping risk headlines",
-   "entry_price": 90.26,
-   "entry_score": 3,
-   "entry_utc": "2027-01-01T15:05:43.099781+00:00",
-   "event_flags": "",
-   "exit_price": 90.26,
-   "exit_reason": "friday",
-   "exit_utc": "2027-01-01T21:05:40.607758+00:00",
-   "hours_held": 6.0,
-   "ma200": 101.54,
-   "mae_pct": 0.0,
-   "mfe_pct": 0.0,
-   "pnl_pct": -0.1431,
-   "pnl_pct_sized": -0.1431,
-   "roll_gap_applied": 0,
-   "side": "long",
-   "size": 1.0,
-   "status": "closed",
-   "stop_pct": 3.0,
-   "vol20_pct": 3.98
   },
   {
    "bot": "panel",
